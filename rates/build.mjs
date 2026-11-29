@@ -114,7 +114,7 @@ function exact(raw, options = {}) {
 const seeIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><path d="M4.8 16.2 9 12.6l2.8 2.3 3-2.8 3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
 function see(shot, box) {
-  return `<a class="see" href="#shot-${shot}" data-shot="${shot}" data-x="${box[0]}" data-y="${box[1]}" data-w="${box[2]}" data-h="${box[3]}" aria-label="See screenshot">${seeIcon}</a>`;
+  return `<a class="see" href="#shot-${shot}" data-shot="${shot}" data-track="See screenshot ${esc(shot)}" data-x="${box[0]}" data-y="${box[1]}" data-w="${box[2]}" data-h="${box[3]}" aria-label="See screenshot">${seeIcon}</a>`;
 }
 
 function statCard(figure, label, seeHtml, wide, liveKey) {
@@ -167,7 +167,7 @@ function insightsSection(data) {
   const folShare = 100 - nonShare;
   const men = data.gender.find((part) => part.label === "Men").value;
   const shots = data.shots.map((shot) => `<figure id="shot-${shot.id}">
-      <button type="button" class="shot-open" data-shot="${shot.id}">
+      <button type="button" class="shot-open" data-shot="${shot.id}" aria-label="${esc(shot.caption)}">
         <img src="${esc(shot.src)}" width="${shot.width}" height="${shot.height}" alt="${esc(shot.alt)}" loading="lazy" decoding="async">
       </button>
       <figcaption>${esc(shot.caption)}</figcaption>
@@ -325,7 +325,8 @@ function render(page) {
   const items = page.items.map((item) => rateItem(item, page.currency, false)).join("");
   const bundle = page.bundle ? rateItem(page.bundle, page.currency, true) : "";
   const metrics = page.insights ? insightsSection(page.insights) : simpleMetrics(page.metricsImage);
-  const script = page.insights ? `<script src="/rates/insights.js" defer></script>` : "";
+  const insights = page.insights ? `<script src="/rates/insights.js" defer></script>\n` : "";
+  const script = `${insights}<script src="/js/track.js" defer></script>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -408,10 +409,10 @@ function render(page) {
   </section>
   <footer class="foot">
     <p class="signoff">Let’s build something worth watching.</p>
-    <div class="contact email"><span class="k">Email</span><a href="mailto:marwandoesai@gmail.com">marwandoesai@gmail.com</a></div>
-    <div class="contact"><span class="k">UAE</span><a href="tel:+97155916162">+971 55 916 162</a></div>
-    <div class="contact"><span class="k">KSA</span><a href="tel:+966559812870">+966 55 981 2870</a></div>
-    <div class="contact"><span class="k">Jordan</span><a href="tel:+962792082000">+962 79 208 2000</a></div>
+    <div class="contact email"><span class="k">Email</span><a href="mailto:marwandoesai@gmail.com" data-track="Email">marwandoesai@gmail.com</a></div>
+    <div class="contact"><span class="k">UAE</span><a href="tel:+97155916162" data-track="UAE phone">+971 55 916 162</a></div>
+    <div class="contact"><span class="k">KSA</span><a href="tel:+966559812870" data-track="KSA phone">+966 55 981 2870</a></div>
+    <div class="contact"><span class="k">Jordan</span><a href="tel:+962792082000" data-track="Jordan phone">+962 79 208 2000</a></div>
   </footer>
 </article>
 ${script}
