@@ -102,11 +102,29 @@
   status = 200
   force = true
 
-# The investor directory is a real file. Force the bare path so
-# /startups returns 200, same as /startups/. It is not linked from the site.
+# The investor directory moved to /pef-startups. Old links 301 there.
+# The bare path still serves the page file, same as /pef-startups/.
 [[redirects]]
   from = "/startups"
-  to = "/startups/index.html"
+  to = "/pef-startups/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/startups/"
+  to = "/pef-startups/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/startups/*"
+  to = "/pef-startups/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pef-startups"
+  to = "/pef-startups/index.html"
   status = 200
   force = true
 
@@ -145,8 +163,24 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
-# /startups is an unlisted directory. noindex covers the page, the slash
-# path, and every file under it (data.json, a future partner logo).
+# /pef-startups is an unlisted directory. noindex covers the page, the
+# slash path, and every file under it. The old /startups paths 301 here
+# and stay noindex as well.
+[[headers]]
+  for = "/pef-startups"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/pef-startups/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/pef-startups/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/startups"
   [headers.values]
