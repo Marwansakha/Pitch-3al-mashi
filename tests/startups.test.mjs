@@ -17,9 +17,13 @@ assert.match(html, /src="\/startups\/pef-logo\.png"/);
 assert.match(html, /p3m-lang/);
 assert.match(html, /\/startups\/data\.json/);
 assert.match(html, /return startupsOf\(type\)\.length > 0/);
-assert.match(html, /فرصة استثمارية من الفئة A/);
+assert.match(html, /فرصة موصى بها/);
 assert.match(html, /فرصة ممتازة: تراكشن قوي، مؤسسين أكفاء وتقييم معقول/);
-assert.match(html, /شركة كبيرة بإمكانيات عالية/);
+assert.match(html, /شركة ناشئة في مرحلة التوسع/);
+assert.equal(html.includes("فرصة استثمارية من الفئة A"), false);
+assert.equal(html.includes("شركة كبيرة بإمكانيات عالية"), false);
+assert.equal(html.includes("A-class"), false);
+assert.equal(html.includes("High-potential"), false);
 assert.match(html, /شركات كبيرة جمعت جولات استثمار، راسخة وعندها مجال تكبر/);
 assert.match(html, /شركة ناشئة بتكبر/);
 assert.match(html, /فرصة جيدة، الشركة بتكبر وتستاهل المتابعة/);
@@ -63,6 +67,19 @@ const counts = {};
 for (const startup of data.startups) counts[startup.opportunity_type] = (counts[startup.opportunity_type] || 0) + 1;
 assert.equal(data.startups.length, 23);
 for (const type of data.types) assert.equal(counts[type.name] || 0, type.count, type.name);
+assert.equal(data.types.find((type) => type.id === "a-class-investment-opportunity").name, "Recommended opportunity");
+assert.equal(data.types.find((type) => type.id === "high-potential-big-startup").name, "Scaling startup");
+assert.equal(JSON.stringify(data).includes("A-class"), false);
+assert.equal(JSON.stringify(data).includes("High-potential"), false);
+const countryCounts = {};
+for (const startup of data.startups) {
+  const key = startup.country || "(none)";
+  countryCounts[key] = (countryCounts[key] || 0) + 1;
+  if (startup.country && /;| and |live in|sold in|plans for|exports|opening in|team from/.test(startup.country)) {
+    throw new Error(startup.id + " still has a multi-country value");
+  }
+}
+assert.deepEqual(countryCounts, { Jordan: 14, UAE: 2, UK: 2, "Saudi Arabia": 3, Qatar: 1, "(none)": 1 });
 assert.equal(data.types.find((type) => type.id === "early-watch").count, 0);
 assert.equal(data.types.some((type) => /not for investment/i.test(type.name)), false);
 
