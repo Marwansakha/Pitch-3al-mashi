@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شركات Pitch على الماشي | مروان أبو سخا</title>
-<meta name="description" content="دليل الشركات الناشئة اللي استضافها مروان أبو سخا على Pitch على الماشي، للمنتدى الاقتصادي الفلسطيني.">
+<title>Pitch على الماشي startups | Marwan Abu Sakha</title>
+<meta name="description" content="A directory of the startups Marwan Abu Sakha hosted on Pitch على الماشي, prepared for the Palestinian Economic Forum.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="شركات Pitch على الماشي | مروان أبو سخا">
-<meta property="og:description" content="دليل الشركات الناشئة اللي استضافها مروان أبو سخا على Pitch على الماشي، للمنتدى الاقتصادي الفلسطيني.">
+<meta property="og:title" content="Pitch على الماشي startups | Marwan Abu Sakha">
+<meta property="og:description" content="A directory of the startups Marwan Abu Sakha hosted on Pitch على الماشي, prepared for the Palestinian Economic Forum.">
 <meta property="og:image" content="https://marwandoesai.com/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -15,10 +15,10 @@
 <meta property="og:image:alt" content="Pitch على الماشي">
 <meta property="og:url" content="https://marwandoesai.com/pef-startups">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="شركات Pitch على الماشي | مروان أبو سخا">
-<meta name="twitter:description" content="دليل الشركات الناشئة اللي استضافها مروان أبو سخا على Pitch على الماشي، للمنتدى الاقتصادي الفلسطيني.">
+<meta name="twitter:title" content="Pitch على الماشي startups | Marwan Abu Sakha">
+<meta name="twitter:description" content="A directory of the startups Marwan Abu Sakha hosted on Pitch على الماشي, prepared for the Palestinian Economic Forum.">
 <meta name="twitter:image" content="https://marwandoesai.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,10 +38,10 @@
       if (q === "en" || q === "ar") l = q;
     } catch (e) {}
   }
-  if (l === "en") {
-    document.documentElement.lang = "en";
-    document.documentElement.dir = "ltr";
-    document.title = "Pitch على الماشي startups | Marwan Abu Sakha";
+  if (l === "ar") {
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+    document.title = "شركات Pitch على الماشي | مروان أبو سخا";
   }
   try {
     if (localStorage.getItem("pef-startups-open") === "1") {
@@ -439,15 +439,26 @@ html.dir-open #directoryApp[hidden]{display:block!important}
     return "";
   }
 
-  function setLang(l) {
-    html.lang = l === "en" ? "en" : "ar";
+  function setLang(l, persist) {
+    html.lang = l === "ar" ? "ar" : "en";
     html.dir = html.lang === "ar" ? "rtl" : "ltr";
-    document.title = html.lang === "ar" ? AR_TITLE : EN_TITLE;
+    var ar = html.lang === "ar";
+    document.title = ar ? AR_TITLE : EN_TITLE;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", html.lang === "ar" ? AR_DESC : EN_DESC);
+    if (desc) desc.setAttribute("content", ar ? AR_DESC : EN_DESC);
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", ar ? AR_TITLE : EN_TITLE);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", ar ? AR_DESC : EN_DESC);
+    var twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute("content", ar ? AR_TITLE : EN_TITLE);
+    var twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute("content", ar ? AR_DESC : EN_DESC);
     var og = document.querySelector('meta[property="og:locale"]');
-    if (og) og.setAttribute("content", html.lang === "ar" ? "ar_AR" : "en_US");
-    try { localStorage.setItem("p3m-lang", html.lang); } catch (e) {}
+    if (og) og.setAttribute("content", ar ? "ar_AR" : "en_US");
+    if (persist !== false) {
+      try { localStorage.setItem("p3m-lang", html.lang); } catch (e) {}
+    }
     var portrait = document.getElementById("portrait");
     portrait.alt = t("مروان أبو سخا", "Marwan Abu Sakha");
     var gatePortrait = document.getElementById("gatePortrait");
@@ -1178,7 +1189,8 @@ html.dir-open #directoryApp[hidden]{display:block!important}
       if (q === "en" || q === "ar") saved = q;
     } catch (e) {}
   }
-  setLang(saved === "en" ? "en" : "ar");
+  if (saved === "ar" || saved === "en") setLang(saved);
+  else setLang("en", false);
   bindPartner();
 
   var gateChecking = false;

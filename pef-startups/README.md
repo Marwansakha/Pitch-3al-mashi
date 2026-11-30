@@ -1,6 +1,6 @@
 # Startups directory
 
-The page at `/pef-startups` reads `data.json` in this folder after the visitor unlocks it. Arabic is the default. The English toggle uses the same `p3m-lang` save as the rest of the site.
+The page at `/pef-startups` reads `data.json` in this folder after the visitor unlocks it. English is the default. The language toggle uses the same `p3m-lang` save as the rest of the site, and a first visit does not write that save. `?lang=ar` opens the page in Arabic.
 
 To regenerate the directory, replace `data.json` with a new export. Keep the same shape: `generated_at`, `source_sheet`, `types`, and `startups`. No HTML edit is required. Types with no startups stay hidden.
 
