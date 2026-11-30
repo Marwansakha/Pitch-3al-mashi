@@ -111,6 +111,13 @@
   status = 200
   force = true
 
+# The portrait video grid. Exact, so it does not catch /tiktok itself.
+[[redirects]]
+  from = "/tiktok/videos"
+  to = "/tiktok/videos/index.html"
+  status = 200
+  force = true
+
 # The investor directory moved to /pef-startups. Old links 301 there.
 # The bare path still serves the page file, same as /pef-startups/.
 [[redirects]]

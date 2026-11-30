@@ -42,6 +42,8 @@ assert.equal(areaFromPath("/mirofish-howto/guide.pdf", "marwandoesai.com"), "mir
 assert.equal(areaFromPath("/tiktok", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok/", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok/extra", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/tiktok/videos", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/tiktok/videos/", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok?src=tiktok", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/rates", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/rates/mm", "marwandoesai.com"), "rates");
