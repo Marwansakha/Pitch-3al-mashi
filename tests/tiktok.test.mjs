@@ -108,6 +108,7 @@ assert.match(sitemap, /<loc>https:\/\/marwandoesai\.com\/tiktok<\/loc>/);
 assert.match(sitemap, /<loc>https:\/\/marwandoesai\.com\/tiktok\/videos<\/loc>/);
 assert.match(readme, /TikTok link-in-bio: `\/tiktok`/);
 assert.match(readme, /`\/tiktok\/videos`/);
+assert.match(readme, /tiktok\/tiktok-order\.json/);
 assert.equal(bio.includes('href="/tiktok"'), false, "/bio stays free of a /tiktok nav link");
 
 assert.match(videosPage, /<html lang="ar" dir="rtl">/);
@@ -122,23 +123,46 @@ assert.match(videosPage, /<script src="\/js\/track\.js" defer><\/script>/);
 assert.equal(videosPage.includes('href="/bio"'), false);
 assert.equal(bio.includes("tiktok/videos"), false);
 
-const start = videosPage.indexOf("function postedTime");
-const end = videosPage.indexOf("function safeThumb");
+assert.match(videosPage, /\/tiktok\/tiktok-order\.json/);
+assert.equal(videosPage.includes("sortVideos"), false);
+
+const order = JSON.parse(fs.readFileSync(path.join(root, "tiktok/tiktok-order.json"), "utf8"));
+assert.deepEqual(order.slugs, ["best-pitch-deck"]);
+assert.equal(order.profile, "https://www.tiktok.com/@sakhamarwan");
+const known = new Set(data.videos.map((video) => video.slug));
+order.slugs.forEach((slug) => assert.equal(known.has(slug), true, slug));
+
+const start = videosPage.indexOf("function orderSlugs");
+const end = videosPage.indexOf("function videoHref");
 assert.ok(start > 0 && end > start);
-const context = { Date, String };
+const context = { String };
 vm.createContext(context);
 vm.runInContext(
   videosPage.slice(start, end) +
-    "\nthis.postedTime = postedTime; this.sortVideos = sortVideos; this.videoHref = videoHref;",
+    "\nthis.orderSlugs = orderSlugs; this.orderVideos = orderVideos;",
   context
 );
-const sorted = context.sortVideos(data.videos.filter((video) => video && video.slug && video.title));
-assert.equal(sorted[0].slug, "invest-or-not-5");
-assert.ok(context.postedTime(sorted[0]) >= context.postedTime(sorted[1]));
-assert.equal(context.videoHref("invest-or-not-5"), "/bio/invest-or-not-5");
-assert.equal(context.videoHref("a b"), "/bio/a%20b");
-for (let i = 1; i < sorted.length; i++) {
-  assert.ok(context.postedTime(sorted[i - 1]) >= context.postedTime(sorted[i]));
+function slugsOf(list) {
+  return Array.from(list, (video) => String(video.slug));
 }
+function asList(value) {
+  return Array.from(value, (item) => String(item));
+}
+const ordered = context.orderVideos(data.videos, order.slugs);
+assert.deepEqual(slugsOf(ordered), ["best-pitch-deck"]);
+assert.deepEqual(
+  slugsOf(context.orderVideos(
+    [{ slug: "a", title: "A" }, { slug: "b", title: "B" }, { slug: "c", title: "C" }],
+    ["c", "missing", "a", "a"]
+  )),
+  ["c", "a"]
+);
+assert.deepEqual(asList(context.orderSlugs(["z"])), ["z"]);
+assert.deepEqual(asList(context.orderSlugs({ slugs: ["z"] })), ["z"]);
+const hrefStart = videosPage.indexOf("function videoHref");
+const hrefEnd = videosPage.indexOf("function safeThumb");
+vm.runInContext(videosPage.slice(hrefStart, hrefEnd) + "\nthis.videoHref = videoHref;", context);
+assert.equal(context.videoHref("best-pitch-deck"), "/bio/best-pitch-deck");
+assert.equal(context.videoHref("a b"), "/bio/a%20b");
 
 console.log("tiktok page checks passed");

@@ -103,23 +103,29 @@ html[dir="rtl"] .back svg{transform:scaleX(-1)}
 <script>
 (function () {
   var DATA_URL = "/content/videos.json";
+  var ORDER_URL = "/tiktok/tiktok-order.json";
   var html = document.documentElement;
   var videos = [];
 
-  function postedTime(v) {
-    var raw = v.postedAt || v.posted_at || "";
-    if (raw) {
-      var full = Date.parse(raw);
-      if (!isNaN(full)) return full;
-    }
-    if (v.date) {
-      var day = Date.parse(String(v.date).slice(0, 10) + "T00:00:00");
-      if (!isNaN(day)) return day;
-    }
-    return 0;
+  function orderSlugs(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.slugs)) return payload.slugs;
+    return [];
   }
-  function sortVideos(list) {
-    return list.slice().sort(function (a, b) { return postedTime(b) - postedTime(a); });
+  function orderVideos(list, slugs) {
+    var bySlug = {};
+    (list || []).forEach(function (v) {
+      if (v && v.slug && v.title) bySlug[v.slug] = v;
+    });
+    var out = [];
+    var seen = {};
+    (slugs || []).forEach(function (slug) {
+      slug = String(slug || "");
+      if (!slug || seen[slug] || !bySlug[slug]) return;
+      seen[slug] = true;
+      out.push(bySlug[slug]);
+    });
+    return out;
   }
   function videoHref(slug) {
     return "/bio/" + encodeURIComponent(String(slug || ""));
@@ -186,14 +192,17 @@ html[dir="rtl"] .back svg{transform:scaleX(-1)}
     setLang(html.lang === "ar" ? "en" : "ar");
   });
 
-  fetch(DATA_URL, { headers: { "Accept": "application/json" } })
-    .then(function (res) {
+  function loadJson(url) {
+    return fetch(url, { headers: { "Accept": "application/json" } }).then(function (res) {
       if (!res.ok) throw new Error("bad status");
       return res.json();
-    })
-    .then(function (data) {
+    });
+  }
+  Promise.all([loadJson(DATA_URL), loadJson(ORDER_URL)])
+    .then(function (pair) {
+      var data = pair[0] || {};
       var list = Array.isArray(data.videos) ? data.videos : [];
-      videos = sortVideos(list.filter(function (v) { return v && v.slug && v.title; }));
+      videos = orderVideos(list, orderSlugs(pair[1]));
       paint();
     })
     .catch(fail);
