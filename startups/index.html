@@ -275,6 +275,29 @@ footer a:hover{color:var(--ink)}
   var AR_DESC = "دليل الشركات الناشئة اللي استضافها مروان أبو سخا على Pitch على الماشي، للمنتدى الاقتصادي الفلسطيني.";
   var EN_DESC = "A directory of the startups Marwan Abu Sakha hosted on Pitch على الماشي, prepared for the Palestinian Economic Forum.";
   var SIZE_RANK = { Big: 0, Growing: 1, Small: 2, Early: 3 };
+  var SIZE_AR = { Big: "كبيرة", Growing: "بتكبر", Small: "صغيرة", Early: "مبكرة" };
+  var TYPE_AR = {
+    "a-class-investment-opportunity": {
+      name: "فرصة استثمارية من الفئة A",
+      description: "فرصة ممتازة: تراكشن قوي، مؤسسين أكفاء وتقييم معقول"
+    },
+    "high-potential-big-startup": {
+      name: "شركة كبيرة بإمكانيات عالية",
+      description: "شركات كبيرة جمعت جولات استثمار، راسخة وعندها مجال تكبر"
+    },
+    "growing-startup": {
+      name: "شركة ناشئة بتكبر",
+      description: "فرصة جيدة، الشركة بتكبر وتستاهل المتابعة"
+    },
+    "small-but-high-potential": {
+      name: "صغيرة بس بإمكانيات عالية",
+      description: "شركة صغيرة وأرقامها ببدايتها، بس المؤسس قوي والسوق كبير"
+    },
+    "early-watch": {
+      name: "مرحلة مبكرة",
+      description: "ببداياتها وممكن يكون إلها مستقبل"
+    }
+  };
   var html = document.documentElement;
   var state = { data: null, type: "all", sector: "", country: "", size: "" };
   var entered = false;
@@ -375,6 +398,27 @@ footer a:hover{color:var(--ink)}
     return "";
   }
 
+  function typeCopy(type) {
+    return type && TYPE_AR[type.id] ? TYPE_AR[type.id] : null;
+  }
+
+  function typeLabel(type) {
+    var copy = typeCopy(type);
+    if (html.lang === "ar" && copy) return copy.name;
+    return type.name || "";
+  }
+
+  function typeBlurb(type) {
+    var copy = typeCopy(type);
+    if (html.lang === "ar" && copy) return copy.description;
+    return type.description || "";
+  }
+
+  function sizeLabel(size) {
+    if (html.lang === "ar" && SIZE_AR[size]) return SIZE_AR[size];
+    return size;
+  }
+
   function matches(startup) {
     if (state.type !== "all") {
       var active = typeById(state.type);
@@ -435,6 +479,12 @@ footer a:hover{color:var(--ink)}
     return node;
   }
 
+  function labeled(text, arabic) {
+    var node = bdi(text, arabic ? "rtl" : "ltr");
+    node.lang = arabic ? "ar" : "en";
+    return node;
+  }
+
   function buildTypes() {
     var group = document.getElementById("types");
     group.replaceChildren();
@@ -453,9 +503,9 @@ footer a:hover{color:var(--ink)}
     types.forEach(function (type) {
       var btn = makeButton("type-btn", state.type === type.id);
       btn.dataset.type = type.id;
-      var label = (type.emoji ? type.emoji + " " : "") + type.name;
-      btn.setAttribute("aria-label", label + ", " + startupsOf(type).length);
-      btn.appendChild(bdi(label, "ltr"));
+      var label = (type.emoji ? type.emoji + " " : "") + typeLabel(type);
+      btn.setAttribute("aria-label", typeLabel(type) + "، " + startupsOf(type).length);
+      btn.appendChild(labeled(label, html.lang === "ar"));
       var count = document.createElement("span");
       count.className = "type-count";
       count.textContent = String(startupsOf(type).length);
@@ -496,7 +546,9 @@ footer a:hover{color:var(--ink)}
       var btn = makeButton("size-btn", state.size === size);
       btn.dataset.size = size;
       var emoji = sizeEmoji(size);
-      btn.appendChild(bdi((emoji ? emoji + " " : "") + size, "ltr"));
+      var sizeText = sizeLabel(size);
+      btn.setAttribute("aria-label", sizeText);
+      btn.appendChild(labeled((emoji ? emoji + " " : "") + sizeText, html.lang === "ar"));
       btn.addEventListener("click", function () { chooseSize(size); });
       group.appendChild(btn);
     });
@@ -521,9 +573,9 @@ footer a:hover{color:var(--ink)}
       descEl.textContent = t("كل الشركات اللي استضافها البرنامج.", "Every startup hosted on the show.");
       return;
     }
-    descEl.lang = "en";
-    descEl.dir = "ltr";
-    descEl.textContent = type.description || "";
+    descEl.lang = html.lang === "ar" ? "ar" : "en";
+    descEl.dir = html.lang === "ar" ? "rtl" : "ltr";
+    descEl.textContent = typeBlurb(type);
   }
 
   function linkBtn(href, className, track) {
@@ -552,13 +604,13 @@ footer a:hover{color:var(--ink)}
     dl.appendChild(wrap);
   }
 
-  function addTag(ul, text) {
+  function addTag(ul, text, lang) {
     if (text == null) return;
     var value = String(text).trim();
     if (!value) return;
     var li = document.createElement("li");
-    li.lang = "en";
-    li.dir = "ltr";
+    li.lang = lang === "ar" ? "ar" : "en";
+    li.dir = li.lang === "ar" ? "rtl" : "ltr";
     li.textContent = value;
     ul.appendChild(li);
   }
@@ -573,7 +625,7 @@ footer a:hover{color:var(--ink)}
     if (kind) {
       var kindP = document.createElement("p");
       kindP.className = "kind";
-      kindP.appendChild(bdi((kind.emoji ? kind.emoji + " " : "") + kind.name, "ltr"));
+      kindP.appendChild(labeled((kind.emoji ? kind.emoji + " " : "") + typeLabel(kind), html.lang === "ar"));
       article.appendChild(kindP);
     }
 
@@ -623,7 +675,7 @@ footer a:hover{color:var(--ink)}
     tags.className = "tags";
     addTag(tags, startup.sector);
     addTag(tags, startup.country);
-    if (startup.size) addTag(tags, (startup.size_emoji ? startup.size_emoji + " " : "") + startup.size);
+    if (startup.size) addTag(tags, (startup.size_emoji ? startup.size_emoji + " " : "") + sizeLabel(startup.size), html.lang);
     if (tags.childNodes.length) article.appendChild(tags);
 
     var actions = document.createElement("div");
@@ -641,13 +693,8 @@ footer a:hover{color:var(--ink)}
     }
     var reel = cleanUrl(startup.reel_url);
     if (reel) {
-      var watch = linkBtn(reel, website || app ? "btn ghost" : "btn", (startup.name || "Startup") + " · Watch on Pitch 3al Mashi");
-      if (html.lang === "ar") {
-        watch.appendChild(document.createTextNode("شاهد على "));
-        watch.appendChild(bdi("Pitch على الماشي", "ltr"));
-      } else {
-        watch.textContent = "Watch on Pitch 3al Mashi";
-      }
+      var watch = linkBtn(reel, website || app ? "btn ghost" : "btn", (startup.name || "Startup") + " · Watch the episode");
+      watch.textContent = t("شاهد الحلقة", "Watch the episode");
       actions.appendChild(watch);
     }
     if (actions.childNodes.length) article.appendChild(actions);
