@@ -57,8 +57,8 @@ footer a:hover{color:var(--ink)}
 </header>
 <main>
   <div class="wrap">
-    <h1 id="thanks-title">تم حجز مقعدك مبدئياً</h1>
-    <p id="thanks-body">مقعدك محجوز لمدة يومين لحين إتمام الدفع</p>
+    <h1 id="thanks-title">بنحوّلك للدفع</h1>
+    <p id="thanks-body">إذا ما تحوّلت الصفحة، كمّل الدفع من الزر.</p>
     <ul class="pay-summary" id="thanks-summary">
       <li><span>الورشة</span><b>ورشة Grok Bot</b></li>
       <li><span>التاريخ</span><b>18 و19 ديسمبر 2026</b></li>
@@ -92,14 +92,11 @@ footer a:hover{color:var(--ink)}
             if (!sent) fetch(endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: body, keepalive: true }).catch(function () {});
           } catch (err) {}
         }
-        var payTimer = setTimeout(function () {
-          logPay("redirect");
-          window.location.assign(payUrl);
-        }, 3000);
         pay.addEventListener("click", function () {
-          clearTimeout(payTimer);
           logPay("button");
         });
+        logPay("redirect");
+        window.location.assign(payUrl);
       })();
     </script>
     <a class="back" href="/grok-workshop">العودة إلى الورشة</a>

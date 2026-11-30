@@ -45,8 +45,12 @@ assert.match(register, /data-netlify="true"/);
 assert.match(register, /netlify-honeypot="bot-field"/);
 assert.match(register, /name="form-name" value="grok-workshop"/);
 assert.match(register, /name="bot-field"/);
-for (const field of ["name", "email", "role", "phone", "city"]) {
+for (const field of ["name", "email"]) {
   assert.match(register, new RegExp(`name="${field}"[^>]*required|required[^>]*name="${field}"`));
+}
+for (const field of ["role", "phone", "city"]) {
+  assert.match(register, new RegExp(`name="${field}"`));
+  assert.equal(new RegExp(`<input[^>]*name="${field}"[^>]*required|<input[^>]*required[^>]*name="${field}"`).test(register), false, field + " stays optional");
 }
 assert.match(register, /id="phone"[^>]*dir="ltr"/);
 assert.ok(sitemap.includes("https://marwandoesai.com/grok-workshop"));
@@ -56,8 +60,9 @@ const jpg = fs.statSync(path.join(root, "grok-workshop/marwan.jpg")).size;
 assert.ok(webp < 80000, "webp " + webp);
 assert.ok(jpg < 80000, "jpg " + jpg);
 
-assert.match(thanks, /تم حجز مقعدك مبدئياً/);
-assert.match(register, /تم حجز مقعدك مبدئياً/);
+assert.match(thanks, /بنحوّلك للدفع/);
+assert.equal(thanks.includes("مقعدك محجوز لمدة يومين لحين إتمام الدفع"), false);
+assert.equal(register.includes("تم حجز مقعدك مبدئياً"), false);
 assert.equal(page.includes("780"), false);
 assert.equal(page.includes("درهم"), false);
 assert.equal(page.includes("السعر للشخص وشامل الضريبة، وفي فاتورة ضريبية إذا الشركة رح تدفع"), false);
@@ -77,7 +82,16 @@ assert.match(register, /2026-12-18/);
 assert.equal(register.includes("2026-12-19"), false);
 assert.equal(register.includes("2027-01-30"), false);
 assert.equal(register.includes("next-session"), false);
-assert.match(register, /سجّل اسمك للجلسة الجاية/);
+assert.equal(register.includes("سجّل اسمك للجلسة الجاية"), false);
+assert.match(register, /احجز وادفع الآن/);
+assert.match(register, /id="course-title"/);
+assert.match(register, /شو شامل المقعد/);
+assert.match(register, /المجموع/);
+assert.match(register, /مسودة: أكّدها مروان/);
+assert.match(register, /id="faq-title"/);
+assert.match(register, /\/\.netlify\/functions\/pay-click/);
+assert.equal(page.includes("مقعدك محجوز لمدة يومين لحين إتمام الدفع"), false);
+assert.match(page, /احجز مقعدك/);
 assert.equal(register.includes("باقي أماكن قليلة"), false);
 assert.equal(register.includes("few-seats"), false);
 assert.equal(register.includes("seat-shake"), false);
@@ -130,13 +144,13 @@ assert.match(register, /value="waitlist"/);
 assert.match(register, /قائمة الانتظار للجلسات القادمة/);
 assert.match(register, /id="thanks-waitlist"/);
 assert.match(register, /بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية/);
-assert.match(register, /ادفع الآن لتأكيد مقعدك/);
+assert.equal(register.includes("ادفع الآن لتأكيد مقعدك"), false);
 assert.match(register, /https:\/\/buy\.stripe\.com\/9B66oH0ewePha0b8F6cEw0Y\?prefilled_email=/);
-assert.match(register, /مقعدك محجوز لمدة يومين لحين إتمام الدفع/);
+assert.equal(register.includes("مقعدك محجوز لمدة يومين لحين إتمام الدفع"), false);
 assert.match(register, /تقدر تدفع بـ <bdi class="latin" lang="en" dir="ltr">Apple Pay<\/bdi> أو بالبطاقة/);
 assert.match(register, /6:00–8:00 مساءً بتوقيت عمّان والرياض/);
 assert.match(register, /7:00–9:00 مساءً بتوقيت دبي/);
-assert.match(register, /إرسال طلب الحجز/);
+assert.equal(register.includes("إرسال طلب الحجز"), false);
 assert.match(thanks, /تقدر تدفع بـ Apple Pay أو بالبطاقة/);
 assert.match(register, /18 و19 ديسمبر 2026/);
 assert.match(register, /window\.location\.assign\(payUrl\)/);

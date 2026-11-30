@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>احجز مقعدك | ورشة Grok Bot</title>
-<meta name="description" content="سجّل اسمك لورشة Grok Bot، 18 و19 ديسمبر 2026. 6:00–8:00 مساءً بتوقيت عمّان والرياض، و7:00–9:00 مساءً بتوقيت دبي. 780 درهم للشخص، شامل الضريبة.">
+<title>احجز وادفع | ورشة Grok Bot</title>
+<meta name="description" content="احجز مقعدك في ورشة Grok Bot وادفع الآن. 18 و19 ديسمبر 2026. 6:00–8:00 مساءً بتوقيت عمّان والرياض، و7:00–9:00 مساءً بتوقيت دبي. 780 درهم للشخص، شامل الضريبة.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://marwandoesai.com/grok-workshop/register">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,6 +23,8 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none !important}
+html{scroll-padding-top:88px}
+#register,#thanks-waitlist,#redirecting{scroll-margin-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
@@ -38,52 +40,76 @@ header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .fx-note{margin:0;color:var(--muted);font-size:13px;text-align:end;width:100%}
 main{padding:28px 0 48px}
 h1{font-size:clamp(30px,6vw,42px);line-height:1.3;margin:0 0 8px}
-.sub{margin:0 0 18px;color:var(--ink2)}
-.sessions{display:grid;gap:12px}
-.session{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg);display:grid;gap:8px}
-.session h2{margin:0;font-size:18px}
-.session.is-full h2,.session.is-full .when{color:var(--muted)}
-.session .when{margin:0;color:var(--muted);font-size:14px}
+h2{font-size:18px;line-height:1.4;margin:0}
+.sub{margin:0 0 16px;color:var(--ink2)}
+.checkout{display:grid;gap:16px}
+.summary,.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.facts{display:grid;gap:10px;margin:0 0 16px;padding:0}
+.facts div{display:grid;grid-template-columns:4.5em 1fr;gap:10px;align-items:baseline}
+.facts dt{margin:0;color:var(--muted);font-size:14px}
+.facts dd{margin:0;font-weight:600}
 .times{display:grid;gap:2px}
 .times span{display:block}
-.session .seats{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:2px 0 6px;inline-size:100%}
-.session .left{display:inline-block;align-self:flex-start;font-weight:700;font-size:36px;line-height:1;font-variant-numeric:tabular-nums;font-feature-settings:"locl" 0}
+.includes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.includes li{display:flex;gap:8px;align-items:flex-start}
+.icon{width:20px;height:20px;flex:none;margin-top:4px;color:var(--amber)}
+.scarcity{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.seats{display:flex;flex-direction:column;align-items:stretch;gap:0;inline-size:100%}
+.seats .left{display:inline-block;align-self:flex-start;font-weight:700;font-size:36px;line-height:1;font-variant-numeric:tabular-nums;font-feature-settings:"locl" 0}
 .seats-label{align-self:flex-start;margin-block-start:2px;color:var(--muted);font-size:13px;font-weight:500;line-height:1.35}
 .capacity{position:relative;inline-size:100%;block-size:4px;margin-block-start:8px;background:#E5E1D8;border-radius:999px;overflow:hidden}
 .capacity-fill{position:absolute;inset-block:0;inset-inline-start:0;background:#B8860B;border-radius:inherit}
 .capacity-caption{margin:4px 0 0;color:var(--muted);font-size:12px;font-weight:400;line-height:1.4}
 .capacity-caption .latin{font-feature-settings:"locl" 0}
-.session-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--amber);color:var(--ink)}
-.btn:disabled{background:#E7E2D8;color:var(--muted);cursor:not-allowed}
-.btn.full{width:100%}
-.waitlist{background:#fff;margin-top:18px}
-.waitlist .btn{width:100%;background:transparent;color:var(--ink);border:1px solid var(--ink);white-space:normal;line-height:1.45;text-align:center}
-.waitlist .btn:hover{background:var(--ink);color:var(--on)}
-.pay-note{margin:14px 0 0;color:var(--ink2);font-size:15px}
-.form-card{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px}
 .hint{margin:0 0 14px;color:var(--muted)}
 .fields{display:grid;gap:14px}
 .field{display:grid;gap:6px}
+.field.is-single{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .field label{font-weight:500;font-size:15px}
 .field input,.field select{width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 .field input[dir="ltr"]{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;text-align:start}
+.optional{margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+.optional summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;list-style:none}
+.optional summary::-webkit-details-marker{display:none}
+.optional .fields{margin:4px 0 8px}
 .field-error,.form-error{margin:0;color:#8A3B2C;font-size:14px;font-weight:500}
-.thanks h2{margin:0}
-.thanks p{margin:0;color:var(--ink2)}
-.pay-step{display:grid;gap:14px}
-.pay-summary{list-style:none;margin:0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:8px}
-.pay-summary li{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.pay-summary span{color:var(--muted);font-size:14px}
-.pay-summary b{font-weight:600}
-.pay-methods{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.buy-point{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.buy-point .line{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.buy-point .line span{color:var(--muted)}
+.buy-point .total{padding-top:8px;border-top:1px solid var(--line)}
+.buy-point .total span{color:var(--ink);font-weight:700}
+.buy-point .total b{font-size:28px;line-height:1}
+.tax{margin:0;color:var(--muted);font-size:13px}
+.pay-methods{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;color:var(--muted);font-size:13px;flex-wrap:wrap}
 .pay-methods svg{display:block;flex:none}
-body.paying::before{content:"";position:fixed;inset:0;background:rgba(26,26,26,.35);z-index:15}
-body.paying .form-card{position:fixed;z-index:20;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:0;border-top:3px solid #B8860B;box-shadow:0 16px 40px rgba(26,26,26,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--amber);color:var(--ink)}
+.btn:disabled{background:#E7E2D8;color:var(--muted);cursor:not-allowed}
+.btn.full{width:100%;margin-top:16px}
+.refund{margin:14px 0 0;padding:10px 12px;border:1px dashed var(--amber);border-radius:12px;background:rgba(184,134,11,.08);color:var(--ink2);font-size:14px;line-height:1.6}
+.draft{display:inline-block;margin-inline-end:6px;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--on);font-size:12px;font-weight:700;line-height:1.7}
+.text-link{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.faq{margin-top:28px}
+.faq h2{font-size:22px;margin-bottom:4px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .chev{width:20px;height:20px;flex:none;transition:transform .2s var(--ease)}
+.faq details[open] .chev{transform:rotate(180deg)}
+.faq details p{margin:0 0 8px;color:var(--ink2)}
+.waitlist{background:#fff;margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
+.waitlist .when{margin:0;color:var(--muted);font-size:15px}
+.waitlist .btn{width:100%;margin-top:0;background:transparent;color:var(--ink);border:1px solid var(--ink);white-space:normal;line-height:1.45;text-align:center}
+.waitlist .btn:hover{background:var(--ink);color:var(--on)}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
 footer a{color:var(--muted);text-decoration:none}
 @media (max-width:640px){.wrap{padding:0 20px}.top .wrap{align-items:flex-start}}
+@media (min-width:900px){
+  .wrap{max-width:980px}
+  .checkout{grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .summary{position:sticky;top:88px}
+}
 </style>
 </head>
 <body>
@@ -101,91 +127,129 @@ footer a{color:var(--muted);text-decoration:none}
 </header>
 <main>
   <div class="wrap">
-    <div class="session-head">
-      <h1>سجّل اسمك للجلسة الجاية</h1>
-    </div>
-    <p class="sub">18 و19 ديسمبر 2026 • <bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي.</p>
-    <div class="sessions">
-      <article class="session" data-session="2026-12-18">
-        <h2>18 و19 ديسمبر 2026</h2>
-        <p class="when"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p>
-        <div class="seats" hidden></div>
-        <button class="btn session-go" type="button">احجز مقعدك</button>
-      </article>
-    </div>
-    <article class="session waitlist" data-session="waitlist">
-      <h2>قائمة الانتظار للجلسات القادمة</h2>
-      <p class="when">إذا التاريخ الجاي لسا مو محدد، سجّل اسمك وبنخبرك بالإيميل أول ما ينفتح.</p>
-      <button class="btn session-go" type="button">سجّل اسمك على قائمة الانتظار للجلسات القادمة</button>
-    </article>
+    <div class="checkout">
+      <section class="summary" aria-labelledby="course-title">
+        <h1 id="course-title">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></h1>
+        <p class="sub">يومين أونلاين مع مروان أبو سخا.</p>
+        <dl class="facts">
+          <div>
+            <dt>التاريخ</dt>
+            <dd id="summary-date">18 و19 ديسمبر 2026</dd>
+          </div>
+          <div>
+            <dt>الوقت</dt>
+            <dd>
+              <span class="times">
+                <span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span>
+                <span><bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>الشكل</dt>
+            <dd>أونلاين مباشرة</dd>
+          </div>
+        </dl>
+        <h2>شو شامل المقعد</h2>
+        <ul class="includes">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>يومين تطبيق مباشر، ساعتين كل يوم</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>مساعد شخصي، وفريق وكلاء لشركتك</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>دليل الإعداد، 23 صفحة، بعد الورشة</span></li>
+        </ul>
+        <div class="scarcity" id="scarcity" hidden></div>
+      </section>
 
-    <div class="form-card" id="register">
-      <div class="thanks" id="thanks" hidden tabindex="-1">
-        <div id="thanks-seat" class="pay-step">
-          <h2>تم حجز مقعدك مبدئياً!</h2>
-          <ul class="pay-summary">
-            <li><span>الورشة</span><b>ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></b></li>
-            <li><span>التاريخ</span><b id="pay-date">18 و19 ديسمبر 2026</b></li>
-            <li><span>الوقت</span><b><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</b></li>
-            <li><span>السعر</span><b><span class="money">780</span> <span class="money-label">درهم</span></b></li>
-          </ul>
-          <p>مقعدك محجوز لمدة يومين لحين إتمام الدفع</p>
-          <a class="btn full" id="pay-now" href="https://buy.stripe.com/9B66oH0ewePha0b8F6cEw0Y">ادفع الآن لتأكيد مقعدك</a>
-          <p class="pay-methods">
+      <div class="form-card" id="register">
+        <div id="thanks-waitlist" hidden tabindex="-1">
+          <h2>تم تسجيلك على قائمة الانتظار</h2>
+          <p>اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</p>
+        </div>
+        <div id="redirecting" hidden tabindex="-1">
+          <h2>بنحوّلك للدفع</h2>
+          <p>إذا ما تحوّلت الصفحة، كمّل من الزر.</p>
+          <a class="btn full" id="pay-now" href="https://buy.stripe.com/9B66oH0ewePha0b8F6cEw0Y">احجز وادفع الآن</a>
+        </div>
+        <form name="grok-workshop" method="POST" action="/grok-workshop/thanks" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8" novalidate>
+          <h2 id="form-title">بياناتك</h2>
+          <p class="hint" id="form-hint">اسمك وإيميلك مطلوبين. باقي التفاصيل اختيارية.</p>
+          <input type="hidden" name="form-name" value="grok-workshop">
+          <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="fields">
+            <div class="field is-single" id="session-field">
+              <label for="session">الجلسة</label>
+              <select id="session" name="session" required tabindex="-1">
+                <option value="2026-12-18" selected>18 و19 ديسمبر 2026</option>
+                <option value="waitlist">قائمة الانتظار للجلسات القادمة</option>
+              </select>
+              <p class="field-error" id="session-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="full-name">اسمك الكامل</label>
+              <input id="full-name" name="name" type="text" autocomplete="name" required maxlength="120">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">إيميلك</label>
+              <input id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required maxlength="160" spellcheck="false">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+          </div>
+          <details class="optional">
+            <summary>تفاصيل إضافية، اختيارية</summary>
+            <div class="fields">
+              <div class="field">
+                <label for="role">المنصب (اختياري)</label>
+                <input id="role" name="role" type="text" autocomplete="organization-title" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="phone">رقم التلفون (اختياري)</label>
+                <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="30">
+              </div>
+              <div class="field">
+                <label for="city">المدينة (اختياري)</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80">
+              </div>
+            </div>
+          </details>
+          <div class="buy-point" id="buy-point">
+            <div class="line"><span>السعر</span><b><span class="money">780</span> <span class="money-label">درهم</span></b></div>
+            <div class="line total"><span>المجموع</span><b class="serif"><span class="money">780</span> <span class="money-label">درهم</span></b></div>
+            <p class="tax">للشخص، شامل الضريبة.</p>
+          </div>
+          <p class="pay-methods" id="pay-methods">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.9-.8c-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.3 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.9.7 1.9-1.1 2.6-2.2c.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.8-2.2-3.5zM14.7 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
             <svg viewBox="0 0 24 24" width="20" height="16" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 10h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
             تقدر تدفع بـ <bdi class="latin" lang="en" dir="ltr">Apple Pay</bdi> أو بالبطاقة
           </p>
-        </div>
-        <div id="thanks-waitlist" hidden>
-          <h2>تم تسجيلك على قائمة الانتظار</h2>
-          <p>اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</p>
-        </div>
+          <p class="form-error" id="form-error" hidden role="alert">ما وصل الطلب. تأكد من النت وجرّب مرة تانية.</p>
+          <button class="text-link" type="button" id="back-to-pay" hidden>رجوع للدفع</button>
+          <button class="btn full" type="submit"><span class="btn-label">احجز وادفع الآن</span></button>
+          <p class="refund" id="refund"><span class="draft">مسودة: أكّدها مروان</span> الاسترداد: بنرجّع المبلغ كامل إذا ألغيت قبل موعد الورشة. هاد النص مؤقت، ومش سياسة نهائية.</p>
+        </form>
       </div>
-      <form name="grok-workshop" method="POST" action="/grok-workshop/thanks" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8" novalidate>
-        <h2 id="form-title">سجّل مقعدك</h2>
-        <p class="hint" id="form-hint">الورشة يومين: 18 و19 ديسمبر 2026. عبّي بياناتك. كل الحقول مطلوبة.</p>
-        <input type="hidden" name="form-name" value="grok-workshop">
-        <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="fields">
-          <div class="field">
-            <label for="session">الجلسة</label>
-            <select id="session" name="session" required>
-              <option value="2026-12-18" selected>18 و19 ديسمبر 2026</option>
-              <option value="waitlist">قائمة الانتظار للجلسات القادمة</option>
-            </select>
-            <p class="field-error" id="session-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="full-name">اسمك الكامل</label>
-            <input id="full-name" name="name" type="text" autocomplete="name" required maxlength="120">
-            <p class="field-error" id="name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="email">إيميلك</label>
-            <input id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required maxlength="160" spellcheck="false">
-            <p class="field-error" id="email-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="role">شو منصبك؟</label>
-            <input id="role" name="role" type="text" autocomplete="organization-title" placeholder="مثلًا: صاحب شركة، مدير عام" required maxlength="120">
-            <p class="field-error" id="role-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="phone">رقم تلفونك</label>
-            <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx" required maxlength="30">
-            <p class="field-error" id="phone-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="city">مدينتك</label>
-            <input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="80">
-            <p class="field-error" id="city-error" hidden></p>
-          </div>
-        </div>
-        <p class="form-error" id="form-error" hidden role="alert">ما وصل الطلب. تأكد من النت وجرّب مرة تانية.</p>
-        <button class="btn full" type="submit" style="margin-top:16px"><span class="btn-label">إرسال طلب الحجز</span></button>
-      </form>
     </div>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">أسئلة سريعة</h2>
+      <details>
+        <summary>متى ووين الورشة؟ <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>18 و19 ديسمبر 2026، أونلاين. 6:00–8:00 مساءً بتوقيت عمّان والرياض، و7:00–9:00 مساءً بتوقيت دبي.</p>
+      </details>
+      <details>
+        <summary>شو شامل السعر؟ <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>يومين تطبيق مباشر، مساعد شخصي مع فريق وكلاء، ودليل الإعداد من 23 صفحة بعد الورشة. السعر للشخص، شامل الضريبة.</p>
+      </details>
+      <details>
+        <summary>كيف بدفع؟ <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>بتكتب اسمك وإيميلك، وبعدين بنحوّلك لصفحة الدفع. البطاقة وApple Pay الاتنين متاحين. المقعد بيثبت لما يكتمل الدفع.</p>
+      </details>
+    </section>
+
+    <article class="waitlist" data-session="waitlist">
+      <h2>قائمة الانتظار للجلسات القادمة</h2>
+      <p class="when">إذا التاريخ الجاي لسا مو محدد، سجّل اسمك وبنخبرك بالإيميل أول ما ينفتح.</p>
+      <button class="btn session-go" type="button">سجّل اسمك على قائمة الانتظار للجلسات القادمة</button>
+    </article>
   </div>
 </main>
 <footer>
@@ -194,7 +258,9 @@ footer a{color:var(--muted);text-decoration:none}
 <script>
 (function () {
   var form = document.querySelector("form[name=grok-workshop]");
-  var payTimer = 0;
+  var button = form.querySelector("button[type=submit]");
+  var label = button.querySelector(".btn-label");
+  var seatRows = [];
   function logPay(source) {
     try {
       var body = JSON.stringify({
@@ -209,13 +275,8 @@ footer a{color:var(--muted);text-decoration:none}
     } catch (err) {}
   }
   document.getElementById("pay-now").addEventListener("click", function () {
-    if (payTimer) clearTimeout(payTimer);
     logPay("button");
   });
-  var button = form.querySelector("button[type=submit]");
-  var label = button.querySelector(".btn-label");
-  var whenAmman = "6:00–8:00";
-  var whenDubai = "7:00–9:00";
   function seatsLeftLabel(n) {
     if (n === 0) return "اكتمل العدد";
     if (n === 1) return "مقعد متبقي بهالدفعة";
@@ -231,45 +292,25 @@ footer a{color:var(--muted);text-decoration:none}
     node.textContent = String(value);
     return node;
   }
-  function makeCard(row) {
+  function rowIsFull(row) {
+    return Boolean(row.closed) || row.full || row.seatsLeft === 0;
+  }
+  function paintScarcity(row) {
+    var box = document.getElementById("scarcity");
+    if (!row) {
+      box.hidden = true;
+      box.textContent = "";
+      return;
+    }
     var closed = Boolean(row.closed);
-    var full = closed || row.full || row.seatsLeft === 0;
     var left = closed ? 0 : row.seatsLeft;
     var capacity = row.capacity;
     var booked = Math.max(0, capacity - left);
-    var card = document.createElement("article");
-    var title = document.createElement("h2");
-    var when = document.createElement("p");
     var seats = document.createElement("div");
     var seatsLabel = document.createElement("span");
     var meter = document.createElement("div");
     var fill = document.createElement("span");
     var caption = document.createElement("p");
-    var btn = document.createElement("button");
-    card.className = "session" + (full ? " is-full" : "");
-    card.setAttribute("data-session", row.id);
-    title.textContent = row.label || "";
-    when.className = "when";
-    var times = document.createElement("span");
-    var lineOne = document.createElement("span");
-    var lineTwo = document.createElement("span");
-    var amman = document.createElement("bdi");
-    var dubai = document.createElement("bdi");
-    times.className = "times";
-    amman.className = "latin";
-    amman.dir = "ltr";
-    amman.textContent = whenAmman;
-    dubai.className = "latin";
-    dubai.dir = "ltr";
-    dubai.textContent = whenDubai;
-    lineOne.appendChild(amman);
-    lineOne.appendChild(document.createTextNode(" مساءً بتوقيت عمّان والرياض"));
-    lineTwo.appendChild(document.createTextNode("• "));
-    lineTwo.appendChild(dubai);
-    lineTwo.appendChild(document.createTextNode(" مساءً بتوقيت دبي"));
-    times.appendChild(lineOne);
-    times.appendChild(lineTwo);
-    when.appendChild(times);
     seats.className = "seats";
     if (left > 0) seats.appendChild(westernDigits("b", "left", left));
     seatsLabel.className = "seats-label";
@@ -290,35 +331,38 @@ footer a{color:var(--muted);text-decoration:none}
     caption.appendChild(document.createTextNode(" من "));
     caption.appendChild(westernDigits("bdi", "latin", capacity));
     caption.appendChild(document.createTextNode(" محجوز"));
-    btn.className = "btn session-go";
-    btn.type = "button";
-    btn.disabled = full;
-    btn.textContent = closed ? "التسجيل مغلق" : full ? "مكتمل العدد" : "احجز مقعدك";
     seats.appendChild(seatsLabel);
     seats.appendChild(meter);
     seats.appendChild(caption);
-    card.appendChild(title);
-    card.appendChild(when);
-    card.appendChild(seats);
-    card.appendChild(btn);
-    return card;
+    box.hidden = false;
+    box.textContent = "";
+    box.appendChild(seats);
+  }
+  function currentSeat() {
+    var id = form.elements.session.value;
+    var i;
+    for (i = 0; i < seatRows.length; i++) if (seatRows[i].id === id) return seatRows[i];
+    return null;
+  }
+  function firstOpen() {
+    var i;
+    for (i = 0; i < seatRows.length; i++) if (!rowIsFull(seatRows[i])) return seatRows[i];
+    return null;
+  }
+  function shownSession() {
+    return currentSeat() || firstOpen() || seatRows[0] || null;
   }
   function paintSeats(list) {
     if (!list || !list.length) return;
-    var root = document.querySelector(".sessions");
+    seatRows = list;
     var select = document.getElementById("session");
-    var sub = document.querySelector("main .sub");
     var previous = form.elements.session.value;
     var open = null;
     var i;
-    root.textContent = "";
     select.textContent = "";
     for (i = 0; i < list.length; i++) {
       var row = list[i];
-      var full = row.closed || row.full || row.seatsLeft === 0;
-      root.appendChild(makeCard(row));
-      if (full) continue;
-      open = row;
+      if (!rowIsFull(row) && !open) open = row;
       var option = document.createElement("option");
       option.value = row.id;
       option.textContent = row.label;
@@ -329,8 +373,13 @@ footer a{color:var(--muted);text-decoration:none}
     wait.textContent = "قائمة الانتظار للجلسات القادمة";
     select.appendChild(wait);
     if (previous === "waitlist") select.value = "waitlist";
+    else if (previous && select.querySelector('option[value="' + previous + '"]')) select.value = previous;
     else if (open) select.value = open.id;
-    if (open && sub) sub.textContent = open.label + " • 6:00–8:00 مساءً بتوقيت عمّان والرياض • 7:00–9:00 مساءً بتوقيت دبي";
+    else if (list[0]) select.value = list[0].id;
+    var single = list.length <= 1;
+    document.getElementById("session-field").classList.toggle("is-single", single);
+    select.tabIndex = single ? -1 : 0;
+    paintScarcity(shownSession());
     applySessionMode();
   }
   function loadSeats() {
@@ -341,11 +390,7 @@ footer a{color:var(--muted);text-decoration:none}
       paintSeats(data.sessions);
     });
   }
-  loadSeats().catch(function () {
-    var seats = document.querySelectorAll(".seats");
-    var i;
-    for (i = 0; i < seats.length; i++) seats[i].hidden = true;
-  });
+  loadSeats().catch(function () {});
   function sessionIsWaitlist() {
     return form.elements.session.value === "waitlist";
   }
@@ -353,24 +398,52 @@ footer a{color:var(--muted);text-decoration:none}
     var waitlist = sessionIsWaitlist();
     var chosen = form.elements.session.options[form.elements.session.selectedIndex];
     var dateLabel = chosen && chosen.value !== "waitlist" ? chosen.textContent : "18 و19 ديسمبر 2026";
-    var payDate = document.getElementById("pay-date");
+    var shown = shownSession();
+    if (shown && shown.label) dateLabel = waitlist ? shown.label : (chosen && chosen.value !== "waitlist" ? chosen.textContent : shown.label);
+    var dateEl = document.getElementById("summary-date");
+    if (dateEl) dateEl.textContent = dateLabel;
     document.getElementById("form-hint").textContent = waitlist
-      ? "قائمة الانتظار للجلسات القادمة. عبّي بياناتك، وبنراسلك أول ما ينفتح تاريخ جديد."
-      : "الورشة يومين: " + dateLabel + ". عبّي بياناتك. كل الحقول مطلوبة.";
-    document.getElementById("form-title").textContent = waitlist ? "قائمة الانتظار للجلسات القادمة" : "سجّل مقعدك";
-    if (payDate && !waitlist) payDate.textContent = dateLabel;
+      ? "قائمة الانتظار للجلسات القادمة. بنراسلك أول ما ينفتح تاريخ جديد."
+      : "اسمك وإيميلك مطلوبين. باقي التفاصيل اختيارية.";
+    document.getElementById("form-title").textContent = waitlist ? "قائمة الانتظار للجلسات القادمة" : "بياناتك";
+    document.getElementById("buy-point").hidden = waitlist;
+    document.getElementById("pay-methods").hidden = waitlist;
+    document.getElementById("refund").hidden = waitlist;
+    document.getElementById("back-to-pay").hidden = !waitlist || !seatRows.length;
     form.action = waitlist ? "/grok-workshop/thanks?list=waitlist" : "/grok-workshop/thanks";
-    if (!button.disabled) label.textContent = waitlist ? "سجّلني على القائمة" : "إرسال طلب الحجز";
+    var paying = shownSession();
+    if (waitlist) {
+      button.disabled = false;
+      label.textContent = "سجّلني على القائمة";
+    } else if (paying && rowIsFull(paying)) {
+      button.disabled = true;
+      label.textContent = "مكتمل العدد";
+    } else {
+      button.disabled = false;
+      label.textContent = "احجز وادفع الآن";
+    }
   }
   document.querySelector("main").addEventListener("click", function (event) {
     var btn = event.target.closest(".session-go");
     if (!btn || btn.disabled) return;
     form.elements.session.value = btn.parentNode.getAttribute("data-session");
+    paintScarcity(shownSession());
     applySessionMode();
     document.getElementById("register").scrollIntoView({ block: "start" });
     form.elements.name.focus();
   });
-  form.elements.session.addEventListener("change", applySessionMode);
+  document.getElementById("back-to-pay").addEventListener("click", function () {
+    var target = firstOpen() || seatRows[0];
+    if (!target) return;
+    form.elements.session.value = target.id;
+    paintScarcity(target);
+    applySessionMode();
+    form.elements.name.focus();
+  });
+  form.elements.session.addEventListener("change", function () {
+    paintScarcity(shownSession());
+    applySessionMode();
+  });
   fetch("/grok-workshop/rates.json").then(function (res) { return res.json(); }).then(function (rates) {
     var select = document.getElementById("currency");
     var note = document.getElementById("fx-note");
@@ -421,9 +494,8 @@ footer a{color:var(--muted);text-decoration:none}
     }).catch(function () {});
   }).catch(function () {});
 
-  var thanks = document.getElementById("thanks");
   var error = document.getElementById("form-error");
-  var messages = { name: "اكتب اسمك الكامل", email: "اكتب إيميل صحيح", role: "اكتب منصبك", phone: "اكتب رقم تلفونك", city: "اكتب مدينتك", session: "اختار الجلسة" };
+  var messages = { name: "اكتب اسمك الكامل", email: "اكتب إيميل صحيح", session: "اختار الجلسة" };
   function applyMessages() {
     var first = null;
     var key;
@@ -479,23 +551,24 @@ footer a{color:var(--muted);text-decoration:none}
     }).then(function (response) {
       if (!response.ok) throw new Error("form");
       var waitlist = sessionIsWaitlist();
-      document.getElementById("thanks-seat").hidden = waitlist;
-      document.getElementById("thanks-waitlist").hidden = !waitlist;
-      form.hidden = true;
-      thanks.hidden = false;
-      thanks.focus();
-      var box = document.getElementById("register");
-      window.scrollTo(0, box.getBoundingClientRect().top + window.pageYOffset - 16);
-      loadSeats().catch(function () {});
-      if (!waitlist) {
-        document.body.classList.add("paying");
-        var payUrl = "https://buy.stripe.com/9B66oH0ewePha0b8F6cEw0Y?prefilled_email=" + encodeURIComponent(String(form.elements.email.value || "").trim());
-        document.getElementById("pay-now").href = payUrl;
-        payTimer = setTimeout(function () {
-          logPay("redirect");
-          window.location.assign(payUrl);
-        }, 3000);
+      if (waitlist) {
+        form.hidden = true;
+        var done = document.getElementById("thanks-waitlist");
+        done.hidden = false;
+        document.getElementById("register").scrollIntoView({ block: "start" });
+        done.focus();
+        return;
       }
+      var email = String(form.elements.email.value || "").trim();
+      var payUrl = "https://buy.stripe.com/9B66oH0ewePha0b8F6cEw0Y?prefilled_email=" + encodeURIComponent(email);
+      var payLink = document.getElementById("pay-now");
+      payLink.href = payUrl;
+      form.hidden = true;
+      var redirecting = document.getElementById("redirecting");
+      redirecting.hidden = false;
+      redirecting.focus();
+      logPay("redirect");
+      window.location.assign(payUrl);
     }).catch(function (err) {
       button.disabled = false;
       applySessionMode();
