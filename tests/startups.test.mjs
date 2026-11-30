@@ -4,18 +4,35 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const html = fs.readFileSync(path.join(root, "startups/index.html"), "utf8");
-const readme = fs.readFileSync(path.join(root, "startups/README.md"), "utf8");
-const data = JSON.parse(fs.readFileSync(path.join(root, "startups/data.json"), "utf8"));
+const html = fs.readFileSync(path.join(root, "pef-startups/index.html"), "utf8");
+const readme = fs.readFileSync(path.join(root, "pef-startups/README.md"), "utf8");
+const data = JSON.parse(fs.readFileSync(path.join(root, "pef-startups/data.json"), "utf8"));
 const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 
 assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
 assert.match(html, /src="\/js\/track\.js"/);
 assert.match(html, /src="\/links\/marwan\.jpg"/);
-assert.match(html, /src="\/startups\/pef-logo\.png"/);
+assert.match(html, /src="\/pef-startups\/pef-logo\.png"/);
 assert.match(html, /p3m-lang/);
-assert.match(html, /\/startups\/data\.json/);
+assert.match(html, /\/pef-startups\/data\.json/);
+assert.match(html, /\/pef-startups\/media\/logos\//);
+assert.match(html, /\/pef-startups\/media\/episodes\//);
+assert.equal(html.includes("/startups/"), false);
+assert.equal(html.includes("https://marwandoesai.com/startups"), false);
+assert.match(html, /https:\/\/marwandoesai\.com\/pef-startups/);
+assert.match(html, /id="gate"/);
+assert.match(html, /id="directoryApp" hidden/);
+assert.match(html, /id="gatePass"/);
+assert.match(html, /crypto\.subtle\.digest\("SHA-256"/);
+assert.match(html, /4a0db70f58b0d6574b36a4b85a0608f6b86af7798abe6a2a6e5536539c393258/);
+assert.match(html, /pef-startups-open/);
+assert.match(html, /URLSearchParams\(location\.search\)\.get\("k"\)/);
+assert.match(html, /searchParams\.delete\("k"\)/);
+assert.match(html, /history\.replaceState/);
+assert.match(html, /if \(!state\.data\) load\(\)/);
+assert.equal((html.match(/\bload\(\)/g) || []).length, 2);
+assert.equal(/^\s*load\(\);\s*$/m.test(html), false);
 assert.match(html, /return startupsOf\(type\)\.length > 0/);
 assert.match(html, /فرصة موصى بها/);
 assert.match(html, /فرصة ممتازة: تراكشن قوي، مؤسسين أكفاء وتقييم معقول/);
@@ -41,13 +58,18 @@ assert.equal(html.includes("Not for investment"), false);
 assert.equal(/diligence|as stated|العناية|حسب المؤسس/i.test(html), false);
 assert.equal(/diligence|as stated|العناية|حسب المؤسس/i.test(readme), false);
 assert.match(readme, /data\.json/);
-assert.match(toml, /from = "\/startups"/);
-assert.match(toml, /to = "\/startups\/index\.html"/);
-assert.match(toml, /for = "\/startups"[\s\S]*X-Robots-Tag = "noindex, nofollow"/);
-assert.match(toml, /for = "\/startups\/"[\s\S]*X-Robots-Tag = "noindex, nofollow"/);
-assert.match(toml, /for = "\/startups\/\*"[\s\S]*X-Robots-Tag = "noindex, nofollow"/);
+assert.match(toml, /from = "\/startups"\n\s*to = "\/pef-startups\/"\n\s*status = 301\n\s*force = true/);
+assert.match(toml, /from = "\/startups\/"\n\s*to = "\/pef-startups\/"\n\s*status = 301\n\s*force = true/);
+assert.match(toml, /from = "\/startups\/\*"\n\s*to = "\/pef-startups\/:splat"\n\s*status = 301\n\s*force = true/);
+assert.match(toml, /from = "\/pef-startups"\n\s*to = "\/pef-startups\/index\.html"\n\s*status = 200/);
+assert.match(toml, /for = "\/pef-startups"\n\s*\[headers\.values\]\n\s*X-Robots-Tag = "noindex, nofollow"/);
+assert.match(toml, /for = "\/pef-startups\/"\n\s*\[headers\.values\]\n\s*X-Robots-Tag = "noindex, nofollow"/);
+assert.match(toml, /for = "\/pef-startups\/\*"\n\s*\[headers\.values\]\n\s*X-Robots-Tag = "noindex, nofollow"/);
 assert.equal(sitemap.includes("/startups"), false);
 assert.equal(sitemap.includes("startups"), false);
+assert.equal(sitemap.includes("pef-startups"), false);
+assert.equal(fs.existsSync(path.join(root, "startups")), false);
+assert.equal(fs.existsSync(path.join(root, "pef-startups/pef-logo.png")), true);
 
 for (const file of [
   "index.html",
@@ -75,6 +97,8 @@ const countryCounts = {};
 for (const startup of data.startups) {
   const key = startup.country || "(none)";
   countryCounts[key] = (countryCounts[key] || 0) + 1;
+  assert.equal(fs.existsSync(path.join(root, "pef-startups/media/logos/" + startup.id + ".png")), true, startup.id + " logo");
+  assert.equal(fs.existsSync(path.join(root, "pef-startups/media/episodes/" + startup.id + ".webp")), true, startup.id + " episode");
   if (startup.country && /;| and |live in|sold in|plans for|exports|opening in|team from/.test(startup.country)) {
     throw new Error(startup.id + " still has a multi-country value");
   }

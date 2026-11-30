@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pitch على الماشي">
-<meta property="og:url" content="https://marwandoesai.com/startups">
+<meta property="og:url" content="https://marwandoesai.com/pef-startups">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +43,11 @@
     document.documentElement.dir = "ltr";
     document.title = "Pitch على الماشي startups | Marwan Abu Sakha";
   }
+  try {
+    if (localStorage.getItem("pef-startups-open") === "1") {
+      document.documentElement.classList.add("dir-open");
+    }
+  } catch (e) {}
 })();
 </script>
 <style>
@@ -204,6 +209,30 @@ body.sheet-open{overflow:hidden}
   .top .wrap{gap:10px}
   .brand .name-mark{font-size:15px}
 }
+.gate{min-height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px));display:grid;align-items:center;padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.gate-card{width:min(100%,440px);margin-inline:auto;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:28px 22px 22px;display:grid;gap:16px;justify-items:center;text-align:center}
+.gate-lockup{flex-direction:column;align-items:center;gap:12px}
+.gate-lockup .host{gap:10px}
+.gate-lockup .portrait{width:72px;height:72px}
+.gate-lockup .partner-row{justify-content:center}
+.gate .pef-logo{height:88px}
+.gate h1{font-size:clamp(28px,7vw,36px);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+html[lang="en"] .gate h1{letter-spacing:-.03em;font-weight:800}
+.gate .lead{font-size:15px;line-height:1.5}
+.gate-form{width:100%;display:grid;gap:10px;text-align:start}
+.gate-input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;min-height:48px;padding:8px 18px}
+.gate-input:hover{border-color:var(--ink2)}
+.gate-input[aria-invalid="true"]{border-color:#8A3D22}
+.gate-error{margin:0;color:#8A3D22;font-size:14px;font-weight:500;text-align:start}
+.gate-form .btn{width:100%}
+.gate-note{margin:0;color:var(--ink2);font-size:15px}
+html.dir-open #gate{display:none!important}
+html.dir-open #directoryApp[hidden]{display:block!important}
+@media (min-width:900px){
+  .gate{padding:40px 0 48px}
+  .gate-card{padding:36px 32px 28px}
+  .gate .pef-logo{height:108px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -211,7 +240,7 @@ body.sheet-open{overflow:hidden}
 </style>
 </head>
 <body>
-<a class="skip" href="#filters"><span class="ar">تخطى إلى الفلاتر</span><span class="en">Skip to filters</span></a>
+<a class="skip" id="skip" href="#gatePass"><span class="ar">تخطى إلى كلمة المرور</span><span class="en">Skip to password</span></a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Pitch على الماشي">
@@ -221,6 +250,48 @@ body.sheet-open{overflow:hidden}
   </div>
 </header>
 
+<div class="gate" id="gate">
+  <div class="wrap">
+    <div class="gate-card">
+      <div class="lockup gate-lockup">
+        <div class="host">
+          <img class="portrait" id="gatePortrait" src="/links/marwan.jpg" width="72" height="72" alt="مروان أبو سخا" decoding="async">
+          <div>
+            <p class="host-name"><span class="ar">مروان أبو سخا</span><span class="en">Marwan Abu Sakha</span></p>
+            <p class="host-show"><bdi dir="ltr">Pitch على الماشي</bdi></p>
+          </div>
+        </div>
+        <div class="partner-row">
+          <p class="with"><span class="ar">مع</span><span class="en">with</span></p>
+          <div class="partner is-filled">
+            <img class="pef-logo" id="gatePef" src="/pef-startups/pef-logo.png" alt="المنتدى الاقتصادي الفلسطيني" width="400" height="387">
+          </div>
+        </div>
+      </div>
+      <h1>
+        <span class="ar">الدليل خاص</span>
+        <span class="en">Private directory</span>
+      </h1>
+      <p class="lead">
+        <span class="ar">أدخل كلمة المرور لفتح الدليل.</span>
+        <span class="en">Enter the password to open the directory.</span>
+      </p>
+      <form class="gate-form" id="gateForm" method="post" action="">
+        <label class="sr" for="gateUser"><span class="ar">الاسم</span><span class="en">Name</span></label>
+        <input class="sr" id="gateUser" name="username" type="text" autocomplete="username" value="PEF" tabindex="-1">
+        <label class="field-label" for="gatePass"><span class="ar">كلمة المرور</span><span class="en">Password</span></label>
+        <input class="gate-input" id="gatePass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" enterkeyhint="go" required aria-describedby="gateError">
+        <p class="gate-error" id="gateError" role="alert" hidden></p>
+        <button class="btn" type="submit"><span class="ar">دخول</span><span class="en">Enter</span></button>
+      </form>
+      <noscript>
+        <p class="gate-note"><span class="ar">هذا الدليل يحتاج تشغيل جافاسكربت.</span><span class="en">This directory needs JavaScript.</span></p>
+      </noscript>
+    </div>
+  </div>
+</div>
+
+<div id="directoryApp" hidden>
 <main id="main">
   <div class="hero">
     <div class="wrap hero-grid">
@@ -245,7 +316,7 @@ body.sheet-open{overflow:hidden}
         <div class="partner-row">
           <p class="with"><span class="ar">مع</span><span class="en">with</span></p>
           <div class="partner is-filled" id="partner">
-            <img class="pef-logo" id="pefLogo" src="/startups/pef-logo.png" alt="المنتدى الاقتصادي الفلسطيني" width="400" height="387">
+            <img class="pef-logo" id="pefLogo" src="/pef-startups/pef-logo.png" alt="المنتدى الاقتصادي الفلسطيني" width="400" height="387">
             <p class="partner-empty" id="partnerEmpty" hidden>
               <span class="ar">مكان الشعار<br>المنتدى الاقتصادي الفلسطيني</span>
               <span class="en">Logo slot<br>Palestinian Economic Forum</span>
@@ -307,13 +378,13 @@ body.sheet-open{overflow:hidden}
     <a href="/"><bdi class="name-mark" dir="ltr">Pitch على الماشي 🚗</bdi></a>
   </div>
 </footer>
-<noscript>
-  <p class="status wrap"><span class="ar">هذا الدليل يحتاج تشغيل جافاسكربت.</span><span class="en">This directory needs JavaScript.</span></p>
-</noscript>
+</div>
 
 <script>
 (function () {
-  var DATA_URL = "/startups/data.json";
+  var DATA_URL = "/pef-startups/data.json";
+  var PASS_HASH = "4a0db70f58b0d6574b36a4b85a0608f6b86af7798abe6a2a6e5536539c393258";
+  var OPEN_KEY = "pef-startups-open";
   var AR_TITLE = "شركات Pitch على الماشي | مروان أبو سخا";
   var EN_TITLE = "Pitch على الماشي startups | Marwan Abu Sakha";
   var AR_DESC = "دليل الشركات الناشئة اللي استضافها مروان أبو سخا على Pitch على الماشي، للمنتدى الاقتصادي الفلسطيني.";
@@ -379,6 +450,10 @@ body.sheet-open{overflow:hidden}
     try { localStorage.setItem("p3m-lang", html.lang); } catch (e) {}
     var portrait = document.getElementById("portrait");
     portrait.alt = t("مروان أبو سخا", "Marwan Abu Sakha");
+    var gatePortrait = document.getElementById("gatePortrait");
+    if (gatePortrait) gatePortrait.alt = portrait.alt;
+    var gateLogo = document.getElementById("gatePef");
+    if (gateLogo) gateLogo.alt = t("المنتدى الاقتصادي الفلسطيني", "Palestine Economic Forum");
     var logo = document.getElementById("pefLogo");
     if (!logo.hidden && logo.naturalWidth > 0) {
       logo.alt = t("المنتدى الاقتصادي الفلسطيني", "Palestine Economic Forum");
@@ -516,7 +591,7 @@ body.sheet-open{overflow:hidden}
 
   function writeQuery() {
     var params = new URLSearchParams(location.search);
-    ["type", "sector", "country", "size"].forEach(function (key) { params.delete(key); });
+    ["type", "sector", "country", "size", "k"].forEach(function (key) { params.delete(key); });
     if (state.type && state.type !== "all") params.set("type", state.type);
     if (state.sector) params.set("sector", state.sector);
     if (state.country) params.set("country", state.country);
@@ -817,12 +892,12 @@ body.sheet-open{overflow:hidden}
     img.decoding = "async";
     if (kind === "logo") {
       img.className = "logo";
-      img.src = "/startups/media/logos/" + id + ".png";
+      img.src = "/pef-startups/media/logos/" + id + ".png";
       img.width = 160;
       img.height = 160;
       return img;
     }
-    img.src = "/startups/media/episodes/" + id + ".webp";
+    img.src = "/pef-startups/media/episodes/" + id + ".webp";
     img.width = 480;
     img.height = 853;
     return img;
@@ -948,6 +1023,73 @@ body.sheet-open{overflow:hidden}
     }
   }
 
+  function hex(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var out = "";
+    for (var i = 0; i < bytes.length; i++) {
+      var h = bytes[i].toString(16);
+      out += h.length === 1 ? "0" + h : h;
+    }
+    return out;
+  }
+
+  function digest(text) {
+    if (!window.crypto || !crypto.subtle || typeof crypto.subtle.digest !== "function" || typeof TextEncoder !== "function") {
+      return Promise.reject(new Error("digest"));
+    }
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text))).then(hex);
+  }
+
+  function sameHash(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    var out = 0;
+    for (var i = 0; i < a.length; i++) out |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    return out === 0;
+  }
+
+  function showGateError(message) {
+    var error = document.getElementById("gateError");
+    var input = document.getElementById("gatePass");
+    error.hidden = false;
+    error.textContent = message;
+    if (input) input.setAttribute("aria-invalid", "true");
+  }
+
+  function stripKey() {
+    var url;
+    try { url = new URL(location.href); } catch (e) { return; }
+    if (!url.searchParams.has("k")) return;
+    url.searchParams.delete("k");
+    var next = url.pathname + (url.search ? url.search : "") + url.hash;
+    history.replaceState({}, "", next);
+  }
+
+  function pointSkip(open) {
+    var skip = document.getElementById("skip");
+    if (!skip) return;
+    skip.setAttribute("href", open ? "#filters" : "#gatePass");
+    var ar = skip.querySelector(".ar");
+    var en = skip.querySelector(".en");
+    if (ar) ar.textContent = open ? "تخطى إلى الفلاتر" : "تخطى إلى كلمة المرور";
+    if (en) en.textContent = open ? "Skip to filters" : "Skip to password";
+  }
+
+  function openDirectory(persist) {
+    if (persist) {
+      try { localStorage.setItem(OPEN_KEY, "1"); } catch (e) {}
+    }
+    html.classList.add("dir-open");
+    document.getElementById("gate").hidden = true;
+    document.getElementById("directoryApp").hidden = false;
+    pointSkip(true);
+    stripKey();
+    if (!state.data) load();
+  }
+
+  function linkKey() {
+    try { return new URLSearchParams(location.search).get("k") || ""; } catch (e) { return ""; }
+  }
+
   function showError() {
     browserEl.hidden = true;
     statusEl.hidden = false;
@@ -1038,7 +1180,46 @@ body.sheet-open{overflow:hidden}
   }
   setLang(saved === "en" ? "en" : "ar");
   bindPartner();
-  load();
+
+  var gateChecking = false;
+  document.getElementById("gateForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (gateChecking || html.classList.contains("dir-open")) return;
+    var input = document.getElementById("gatePass");
+    var value = input.value || "";
+    gateChecking = true;
+    digest(value).then(function (hash) {
+      gateChecking = false;
+      if (!sameHash(hash, PASS_HASH)) {
+        showGateError(t("كلمة المرور غلط. جرّب مرة ثانية.", "That password is wrong. Try again."));
+        input.focus();
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      document.getElementById("gateError").hidden = true;
+      openDirectory(true);
+    }).catch(function () {
+      gateChecking = false;
+      showGateError(t("ما قدرنا نتحقق. جرّب مرة ثانية.", "We couldn't check that. Try again."));
+    });
+  });
+
+  if (html.classList.contains("dir-open")) {
+    openDirectory(false);
+  } else {
+    var key = linkKey();
+    if (key) {
+      digest(key).then(function (hash) {
+        if (sameHash(hash, PASS_HASH)) openDirectory(true);
+        else {
+          showGateError(t("كلمة المرور في الرابط غلط.", "The password in this link is wrong."));
+          document.getElementById("gatePass").focus();
+        }
+      }).catch(function () {
+        document.getElementById("gatePass").focus();
+      });
+    }
+  }
 })();
 </script>
 <script src="/js/track.js" defer></script>
