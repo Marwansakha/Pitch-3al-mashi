@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "invest-or-not-5",
+      "title": "بتستثمر ولا ما بتستثمر؟ مع روان العلوي",
+      "titleEn": "Pitch 3al Mashi with Rowan Alawi (Trase)",
+      "thumbnail": "/links/thumbs/invest-or-not-5.jpg",
+      "date": "2026-11-30",
+      "postedAt": "2026-11-30T19:26:00+03:00",
+      "tags": [
+        "Pitch 3al Mashi",
+        "Startups",
+        "Founders"
+      ],
+      "description": "حلقة ٣٩ من Pitch على الماشي مع روان العلوي، مؤسسة Trase.",
+      "descriptionEn": "Pitch 3al Mashi, episode 39, with Rowan Alawi (Trase).",
+      "videoUrl": "https://www.instagram.com/reel/DgX1GZ8RFAx/"
+    },
+    {
       "slug": "mirofish-howto",
       "title": "كيف تشغّل MiroFish خطوة بخطوة",
       "titleEn": "How to set up and run MiroFish",
