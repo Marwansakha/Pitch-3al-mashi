@@ -99,4 +99,36 @@ assert.equal(fromBookings[1].seeded, 0);
 assert.equal(fromBookings[1].closed, false);
 assert.equal(seatsLeft(fromBookings[1], liveBookings), 17);
 
+
+// Hidden 25–26 session is omitted from the page, stays closed, and does not open a later weekend.
+const hiddenLike = [
+  { id: "2026-12-18", label: "18 و19 ديسمبر 2026", capacity: 20, seeded: 0, active: true, seatsLeftOverride: 4, overrideBaselineBooked: 19 },
+  { id: "2026-12-25", label: "25 و26 ديسمبر 2026", capacity: 20, seeded: 0, closed: true, hidden: true, active: true }
+];
+const hiddenBookings = Array.from({ length: 19 }, (_, i) => ({ sessionId: "2026-12-18", email: "r" + i + "@example.com", name: "R" + i }))
+  .concat(Array.from({ length: 3 }, (_, i) => ({ sessionId: "2026-12-25", email: "h" + i + "@example.com", name: "H" + i })));
+const hiddenOffered = offeredSessions(hiddenLike, hiddenBookings, 20);
+assert.deepEqual(hiddenOffered.map((session) => session.id), ["2026-12-18"]);
+assert.equal(hiddenOffered[0].hidden, false);
+assert.equal(seatsLeft(hiddenOffered[0], hiddenBookings), 4);
+assert.equal(book(hiddenOffered, hiddenBookings, { sessionId: "2026-12-25", name: "مستور", email: "hidden@example.com" }).error, "inactive");
+
+// Display override lets four more people book, then the session reads as full. Existing bookings stay.
+const firstOverride = book(hiddenOffered, hiddenBookings, { sessionId: "2026-12-18", name: "جديد أ", email: "new-a@example.com" });
+assert.equal(firstOverride.ok, true);
+assert.equal(firstOverride.seatsLeft, 3);
+assert.equal(firstOverride.bookings.filter((row) => row.sessionId === "2026-12-18").length, 20);
+let overrideRows = firstOverride.bookings;
+for (let i = 0; i < 3; i++) {
+  const next = book(hiddenOffered, overrideRows, { sessionId: "2026-12-18", name: "جديد " + i, email: "new-" + i + "@example.com" });
+  assert.equal(next.ok, true);
+  overrideRows = next.bookings;
+}
+assert.equal(seatsLeft(hiddenOffered[0], overrideRows), 0);
+assert.equal(overrideRows.filter((row) => row.sessionId === "2026-12-18").length, 23);
+assert.equal(overrideRows.filter((row) => row.sessionId === "2026-12-25").length, 3);
+assert.equal(book(hiddenOffered, overrideRows, { sessionId: "2026-12-18", name: "بعد", email: "too-late@example.com" }).error, "full");
+assert.deepEqual(offeredSessions(hiddenLike, overrideRows, 20).map((session) => session.id), ["2026-12-18"]);
+assert.equal(offeredSessions(hiddenLike, overrideRows, 20).some((session) => session.id === "2027-01-01"), false);
+
 console.log("seat math passed");
