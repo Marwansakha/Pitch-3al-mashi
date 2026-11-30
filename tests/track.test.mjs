@@ -39,6 +39,10 @@ assert.equal(areaFromPath("/grok-workshop/register", "marwandoesai.com"), "works
 assert.equal(areaFromPath("/grok-workshop/thanks", "marwandoesai.com"), "workshop");
 assert.equal(areaFromPath("/mirofish-howto", "marwandoesai.com"), "mirofish");
 assert.equal(areaFromPath("/mirofish-howto/guide.pdf", "marwandoesai.com"), "mirofish");
+assert.equal(areaFromPath("/tiktok", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/tiktok/", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/tiktok/extra", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/tiktok?src=tiktok", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/rates", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/rates/mm", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/", "rates.marwandoesai.com"), "rates");

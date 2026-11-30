@@ -78,11 +78,13 @@ const bio = pathRules.findIndex((rule) => rule.from === "/bio" && rule.status ==
 const bioSlash = pathRules.findIndex((rule) => rule.from === "/bio/" && rule.status === 200 && rule.to === "/links/index.html");
 const bioSplat = pathRules.findIndex((rule) => rule.from === "/bio/*" && rule.status === 200 && rule.to === "/links/index.html" && !rule.force);
 const linksSplat = pathRules.findIndex((rule) => rule.from === "/links/*" && rule.status === 200 && rule.to === "/links/index.html" && !rule.force);
+const tiktokBare = pathRules.findIndex((rule) => rule.from === "/tiktok" && rule.force && rule.status === 200 && rule.to === "/tiktok/index.html");
 
 assert.ok(linksExact >= 0, "exact /links redirects to /bio and is forced");
 assert.ok(linksSlash > linksExact, "/links/ redirects to /bio after the exact rule");
 assert.ok(bio > linksSlash && bioSlash > bio && bioSplat > bioSlash, "/bio rules follow the /links redirects");
-assert.ok(linksSplat > bioSplat, "/links/* is last so it cannot catch /bio or exact /links first");
+assert.ok(linksSplat > bioSplat, "/links/* follows /bio so it cannot catch /bio or exact /links first");
+assert.ok(tiktokBare > linksSplat, "/tiktok rewrite comes after the /bio and /links rules");
 
 const videos = JSON.parse(fs.readFileSync(path.join(root, "content/videos.json"), "utf8")).videos;
 const slug = videos.find((video) => video.slug === "google-maps-leads").slug;
@@ -126,6 +128,8 @@ expectServe("/grok-workshop/thanks", "grok-workshop/thanks/index.html");
 expectServe("/grok-workshop/thanks/", "grok-workshop/thanks/index.html");
 expectServe("/grok-workshop/register", "grok-workshop/register/index.html");
 expectServe("/grok-workshop/register/", "grok-workshop/register/index.html");
+expectServe("/tiktok", "tiktok/index.html");
+expectServe("/tiktok/", "tiktok/index.html");
 
 const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const bioHtml = fs.readFileSync(path.join(root, "links/index.html"), "utf8");
@@ -217,6 +221,17 @@ assert.ok(avatar.text.includes("<svg"));
 const data = await request("/content/videos.json", "manual");
 assert.equal(data.status, 200);
 assert.equal(JSON.parse(data.text).videos.length >= 25, true);
+
+const tiktokPage = await request("/tiktok", "manual");
+assert.equal(tiktokPage.status, 200);
+assert.equal(tiktokPage.location, null);
+assert.ok(tiktokPage.text.includes("وفر ساعتين من يومك"));
+assert.ok(tiktokPage.text.includes('href="/grok-workshop/"'));
+const tiktokSlash = await request("/tiktok/", "manual");
+assert.equal(tiktokSlash.status, 200);
+assert.equal(tiktokSlash.location, null);
+assert.ok(tiktokSlash.text.includes("فيديوهاتي"));
+assert.ok(tiktokSlash.text.includes("https://www.tiktok.com/@sakhamarwan"));
 
 server.close();
 console.log("routing tests passed (" + videos.length + " videos, slug " + slug + ")");
