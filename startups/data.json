@@ -1,0 +1,749 @@
+{
+  "generated_at": "2026-11-30T17:34:47+03:00",
+  "source_sheet": "https://docs.google.com/spreadsheets/d/1mqRMJsKFOurmZXuZT_nfc4SBh8m2pmtb21dI3hPN4bI/edit",
+  "types": [
+    {
+      "id": "a-class-investment-opportunity",
+      "name": "Recommended opportunity",
+      "emoji": "⭐",
+      "description": "Very good opportunity, strong traction, capable founders and reasonable valuation",
+      "count": 2
+    },
+    {
+      "id": "high-potential-big-startup",
+      "name": "Scaling startup",
+      "emoji": "🚀",
+      "description": "Big startups, raised investment rounds, they have room to grow and well established",
+      "count": 9
+    },
+    {
+      "id": "growing-startup",
+      "name": "Growing startup",
+      "emoji": "📈",
+      "description": "Good opportunity, startup is growing worth keeping an eye on",
+      "count": 5
+    },
+    {
+      "id": "small-but-high-potential",
+      "name": "Small but high potential",
+      "emoji": "💎",
+      "description": "Small startup, early numbers, but a strong founder and a big market worth watching closely.",
+      "count": 7
+    },
+    {
+      "id": "early-watch",
+      "name": "Early / watch",
+      "emoji": "🌱",
+      "description": "Early stage, might have potential in the future",
+      "count": 0
+    }
+  ],
+  "startups": [
+    {
+      "id": "mada",
+      "name": "Mada",
+      "founders": [
+        {
+          "name": "Mohammad Merie",
+          "linkedin": "https://www.linkedin.com/in/mohammad-merie"
+        },
+        {
+          "name": "Issa Ramadan",
+          "linkedin": null
+        }
+      ],
+      "website": "https://www.mada-jo.com",
+      "app_url": null,
+      "brief_en": "Buy now, pay later in Jordan: shoppers split a purchase into 4 interest-free payments, and the shop pays Mada a commission.",
+      "brief_ar": "اشترِ الآن وادفع لاحقاً في الأردن: الزبون بقسّم مشترياته على 4 دفعات بدون فوائد، والمحل بدفع عمولة لمدى.",
+      "sector": "Fintech (BNPL)",
+      "sector_ar": "تقنيات مالية (اشترِ الآن وادفع لاحقاً)",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "21M+ JOD of purchases financed; valuation $50M+",
+      "traction_ar": "تمويل مشتريات بقيمة أكثر من 21 مليون دينار؛ التقييم أكثر من 50 مليون دولار",
+      "funding": "Raising a $5M seed round now; said investors who come through Marwan get special terms",
+      "funding_ar": "بجمعوا حالياً جولة Seed بقيمة 5 مليون دولار، والمستثمرين اللي بيجوا عن طريق مروان إلهم شروط خاصة",
+      "biggest_money_usd": 50000000,
+      "size": "Big",
+      "size_emoji": "🏢",
+      "opportunity_type": "Recommended opportunity",
+      "episode": 35,
+      "reel_url": "https://www.instagram.com/reel/Df2MeXVs1X7/"
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "founders": [
+        {
+          "name": "Hamza Nasrallah",
+          "linkedin": null
+        }
+      ],
+      "website": "https://jo-bridge.com",
+      "app_url": null,
+      "brief_en": "App connecting pharma companies and distributors with pharmacists. Pharmacists take product courses, scan sales and earn points that turn into money.",
+      "brief_ar": "تطبيق بربط شركات الأدوية والموزعين بالصيادلة: الصيدلي بياخذ دورات عن المنتجات، بسجّل مبيعاته، وبجمع نقاط بتتحوّل لمصاري.",
+      "sector": "Healthtech",
+      "sector_ar": "تقنيات صحية",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "8,300+ pharmacists, 60+ pharma companies, courses taken 50,000 times, $500K+ paid to pharmacists",
+      "traction_ar": "أكثر من 8,300 صيدلي، وأكثر من 60 شركة أدوية، والدورات انحضرت 50,000 مرة، وانصرف للصيادلة أكثر من 500 ألف دولار",
+      "funding": "Raising a round now; 10+ angel investors and VCs already in",
+      "funding_ar": "بجمعوا جولة استثمار حالياً، وفيها أكثر من 10 مستثمرين ملائكيين وصناديق استثمار",
+      "biggest_money_usd": 500000,
+      "size": "Growing",
+      "size_emoji": "🏗️",
+      "opportunity_type": "Recommended opportunity",
+      "episode": 37,
+      "reel_url": "https://www.instagram.com/reel/DgDEpu_xOSG/"
+    },
+    {
+      "id": "alfan",
+      "name": "Alfan",
+      "founders": [
+        {
+          "name": "Mohamad Fattal",
+          "linkedin": "https://www.linkedin.com/in/mofattal"
+        }
+      ],
+      "website": "https://alfangroup.com",
+      "app_url": null,
+      "brief_en": "Creator-marketing platform where brands find, brief, approve, measure and pay creators. Founded in Dubai in 2017.",
+      "brief_ar": "منصة تسويق مع المؤثرين: العلامات التجارية بتلاقي صنّاع المحتوى، بتعطيهم البريف، بتعتمد المحتوى، بتقيس النتائج وبتدفع لهم. تأسست في دبي سنة 2017.",
+      "sector": "Creator economy / marketing tech",
+      "sector_ar": "اقتصاد صنّاع المحتوى / تقنيات التسويق",
+      "country": "UAE",
+      "country_ar": "الإمارات",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "$25M paid to creators (not counting Alfan's cut)",
+      "traction_ar": "انصرف لصنّاع المحتوى 25 مليون دولار (من غير حصة ألفان)",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": 25000000,
+      "size": "Big",
+      "size_emoji": "🏢",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DeE6ZcPiIFW/"
+    },
+    {
+      "id": "clarity",
+      "name": "Clarity",
+      "founders": [
+        {
+          "name": "Abed Kasaji",
+          "linkedin": "https://www.linkedin.com/in/kasaji"
+        }
+      ],
+      "website": "https://www.onclarity.com",
+      "app_url": null,
+      "brief_en": "AI customer-service agents that understand the customer and resolve the issue end to end.",
+      "brief_ar": "وكلاء خدمة عملاء بالذكاء الاصطناعي بفهموا الزبون وبحلّوا المشكلة من أولها لآخرها.",
+      "sector": "AI / SaaS",
+      "sector_ar": "ذكاء اصطناعي / برمجيات كخدمة",
+      "country": "UK",
+      "country_ar": "بريطانيا",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "Used by companies like OpenAI and Booking",
+      "traction_ar": "بستخدمها شركات مثل OpenAI وBooking",
+      "funding": "Raised $12M from US, European and regional investors",
+      "funding_ar": "جمعوا 12 مليون دولار من مستثمرين أمريكيين وأوروبيين ومن المنطقة",
+      "biggest_money_usd": 12000000,
+      "size": "Big",
+      "size_emoji": "🏢",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DfHPKg0I8lG/"
+    },
+    {
+      "id": "logexa",
+      "name": "Logexa",
+      "founders": [
+        {
+          "name": "Husam Sendi",
+          "linkedin": "https://www.linkedin.com/in/husamsendi"
+        }
+      ],
+      "website": "https://logexa.com",
+      "app_url": null,
+      "brief_en": "On-demand, pay-as-you-go warehousing, transport and customs clearance for businesses in Saudi Arabia.",
+      "brief_ar": "تخزين ونقل وتخليص جمركي حسب الطلب وادفع على قد استخدامك، للشركات في السعودية.",
+      "sector": "Logistics",
+      "sector_ar": "خدمات لوجستية",
+      "country": "Saudi Arabia",
+      "country_ar": "السعودية",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "SAR 11M in 2025, a record year",
+      "traction_ar": "إيرادات 11 مليون ريال سعودي سنة 2025، وكانت سنة قياسية",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": 2933700,
+      "size": "Growing",
+      "size_emoji": "🏗️",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DZnH35wsrQv/"
+    },
+    {
+      "id": "bith-ai",
+      "name": "Bith.ai",
+      "founders": [
+        {
+          "name": "Omar Dweik",
+          "linkedin": "https://www.linkedin.com/in/omardweik7"
+        }
+      ],
+      "website": "https://bith.ai",
+      "app_url": null,
+      "brief_en": "AI that turns a product or a URL into ready-to-post promo videos in Arabic dialects, with no filming.",
+      "brief_ar": "ذكاء اصطناعي بحوّل المنتج أو الرابط لفيديو إعلاني جاهز للنشر باللهجات العربية، بدون تصوير.",
+      "sector": "AI / video",
+      "sector_ar": "ذكاء اصطناعي / فيديو",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "About 500K videos made; says it saved companies $2.5M+ in production costs",
+      "traction_ar": "حوالي 500 ألف فيديو انعملت، وبقولوا إنهم وفّروا على الشركات أكثر من 2.5 مليون دولار من تكاليف الإنتاج",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/Dbxsasps_7r/"
+    },
+    {
+      "id": "copay",
+      "name": "Copay",
+      "founders": [
+        {
+          "name": "Mahmoud Bahaa",
+          "linkedin": "https://www.linkedin.com/in/mahmoudbahaa"
+        }
+      ],
+      "website": "https://www.usecopay.com",
+      "app_url": null,
+      "brief_en": "Lets UK construction subcontractors get paid early on approved invoices for a clear discount, so late payments stop hurting their cash flow.",
+      "brief_ar": "بخلّي مقاولي الباطن في قطاع البناء ببريطانيا ياخذوا فلوس فواتيرهم المعتمدة بدري مقابل خصم واضح، عشان التأخير بالدفع ما يضرب السيولة.",
+      "sector": "Fintech (construction payments)",
+      "sector_ar": "تقنيات مالية (مدفوعات قطاع البناء)",
+      "country": "UK",
+      "country_ar": "بريطانيا",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "Clients with about £700M in revenue between them (their revenue, not Copay's); focused on England",
+      "traction_ar": "عملاؤهم إيراداتهم مجتمعة حوالي 700 مليون جنيه إسترليني (هاي إيرادات العملاء مش إيرادات Copay)؛ التركيز على إنجلترا",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Scaling startup",
+      "episode": 36,
+      "reel_url": "https://www.instagram.com/reel/Df7WnUpsLw9/"
+    },
+    {
+      "id": "enable",
+      "name": "Enable",
+      "founders": [
+        {
+          "name": "Omar Ashour",
+          "linkedin": "https://www.linkedin.com/in/omar--ashour"
+        }
+      ],
+      "website": "https://enable.tech",
+      "app_url": null,
+      "brief_en": "AI agents that let restaurants take orders on WhatsApp, even by voice note, skipping delivery-app commissions. They also run loyalty and CRM.",
+      "brief_ar": "وكلاء ذكاء اصطناعي بخلّوا المطاعم تستقبل الطلبات على واتساب، حتى بالفويس نوت، بدون عمولات تطبيقات التوصيل، ومعها برنامج ولاء وإدارة زبائن.",
+      "sector": "Foodtech / AI",
+      "sector_ar": "تقنيات المطاعم / ذكاء اصطناعي",
+      "country": "Qatar",
+      "country_ar": "قطر",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "5M+ orders, 10 countries, 100+ clients",
+      "traction_ar": "أكثر من 5 مليون طلب، في 10 دول، وأكثر من 100 عميل",
+      "funding": "Raising a Series A to grow in the Gulf, Saudi, the Levant and Europe",
+      "funding_ar": "بجمعوا جولة Series A للتوسع في الخليج والسعودية وبلاد الشام وأوروبا",
+      "biggest_money_usd": null,
+      "size": "Growing",
+      "size_emoji": "🏗️",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DdlvyJqM8OT/"
+    },
+    {
+      "id": "istathmir",
+      "name": "Istathmir",
+      "founders": [
+        {
+          "name": "Essam Elmaghraby",
+          "linkedin": "https://www.linkedin.com/in/essam-elmaghraby-1a045852"
+        },
+        {
+          "name": "Samer Rai",
+          "linkedin": null
+        }
+      ],
+      "website": "https://istathmir.com",
+      "app_url": null,
+      "brief_en": "Jordan's first real-estate crowdfunding platform: invest in vetted property projects from 100 JOD.",
+      "brief_ar": "أول منصة استثمار عقاري جماعي في الأردن: استثمر بمشاريع عقارية مدروسة ابتداءً من 100 دينار.",
+      "sector": "Proptech / fintech",
+      "sector_ar": "تقنيات عقارية / تقنيات مالية",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "First fund (homes in Abdoun) closed; second fund (commercial, Abdoun) 90% filled",
+      "traction_ar": "الصندوق الأول (شقق سكنية في عبدون) تسكّر، والصندوق الثاني (تجاري في عبدون) تموّل 90% منه",
+      "funding": "Aims to bring in the region's first million investors",
+      "funding_ar": "هدفهم يوصلوا لأول مليون مستثمر في المنطقة",
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/Db8iu2QsjgT/"
+    },
+    {
+      "id": "madeed",
+      "name": "Madeed",
+      "founders": [
+        {
+          "name": "Dr Adam Bataineh",
+          "linkedin": null
+        }
+      ],
+      "website": "https://www.madeed.co",
+      "app_url": null,
+      "brief_en": "Preventive-health membership: blood and biomarker tests, a doctor-reviewed report, a personal plan, custom supplement packs and an AI assistant.",
+      "brief_ar": "اشتراك صحة وقائية: تحاليل دم ومؤشرات حيوية، تقرير براجعه طبيب، خطة شخصية، مكمّلات مخصصة، ومساعد ذكاء اصطناعي.",
+      "sector": "Healthtech",
+      "sector_ar": "تقنيات صحية",
+      "country": "Saudi Arabia",
+      "country_ar": "السعودية",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": null,
+      "traction_ar": null,
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Scaling startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DfCso0vMoUV/"
+    },
+    {
+      "id": "spice",
+      "name": "SPICE",
+      "founders": [
+        {
+          "name": "Wadi Hawi",
+          "linkedin": "https://www.linkedin.com/in/wadihawi"
+        }
+      ],
+      "website": "https://www.getspice.com",
+      "app_url": null,
+      "brief_en": "Saudi dining app: find a restaurant, pay the bill in the app and get 20% back as credit to spend at other SPICE restaurants.",
+      "brief_ar": "تطبيق مطاعم سعودي: اختار المطعم، ادفع الفاتورة من التطبيق، وارجعلك 20% رصيد تصرفه بمطاعم سبايس الثانية.",
+      "sector": "Consumer app / restaurants",
+      "sector_ar": "تطبيق للمستهلك / مطاعم",
+      "country": "Saudi Arabia",
+      "country_ar": "السعودية",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": "Says it's the first app of its kind in Saudi Arabia",
+      "traction_ar": "بقولوا إنه أول تطبيق من نوعه في السعودية",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Scaling startup",
+      "episode": 9,
+      "reel_url": "https://www.instagram.com/reel/DadOzaGMpS_/"
+    },
+    {
+      "id": "b-bronze",
+      "name": "B Bronze",
+      "founders": [
+        {
+          "name": "Bana Idris",
+          "linkedin": null
+        }
+      ],
+      "website": "https://www.b-bronze.com",
+      "app_url": null,
+      "brief_en": "Dubai tan-accelerator brand for a deeper tan with less time in the sun. Started from home with 500 AED.",
+      "brief_ar": "علامة من دبي لمسرّع التان: سمار أعمق بوقت أقل تحت الشمس. بدأت من البيت بـ500 درهم.",
+      "sector": "Beauty / consumer brand",
+      "sector_ar": "تجميل / علامة استهلاكية",
+      "country": "UAE",
+      "country_ar": "الإمارات",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "~400 shops across the UAE, GCC and Lebanon, ~20 online; started with 500 AED from home",
+      "traction_ar": "حوالي 400 محل في الإمارات والخليج ولبنان، وحوالي 20 متجر أونلاين؛ بدأت من البيت بـ500 درهم",
+      "funding": "Valued at 5M+ AED",
+      "funding_ar": "التقييم أكثر من 5 مليون درهم",
+      "biggest_money_usd": 1361500,
+      "size": "Growing",
+      "size_emoji": "🏗️",
+      "opportunity_type": "Growing startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DbffmFfsPBu/"
+    },
+    {
+      "id": "fundingfactory",
+      "name": "FundingFactory",
+      "founders": [
+        {
+          "name": "Sultan Bin Falah",
+          "linkedin": null
+        }
+      ],
+      "website": "https://www.fundingfactory.ai",
+      "app_url": null,
+      "brief_en": "AI fundraising platform that matches founders with investors and drafts their decks and outreach. Investors get rated company briefs.",
+      "brief_ar": "منصة ذكاء اصطناعي لجمع التمويل: بتوصّل المؤسسين بالمستثمرين المناسبين وبتجهّز العرض والرسائل، والمستثمر بيستلم ملخصات مقيّمة عن الشركات.",
+      "sector": "Fintech (fundraising)",
+      "sector_ar": "تقنيات مالية (جمع التمويل)",
+      "country": null,
+      "country_ar": null,
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "700+ investors on the platform; more investors than users on day one",
+      "traction_ar": "أكثر من 700 مستثمر على المنصة؛ من أول يوم كان عدد المستثمرين أكثر من المستخدمين",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Growing startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DfMyUKvRlTu/"
+    },
+    {
+      "id": "hojoozat",
+      "name": "Hojoozat",
+      "founders": [
+        {
+          "name": "Omar Al Hnaity",
+          "linkedin": "https://www.linkedin.com/in/omar-al-hnaity-90374a73"
+        }
+      ],
+      "website": "https://hojoozat.ai",
+      "app_url": null,
+      "brief_en": "One marketplace to compare and book every supplier for an event: venues, catering, décor, photography and more.",
+      "brief_ar": "منصة وحدة بتقارن وبتحجز فيها كل مزوّدي خدمات المناسبة: القاعات، الضيافة، الديكور، التصوير وغيرها.",
+      "sector": "Marketplace / events",
+      "sector_ar": "منصة حجز / مناسبات",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "350+ service providers on the platform",
+      "traction_ar": "أكثر من 350 مزوّد خدمة على المنصة",
+      "funding": "Opening an investment round to expand in the region",
+      "funding_ar": "بفتحوا جولة استثمار للتوسع في المنطقة",
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Growing startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DctXFY6sYTb/"
+    },
+    {
+      "id": "incredible-oat",
+      "name": "Incredible Oat",
+      "founders": [
+        {
+          "name": "Ahmad Abu Ali",
+          "linkedin": "https://www.linkedin.com/in/ahmad-abu-ali-523a04152"
+        }
+      ],
+      "website": "https://incredibleoat.com",
+      "app_url": null,
+      "brief_en": "Jordan's first protein-bar factory. It began with his mother's recipe and now makes private-label bars for 10+ brands.",
+      "brief_ar": "أول مصنع ألواح بروتين بالأردن، بدأ من وصفة أمه، واليوم بيصنّع ألواح لأكثر من 10 علامات تجارية.",
+      "sector": "Food manufacturing",
+      "sector_ar": "تصنيع غذائي",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Scaling (multi-country or raised)",
+      "stage_ar": "توسّع (أكثر من دولة أو جمعوا استثمار)",
+      "traction": "~1.7–1.8M bars made since 2019; ~700 shops in Jordan; exports; private label for 10+ companies",
+      "traction_ar": "حوالي 1.7 إلى 1.8 مليون لوح انصنعوا من 2019؛ موجودين في حوالي 700 محل بالأردن؛ بصدّروا برّا؛ وبصنّعوا لأكثر من 10 شركات بعلاماتهم الخاصة",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Growing",
+      "size_emoji": "🏗️",
+      "opportunity_type": "Growing startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DaDZV2-MkD3/"
+    },
+    {
+      "id": "mawsool",
+      "name": "Mawsool",
+      "founders": [
+        {
+          "name": "Osama Abdelhadi",
+          "linkedin": "https://www.linkedin.com/in/osama-abdelhadi"
+        },
+        {
+          "name": "Oday Ali",
+          "linkedin": null
+        }
+      ],
+      "website": "https://mawsool.tech",
+      "app_url": null,
+      "brief_en": "AI sales-intelligence tool that finds, verifies and enriches B2B leads so companies reach decision-makers without wasting ad money.",
+      "brief_ar": "أداة مبيعات بالذكاء الاصطناعي بتلاقي وبتتحقق من العملاء المحتملين للشركات، عشان توصل لأصحاب القرار بدون ما تحرق مصاري على الإعلانات.",
+      "sector": "B2B sales tech",
+      "sector_ar": "تقنيات مبيعات للشركات",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": null,
+      "traction_ar": null,
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Growing startup",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DcL6INmsiDB/"
+    },
+    {
+      "id": "elli-creators",
+      "name": "Elli Creators",
+      "founders": [
+        {
+          "name": "Dalia Abu Ghosh",
+          "linkedin": "https://www.linkedin.com/in/daliaabughoush"
+        }
+      ],
+      "website": "https://ellicreators.com",
+      "app_url": null,
+      "brief_en": "UGC platform that connects brands with vetted small creators across MENA and pays the creators for their content.",
+      "brief_ar": "منصة محتوى بتربط العلامات التجارية بصنّاع محتوى صغار موثوقين في المنطقة، وبتدفع لصنّاع المحتوى مقابل محتواهم.",
+      "sector": "Creator economy",
+      "sector_ar": "اقتصاد صنّاع المحتوى",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "6,000+ creators, 70+ brands, 500K+ JOD paid to creators",
+      "traction_ar": "أكثر من 6,000 صانع محتوى، وأكثر من 70 علامة تجارية، وانصرف لصنّاع المحتوى أكثر من 500 ألف دينار",
+      "funding": "Bootstrapped; open to the right investor",
+      "funding_ar": "تمويل ذاتي؛ ومنفتحين على المستثمر المناسب",
+      "biggest_money_usd": 705000,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Small but high potential",
+      "episode": 38,
+      "reel_url": "https://www.instagram.com/reel/DgNhiu-xKgL/"
+    },
+    {
+      "id": "barq",
+      "name": "Barq",
+      "founders": [
+        {
+          "name": "Abdallah Alsous",
+          "linkedin": "https://www.linkedin.com/in/abdallah-alsous-b53631249"
+        }
+      ],
+      "website": "https://barqagency.com",
+      "app_url": null,
+      "brief_en": "Lets coaches and experts launch their own branded online academy and sell recorded courses.",
+      "brief_ar": "بخلّي المدربين والخبراء يطلقوا أكاديمية أونلاين باسمهم ويبيعوا دورات مسجلة.",
+      "sector": "Edtech / creator tools",
+      "sector_ar": "تقنيات التعليم / أدوات صنّاع المحتوى",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "$250K in sales; founder is 23",
+      "traction_ar": "مبيعات 250 ألف دولار؛ والمؤسس عمره 23 سنة",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": 250000,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DZM2sKYM_zG/"
+    },
+    {
+      "id": "genskin",
+      "name": "GenSkin",
+      "founders": [
+        {
+          "name": "Seema Al-Azzam",
+          "linkedin": "https://www.linkedin.com/in/seemaazzam"
+        }
+      ],
+      "website": null,
+      "app_url": "https://apps.apple.com/us/app/genskin/id6739266712",
+      "brief_en": "AI selfie scan that scores your skin and builds a routine, plus a barcode scanner to check products and in-app buying.",
+      "brief_ar": "تطبيق بفحص بشرتك من سيلفي بالذكاء الاصطناعي وبيعطيك تقييم وروتين، مع ماسح باركود لفحص المنتجات وشراء من داخل التطبيق.",
+      "sector": "Beauty tech / AI",
+      "sector_ar": "تقنيات التجميل / ذكاء اصطناعي",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": null,
+      "traction_ar": null,
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DdEY30osfRA/"
+    },
+    {
+      "id": "localminds",
+      "name": "LocalMinds",
+      "founders": [
+        {
+          "name": "Abdullah Al-Absi",
+          "linkedin": "https://www.linkedin.com/in/abdullahalabsi"
+        }
+      ],
+      "website": "https://localminds.co",
+      "app_url": null,
+      "brief_en": "Curated meetups in Amman that match strangers by interests and seat them at small tables to talk.",
+      "brief_ar": "لقاءات منظّمة بعمّان بتجمع غرباء حسب اهتماماتهم على طاولات صغيرة عشان يحكوا ويتعرّفوا.",
+      "sector": "Social / community",
+      "sector_ar": "اجتماعي / مجتمعات",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "400 people every week",
+      "traction_ar": "400 شخص كل أسبوع",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DZIS5IpMFV_/"
+    },
+    {
+      "id": "tawjihiai",
+      "name": "TawjihiAI",
+      "founders": [
+        {
+          "name": "Alaa Sumrain",
+          "linkedin": "https://www.linkedin.com/in/alaasumrain"
+        }
+      ],
+      "website": "https://tawjihiai.com",
+      "app_url": null,
+      "brief_en": "AI study help for Tawjihi students in Jordan and Palestine. A mobile app is coming.",
+      "brief_ar": "مساعد دراسة بالذكاء الاصطناعي لطلاب التوجيهي في الأردن وفلسطين، وتطبيق الموبايل جاي.",
+      "sector": "Edtech / AI",
+      "sector_ar": "تقنيات التعليم / ذكاء اصطناعي",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": "Says the launch went viral (no figure given)",
+      "traction_ar": "بقولوا إن الإطلاق انتشر بشكل كبير (من غير رقم)",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/DZw_XzUsvEU/"
+    },
+    {
+      "id": "therabesty",
+      "name": "TheraBesty",
+      "founders": [
+        {
+          "name": "Ahmed Ijmail",
+          "linkedin": "https://www.linkedin.com/in/ahmadijmail"
+        },
+        {
+          "name": "Abedalrahman Ijmail",
+          "linkedin": null
+        }
+      ],
+      "website": "https://therabesty.com",
+      "app_url": null,
+      "brief_en": "AI mental-health support with 24/7 chat, voice and journaling, trained on therapy cases under specialist supervision.",
+      "brief_ar": "دعم نفسي بالذكاء الاصطناعي على مدار الساعة، بالكتابة والصوت والتدوين، متدرّب على حالات علاجية بإشراف مختصين.",
+      "sector": "Healthtech / AI",
+      "sector_ar": "تقنيات صحية / ذكاء اصطناعي",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Traction (users or revenue)",
+      "stage_ar": "في نمو (مستخدمين أو إيرادات)",
+      "traction": "1.3M conversations in under 2 months",
+      "traction_ar": "1.3 مليون محادثة بأقل من شهرين",
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Small",
+      "size_emoji": "🏠",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/Dap1cJMM7js/"
+    },
+    {
+      "id": "yourpass",
+      "name": "YourPass",
+      "founders": [
+        {
+          "name": "Yasmeen Khashman",
+          "linkedin": "https://www.linkedin.com/in/yasmeen-khashman-256314233"
+        }
+      ],
+      "website": "https://www.yourpassjo.com",
+      "app_url": null,
+      "brief_en": "Credit-based pass to book many gyms, classes and wellness spots in Amman, with no fixed memberships.",
+      "brief_ar": "اشتراك بالرصيد بتحجز فيه نوادي وكلاسات وأماكن عناية كثيرة بعمّان، بدون اشتراكات ثابتة.",
+      "sector": "Fitness / marketplace",
+      "sector_ar": "لياقة / منصة حجز",
+      "country": "Jordan",
+      "country_ar": "الأردن",
+      "stage": "Early (launched, no numbers)",
+      "stage_ar": "مرحلة مبكرة (أطلقوا، بدون أرقام بعد)",
+      "traction": null,
+      "traction_ar": null,
+      "funding": null,
+      "funding_ar": null,
+      "biggest_money_usd": null,
+      "size": "Early",
+      "size_emoji": "🧱",
+      "opportunity_type": "Small but high potential",
+      "episode": null,
+      "reel_url": "https://www.instagram.com/reel/Da8GJ9YssU9/"
+    }
+  ]
+}
