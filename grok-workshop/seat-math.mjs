@@ -41,14 +41,22 @@ function isDateId(id) {
 }
 
 function sessionFromCatalog(session, fallback) {
-  return {
+  const next = {
     id: session.id,
     label: session.label,
     seeded: session.seeded || 0,
     capacity: session.capacity || fallback,
     closed: Boolean(session.closed),
+    hidden: Boolean(session.hidden),
     active: true
   };
+  if (session.seatsLeftOverride != null && session.seatsLeftOverride !== "") {
+    next.seatsLeftOverride = Number(session.seatsLeftOverride);
+  }
+  if (session.overrideBaselineBooked != null && session.overrideBaselineBooked !== "") {
+    next.overrideBaselineBooked = Number(session.overrideBaselineBooked);
+  }
+  return next;
 }
 
 export function offeredSessions(sessions, bookings, defaultCapacity) {
@@ -82,14 +90,20 @@ export function offeredSessions(sessions, bookings, defaultCapacity) {
           seeded: 0,
           capacity: fallback,
           closed: false,
+          hidden: false,
           active: true
         };
   }
-  return offered;
+  return offered.filter((session) => !session.hidden);
 }
 
 export function seatsLeft(session, bookings) {
-  const real = bookings.filter((row) => row.sessionId === session.id).length;
+  const real = (bookings || []).filter((row) => row.sessionId === session.id).length;
+  const override = session.seatsLeftOverride;
+  const baseline = session.overrideBaselineBooked;
+  if (Number.isFinite(override) && Number.isFinite(baseline)) {
+    return Math.max(0, override - Math.max(0, real - baseline));
+  }
   return Math.max(0, session.capacity - (session.seeded || 0) - real);
 }
 

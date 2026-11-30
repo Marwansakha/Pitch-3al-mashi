@@ -20,14 +20,24 @@ async function catalog(request) {
     return res.json();
   });
   const defaultCapacity = data.capacity || 20;
-  const sessions = data.sessions.map((session) => ({
-    id: session.id,
-    label: session.label,
-    seeded: session.seeded || 0,
-    capacity: session.capacity || defaultCapacity,
-    closed: Boolean(session.closed),
-    active: session.active !== false
-  }));
+  const sessions = data.sessions.map((session) => {
+    const row = {
+      id: session.id,
+      label: session.label,
+      seeded: session.seeded || 0,
+      capacity: session.capacity || defaultCapacity,
+      closed: Boolean(session.closed),
+      hidden: Boolean(session.hidden),
+      active: session.active !== false
+    };
+    if (session.seatsLeftOverride != null && session.seatsLeftOverride !== "") {
+      row.seatsLeftOverride = Number(session.seatsLeftOverride);
+    }
+    if (session.overrideBaselineBooked != null && session.overrideBaselineBooked !== "") {
+      row.overrideBaselineBooked = Number(session.overrideBaselineBooked);
+    }
+    return row;
+  });
   return { defaultCapacity, sessions };
 }
 
