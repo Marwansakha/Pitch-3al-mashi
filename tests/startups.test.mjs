@@ -69,6 +69,17 @@ assert.equal(data.types.some((type) => /not for investment/i.test(type.name)), f
 const mada = data.startups.find((startup) => startup.id === "mada");
 assert.equal(mada.traction, "21M+ JOD of purchases financed; valuation $50M+");
 assert.equal(mada.funding, "Raising a $5M seed round now; said investors who come through Marwan get special terms");
+assert.equal(mada.sector_ar, "تقنيات مالية (اشترِ الآن وادفع لاحقاً)");
+assert.equal(mada.country_ar, "الأردن");
+assert.equal(mada.stage_ar, "توسّع (أكثر من دولة أو جمعوا استثمار)");
+assert.equal(mada.traction_ar, "تمويل مشتريات بقيمة أكثر من 21 مليون دينار؛ التقييم أكثر من 50 مليون دولار");
+assert.equal(mada.funding_ar, "بجمعوا حالياً جولة Seed بقيمة 5 مليون دولار، والمستثمرين اللي بيجوا عن طريق مروان إلهم شروط خاصة");
+assert.match(html, /localized\(startup, "sector"\)/);
+assert.match(html, /localized\(startup, "country"\)/);
+assert.match(html, /localized\(startup, "stage"\)/);
+assert.match(html, /localized\(startup, "traction"\)/);
+assert.match(html, /localized\(startup, "funding"\)/);
+assert.match(html, /field \+ "_ar"/);
 assert.equal(mada.founders[1].linkedin, null);
 
 const genskin = data.startups.find((startup) => startup.id === "genskin");

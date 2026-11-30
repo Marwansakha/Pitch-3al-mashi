@@ -419,6 +419,34 @@ footer a:hover{color:var(--ink)}
     return size;
   }
 
+  function trimmed(value) {
+    if (value == null) return "";
+    return String(value).trim();
+  }
+
+  function localized(startup, field) {
+    var en = trimmed(startup[field]);
+    var ar = trimmed(startup[field + "_ar"]);
+    if (html.lang === "ar") {
+      if (ar) return { text: ar, lang: "ar" };
+      if (en) return { text: en, lang: "en" };
+      return null;
+    }
+    if (en) return { text: en, lang: "en" };
+    return null;
+  }
+
+  function fieldLabel(field, value) {
+    if (html.lang !== "ar") return value;
+    var list = startups();
+    for (var i = 0; i < list.length; i++) {
+      if (trimmed(list[i][field]) !== value) continue;
+      var ar = trimmed(list[i][field + "_ar"]);
+      return ar || value;
+    }
+    return value;
+  }
+
   function matches(startup) {
     if (state.type !== "all") {
       var active = typeById(state.type);
@@ -515,7 +543,7 @@ footer a:hover{color:var(--ink)}
     });
   }
 
-  function fillSelect(select, values, current) {
+  function fillSelect(select, values, current, labelFor) {
     var keep = values.indexOf(current) >= 0 ? current : "";
     select.replaceChildren();
     var all = document.createElement("option");
@@ -525,16 +553,25 @@ footer a:hover{color:var(--ink)}
     values.forEach(function (value) {
       var opt = document.createElement("option");
       opt.value = value;
-      opt.textContent = value;
+      opt.textContent = labelFor ? labelFor(value) : value;
       select.appendChild(opt);
     });
     select.value = keep;
     return keep;
   }
 
+  function sortedField(field) {
+    var values = fieldValues(field);
+    return values.slice().sort(function (a, b) {
+      var left = fieldLabel(field, a);
+      var right = fieldLabel(field, b);
+      return left.localeCompare(right, html.lang === "ar" ? "ar" : "en");
+    });
+  }
+
   function buildSelects() {
-    state.sector = fillSelect(sectorEl, sortedText(fieldValues("sector")), state.sector);
-    state.country = fillSelect(countryEl, sortedText(fieldValues("country")), state.country);
+    state.sector = fillSelect(sectorEl, sortedField("sector"), state.sector, function (value) { return fieldLabel("sector", value); });
+    state.country = fillSelect(countryEl, sortedField("country"), state.country, function (value) { return fieldLabel("country", value); });
   }
 
   function buildSizes() {
@@ -588,7 +625,7 @@ footer a:hover{color:var(--ink)}
     return a;
   }
 
-  function addFact(dl, label, value) {
+  function addFact(dl, label, value, lang) {
     if (value == null) return;
     var text = String(value).trim();
     if (!text) return;
@@ -596,12 +633,17 @@ footer a:hover{color:var(--ink)}
     var dt = document.createElement("dt");
     dt.textContent = label;
     var dd = document.createElement("dd");
-    dd.lang = "en";
-    dd.dir = "ltr";
+    dd.lang = lang === "ar" ? "ar" : "en";
+    dd.dir = dd.lang === "ar" ? "rtl" : "ltr";
     dd.textContent = text;
     wrap.appendChild(dt);
     wrap.appendChild(dd);
     dl.appendChild(wrap);
+  }
+
+  function showFact(dl, label, item) {
+    if (!item) return;
+    addFact(dl, label, item.text, item.lang);
   }
 
   function addTag(ul, text, lang) {
@@ -667,14 +709,17 @@ footer a:hover{color:var(--ink)}
 
     var facts = document.createElement("dl");
     facts.className = "facts";
-    addFact(facts, t("الزخم", "Traction"), startup.traction);
-    addFact(facts, t("التمويل", "Funding"), startup.funding);
+    showFact(facts, t("المرحلة", "Stage"), localized(startup, "stage"));
+    showFact(facts, t("الزخم", "Traction"), localized(startup, "traction"));
+    showFact(facts, t("التمويل", "Funding"), localized(startup, "funding"));
     if (facts.childNodes.length) article.appendChild(facts);
 
     var tags = document.createElement("ul");
     tags.className = "tags";
-    addTag(tags, startup.sector);
-    addTag(tags, startup.country);
+    var sectorText = localized(startup, "sector");
+    var countryText = localized(startup, "country");
+    if (sectorText) addTag(tags, sectorText.text, sectorText.lang);
+    if (countryText) addTag(tags, countryText.text, countryText.lang);
     if (startup.size) addTag(tags, (startup.size_emoji ? startup.size_emoji + " " : "") + sizeLabel(startup.size), html.lang);
     if (tags.childNodes.length) article.appendChild(tags);
 
