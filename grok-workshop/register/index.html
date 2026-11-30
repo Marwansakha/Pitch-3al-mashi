@@ -485,12 +485,16 @@ footer a{color:var(--muted);text-decoration:none}
       writeSaved(select.value);
       render(select.value);
     });
+    function show(code) {
+      select.value = code;
+      render(code);
+    }
     var saved = readSaved();
-    if (saved && find(saved)) { render(saved); return; }
-    render(rates.base);
+    if (saved && find(saved)) { show(saved); return; }
+    show(rates.base);
     fetch("/.netlify/functions/currency-geo").then(function (res) { return res.json(); }).then(function (data) {
       if (readSaved()) return;
-      render(data && find(data.currency) ? data.currency : rates.base);
+      show(data && find(data.currency) ? data.currency : rates.base);
     }).catch(function () {});
   }).catch(function () {});
 
