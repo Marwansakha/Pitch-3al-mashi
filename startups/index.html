@@ -138,7 +138,14 @@ html[dir="ltr"] .select{background-position:right 16px center}
 .card:target{box-shadow:0 0 0 2px var(--amber)}
 .kind{margin:0}
 .kind bdi{display:inline-flex;align-items:center;gap:6px;font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:500;line-height:1.3;background:var(--amber-soft);color:#6E4C14;border-radius:999px;padding:4px 10px}
-.card h2{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:700;text-wrap:balance}
+.card h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.2;font-weight:700;text-wrap:balance}
+.card-title{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:48px;height:48px;flex:none;border-radius:12px;border:1px solid var(--rule);object-fit:contain;background:#fff}
+.card-split{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+.card-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.episode{position:relative;display:block;width:96px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#E7E1D6}
+.episode img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.play{position:absolute;left:50%;bottom:8px;width:28px;height:28px;transform:translateX(-50%);border-radius:50%;background:rgba(13,13,13,.72);color:#fff;display:grid;place-items:center;pointer-events:none}
 .founders{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .founders li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .founder-name{font-weight:500}
@@ -186,6 +193,8 @@ body.sheet-open{overflow:hidden}
   .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6}
   .lockup{justify-content:flex-end}
   .pef-logo{height:108px}
+  .card-split{grid-template-columns:128px minmax(0,1fr);gap:14px}
+  .episode{width:128px}
   .directory{padding:12px 0 72px}
   .grid{grid-template-columns:1fr 1fr;gap:16px}
 }
@@ -706,9 +715,17 @@ body.sheet-open{overflow:hidden}
       article.appendChild(kindP);
     }
 
+    var title = document.createElement("div");
+    title.className = "card-title";
+    var logo = startupMark(startup, "logo");
+    if (logo) title.appendChild(logo);
     var h2 = document.createElement("h2");
     h2.appendChild(bdi(startup.name || "", "auto"));
-    article.appendChild(h2);
+    title.appendChild(h2);
+    article.appendChild(title);
+
+    var main = document.createElement("div");
+    main.className = "card-main";
 
     var founders = document.createElement("ul");
     founders.className = "founders";
@@ -728,7 +745,7 @@ body.sheet-open{overflow:hidden}
       }
       founders.appendChild(li);
     });
-    if (founders.childNodes.length) article.appendChild(founders);
+    if (founders.childNodes.length) main.appendChild(founders);
 
     var ar = startup.brief_ar != null ? String(startup.brief_ar).trim() : "";
     var en = startup.brief_en != null ? String(startup.brief_en).trim() : "";
@@ -739,7 +756,7 @@ body.sheet-open{overflow:hidden}
       brief.lang = html.lang === "en" || !ar ? "en" : "ar";
       brief.dir = brief.lang === "ar" ? "rtl" : "ltr";
       brief.textContent = briefText;
-      article.appendChild(brief);
+      main.appendChild(brief);
     }
 
     var facts = document.createElement("dl");
@@ -747,7 +764,7 @@ body.sheet-open{overflow:hidden}
     showFact(facts, t("المرحلة", "Stage"), localized(startup, "stage"));
     showFact(facts, t("الزخم", "Traction"), localized(startup, "traction"));
     showFact(facts, t("التمويل", "Funding"), localized(startup, "funding"));
-    if (facts.childNodes.length) article.appendChild(facts);
+    if (facts.childNodes.length) main.appendChild(facts);
 
     var tags = document.createElement("ul");
     tags.className = "tags";
@@ -756,7 +773,7 @@ body.sheet-open{overflow:hidden}
     if (sectorText) addTag(tags, sectorText.text, sectorText.lang);
     if (countryText) addTag(tags, countryText.text, countryText.lang);
     if (startup.size) addTag(tags, (startup.size_emoji ? startup.size_emoji + " " : "") + sizeLabel(startup.size), html.lang);
-    if (tags.childNodes.length) article.appendChild(tags);
+    if (tags.childNodes.length) main.appendChild(tags);
 
     var actions = document.createElement("div");
     actions.className = "card-actions";
@@ -777,8 +794,70 @@ body.sheet-open{overflow:hidden}
       watch.textContent = t("شاهد الحلقة", "Watch the episode");
       actions.appendChild(watch);
     }
+    var split = document.createElement("div");
+    split.className = "card-split";
+    var shot = episodeShot(startup, reel);
+    if (shot) split.appendChild(shot);
+    split.appendChild(main);
+    article.appendChild(split);
     if (actions.childNodes.length) article.appendChild(actions);
     return article;
+  }
+
+  function safeId(id) {
+    return /^[A-Za-z0-9-]+$/.test(id || "") ? id : "";
+  }
+
+  function startupMark(startup, kind) {
+    var id = safeId(startup.id);
+    if (!id) return null;
+    var img = document.createElement("img");
+    img.alt = startup.name || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (kind === "logo") {
+      img.className = "logo";
+      img.src = "/startups/media/logos/" + id + ".png";
+      img.width = 160;
+      img.height = 160;
+      return img;
+    }
+    img.src = "/startups/media/episodes/" + id + ".webp";
+    img.width = 480;
+    img.height = 853;
+    return img;
+  }
+
+  function playMark() {
+    var span = document.createElement("span");
+    span.className = "play";
+    span.setAttribute("aria-hidden", "true");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M9 7.5v9l8-4.5-8-4.5z");
+    path.setAttribute("fill", "currentColor");
+    svg.appendChild(path);
+    span.appendChild(svg);
+    return span;
+  }
+
+  function episodeShot(startup, reel) {
+    var img = startupMark(startup, "episode");
+    if (!img) return null;
+    if (!reel) {
+      var frame = document.createElement("span");
+      frame.className = "episode";
+      frame.appendChild(img);
+      return frame;
+    }
+    var link = linkBtn(reel, "episode", (startup.name || "Startup") + " · Watch the episode");
+    link.setAttribute("aria-label", t("شاهد الحلقة", "Watch the episode") + ": " + (startup.name || ""));
+    link.appendChild(img);
+    link.appendChild(playMark());
+    return link;
   }
 
   function paintResults() {

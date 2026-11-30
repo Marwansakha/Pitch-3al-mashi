@@ -32,7 +32,7 @@ assert.match(html, /شاهد الحلقة/);
 assert.match(html, /Watch the episode/);
 assert.equal(html.includes("شاهد على "), false);
 assert.equal(html.includes("Watch on Pitch 3al Mashi"), false);
-assert.equal(html.includes(".episode"), false);
+assert.equal(html.includes("startup.episode"), false);
 assert.equal(html.includes("Not for investment"), false);
 assert.equal(/diligence|as stated|العناية|حسب المؤسس/i.test(html), false);
 assert.equal(/diligence|as stated|العناية|حسب المؤسس/i.test(readme), false);
