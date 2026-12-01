@@ -10,6 +10,7 @@ execFileSync(process.execPath, ["rates/build.mjs"], { cwd: root, stdio: "inherit
 
 const standard = fs.readFileSync(path.join(root, "rates/index.html"), "utf8");
 const mm = fs.readFileSync(path.join(root, "rates/mm/index.html"), "utf8");
+const c7 = fs.readFileSync(path.join(root, "rates/c7/index.html"), "utf8");
 assert.equal(fs.existsSync(path.join(root, "rates/kk/index.html")), false);
 const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -24,6 +25,7 @@ function visible(html) {
 
 assert.match(standard, /<meta name="robots" content="noindex">/);
 assert.match(mm, /<meta name="robots" content="noindex">/);
+assert.match(c7, /<meta name="robots" content="noindex">/);
 assert.match(toml, /for = "\/rates"[\s\S]*X-Robots-Tag = "noindex"/);
 assert.match(toml, /for = "\/rates\/\*"[\s\S]*X-Robots-Tag = "noindex"/);
 assert.equal(sitemap.includes("/rates"), false);
@@ -111,6 +113,7 @@ assert.equal(/\bmm\b/i.test(visible(mm)), false, "slug leaked outside the URL");
 assert.equal(/knorr/i.test(mm), false);
 assert.equal(toml.includes("/rates/kk"), false);
 assert.equal(sitemap.includes("/rates/mm"), false);
+assert.equal(sitemap.includes("/rates/c7"), false);
 assert.equal(toml.includes("Host ="), false);
 assert.equal(toml.includes("https://rates.marwandoesai.com"), false);
 assert.equal(toml.includes("conditions ="), false);
@@ -127,8 +130,46 @@ assert.ok(fs.statSync(path.join(root, "rates/og.jpg")).size > 1000);
 for (const file of ["index.html", "links/index.html", "grok-workshop/index.html"]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   assert.equal(html.includes("/rates/mm"), false, file + " links the private page");
+  assert.equal(html.includes("/rates/c7"), false, file + " links the private page");
   assert.equal(html.includes('href="/rates"'), false, file + " links the rate card");
 }
 assert.equal(standard.includes("/rates/mm"), false);
+assert.equal(standard.includes("/rates/c7"), false);
+assert.equal(mm.includes("/rates/c7"), false);
+
+function section(html, className) {
+  const match = html.match(new RegExp(`<section class="${className}"[\\s\\S]*?</section>`));
+  assert.ok(match, className);
+  return match[0];
+}
+
+assert.equal(section(c7, "about"), section(standard, "about"));
+assert.equal(section(c7, "audience"), section(standard, "audience"));
+assert.equal(section(c7, "usage"), section(standard, "usage"));
+assert.equal(section(c7, "insights"), section(mm, "insights"));
+assert.match(c7, /Prices are in AED and exclude applicable taxes/);
+assert.match(c7, /Prices in AED, excluding tax/);
+assert.match(c7, /10,000<span class="cur">AED<\/span>/);
+const c7Items = c7.match(/<ul class="items">([\s\S]*?)<\/ul>/)[1];
+assert.equal((c7Items.match(/<li class="item/g) || []).length, 1);
+assert.match(c7Items, /<h3>Advertising Reel<\/h3>/);
+assert.equal(c7Items.includes("<h3>Story</h3>"), false);
+assert.equal(c7Items.includes("bundle"), false);
+assert.equal(c7.includes("1 reel + 2 stories"), false);
+assert.equal(c7.includes("88% are 25 or older"), false);
+assert.equal(c7.includes("Jordanian Arabic"), false);
+assert.match(c7, /<link rel="canonical" href="https:\/\/marwandoesai.com\/rates\/c7">/);
+const c7Title = c7.match(/<title>([^<]*)<\/title>/)[1];
+assert.equal(c7Title, "Marwan Abu Sakha · Rate Card");
+assert.equal(/\bc7\b/i.test(c7Title), false);
+for (const alt of [...c7.matchAll(/alt="([^"]*)"/g)].map((match) => match[1])) {
+  assert.equal(/\bc7\b/i.test(alt), false, alt);
+}
+const visibleC7 = c7
+  .replace(/<script[\s\S]*?<\/script>/g, "")
+  .replace(/https?:\/\/[^"'\s]+/g, "")
+  .replace(/\/rates\/c7/g, "");
+assert.equal(/\bc7\b/i.test(visibleC7), false, "slug leaked outside the URL");
+assert.equal(/knorr/i.test(c7), false);
 
 console.log("rates tests passed");
