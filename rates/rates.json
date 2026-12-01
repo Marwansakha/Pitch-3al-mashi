@@ -112,14 +112,6 @@
         "growth": [0, 0.004, 0.09, 0.182, 0.25, 0.295, 0.338, 0.371, 0.402, 0.433, 0.505, 0.582, 0.668, 0.734, 0.835, 0.956, 0.998],
         "shots": [
           {
-            "id": "1",
-            "src": "/rates/insights/insight-1.webp",
-            "width": 1100,
-            "height": 2250,
-            "alt": "Instagram insights showing top cities and languages for the last 30 days",
-            "caption": "Top cities"
-          },
-          {
             "id": "2",
             "src": "/rates/insights/insight-2.webp",
             "width": 1100,
@@ -245,14 +237,6 @@
         ],
         "growth": [0, 0.004, 0.09, 0.182, 0.25, 0.295, 0.338, 0.371, 0.402, 0.433, 0.505, 0.582, 0.668, 0.734, 0.835, 0.956, 0.998],
         "shots": [
-          {
-            "id": "1",
-            "src": "/rates/insights/insight-1.webp",
-            "width": 1100,
-            "height": 2250,
-            "alt": "Instagram insights showing top cities and languages for the last 30 days",
-            "caption": "Top cities"
-          },
           {
             "id": "2",
             "src": "/rates/insights/insight-2.webp",
