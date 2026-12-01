@@ -188,6 +188,7 @@ function insightsSection(data) {
         ${statCard(exact(data.reelsViews, { metric: "reelsViews" }), "Reel views", see("6", [0.02, 0.2, 0.96, 0.17]), false, "reelsViews")}
         ${statCard(exact(data.storiesViews, { metric: "storiesViews" }), "Story views", see("6", [0.02, 0.2, 0.96, 0.17]), false, "storiesViews")}
         ${statCard(exact(data.reelsInteractions, { metric: "reelsInteractions" }), "Reel interactions", see("5", [0.02, 0.391, 0.96, 0.17]), false, "reelsInteractions")}
+        ${statCard(exact(data.profileVisits, { metric: "profileVisits" }), "Profile visits", see("5", [0.02, 0.59, 0.96, 0.27]), false, "profileVisits")}
         <article class="stat wide" data-live-key="nonFollowerViews followerViews">
           ${see("7", [0.02, 0.175, 0.96, 0.13])}
           <div class="pair">
@@ -205,8 +206,6 @@ function insightsSection(data) {
             <span class="split-fol" style="--w:${folShare.toFixed(2)}%"></span>
           </div>
         </article>
-        ${statCard(exact(data.profileVisits, { metric: "profileVisits" }), "Profile visits", see("5", [0.02, 0.59, 0.96, 0.27]), false, "profileVisits")}
-        ${statCard(exact(data.bioLinkTaps, { metric: "bioLinkTaps" }), "Bio link taps", see("5", [0.02, 0.59, 0.96, 0.27]), false, "bioLinkTaps")}
       </div>
     </div>
     <div class="panel" role="tabpanel" id="panel-audience" aria-labelledby="tab-audience" hidden>
@@ -257,7 +256,7 @@ function insightsSection(data) {
           ${barList(data.countries, "max", "countries")}
         </article>
         <article class="stat wide" data-live-key="cities">
-          <div class="stat-top"><p class="kicker">Top cities</p>${see("1", [0.02, 0.24, 0.96, 0.3])}</div>
+          <div class="stat-top"><p class="kicker">Top cities</p></div>
           ${barList(data.cities, "max", "cities")}
         </article>
         <article class="stat wide" data-live-key="languages">
