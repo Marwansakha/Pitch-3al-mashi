@@ -47,8 +47,10 @@ assert.equal(areaFromPath("/tiktok/videos/", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok?src=tiktok", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/rates", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/rates/mm", "marwandoesai.com"), "rates");
+assert.equal(areaFromPath("/rates/c7", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/", "rates.marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/mm", "rates.marwandoesai.com"), "rates");
+assert.equal(areaFromPath("/c7", "rates.marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/somewhere", "marwandoesai.com"), "other");
 
 assert.equal(cleanPath("/thanks?email=test@example.com"), "/thanks");
@@ -63,6 +65,7 @@ assert.equal(cleanPath("mailto:test@example.com"), "");
 assert.equal(cleanRef("https://instagram.com/p/abc?utm=1"), "instagram.com");
 assert.equal(cleanRef("https://marwandoesai.com/bio/foo?email=test@example.com"), "marwandoesai.com/bio/foo");
 assert.equal(cleanRef("https://rates.marwandoesai.com/mm?x=1#y"), "rates.marwandoesai.com/mm");
+assert.equal(cleanRef("https://rates.marwandoesai.com/c7?x=1#y"), "rates.marwandoesai.com/c7");
 assert.equal(cleanRef("https://www.marwandoesai.com/"), "www.marwandoesai.com");
 assert.equal(cleanRef("mailto:test@example.com"), "");
 
@@ -191,6 +194,7 @@ for (const file of [
   "mirofish-howto/index.html",
   "rates/index.html",
   "rates/mm/index.html",
+  "rates/c7/index.html",
   "rates/build.mjs"
 ]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
