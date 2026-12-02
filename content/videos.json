@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "buffett-munger-partner",
+      "title": "دايما دور على شريك زي تشارلي!",
+      "titleEn": "Always look for a partner like Charlie (Buffett & Munger)",
+      "thumbnail": "/links/thumbs/buffett-munger-partner.jpg",
+      "date": "2026-12-02",
+      "postedAt": "2026-12-02T19:26:00+03:00",
+      "tags": [
+        "Business",
+        "Investing",
+        "Partnership"
+      ],
+      "description": "وارن بافيت وتشارلي منجر بنوا بيركشاير هاثاواي مع بعض لعقود، والدرس إنك تدور على شريك يكمّلك.",
+      "descriptionEn": "Warren Buffett and Charlie Munger built Berkshire Hathaway together for decades, and the lesson is to look for a partner who complements you.",
+      "videoUrl": "https://www.instagram.com/reel/Dgc-fK3tp7q/"
+    },
+    {
       "slug": "invest-or-not-5",
       "title": "بتستثمر ولا ما بتستثمر؟ مع روان العلوي",
       "titleEn": "Pitch 3al Mashi with Rowan Alawi (Trase)",
