@@ -46,7 +46,7 @@ assert.match(page, /property="og:image:width" content="1200"/);
 assert.match(page, /property="og:image:height" content="630"/);
 assert.match(page, /name="twitter:card" content="summary_large_image"/);
 assert.match(page, /<html lang="ar" dir="rtl">/);
-assert.ok(page.includes("بتطلع بمساعد رئيسي مربوط بأدواتك، وأول بوتات ومسارات أتمتة شغّالة على شركتك."));
+assert.ok(page.includes("بتطلع بفريق ذكاء اصطناعي خاص فيك، مربوط بأنظمة شركتك وبساعدك بأتمتة شغلك اليومي."));
 assert.ok(page.includes("مش ورشة عامة. كل إشي مبني على شركتك وطريقة شغلك."));
 assert.equal(count(page, "بتطلع وكل إشي مربوط"), 0);
 assert.equal(count(page, "مش بس فاهم كيف يشتغل"), 0);
