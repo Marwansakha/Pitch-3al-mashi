@@ -102,11 +102,16 @@
   status = 200
   force = true
 
-# The page after a private-session request. Force the bare path so
-# /grok-private/next returns 200, same as /grok-private/next/.
+# The request page. Older /grok-private/next links land here.
 [[redirects]]
   from = "/grok-private/next"
-  to = "/grok-private/next/index.html"
+  to = "/grok-private/apply"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/grok-private/apply"
+  to = "/grok-private/apply/index.html"
   status = 200
   force = true
 
@@ -228,7 +233,22 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
-# The post-request page names the price. Keep it out of search results.
+# The request page names the price. Keep it out of search results.
+[[headers]]
+  for = "/grok-private/apply"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-private/apply/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-private/apply/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/grok-private/next"
   [headers.values]

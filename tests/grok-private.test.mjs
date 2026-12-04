@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const page = fs.readFileSync(path.join(root, "grok-private/index.html"), "utf8");
-const next = fs.readFileSync(path.join(root, "grok-private/next/index.html"), "utf8");
+const apply = fs.readFileSync(path.join(root, "grok-private/apply/index.html"), "utf8");
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const toml = fs.readFileSync(path.join(root, "netlify.toml"), "utf8");
 const workshop = fs.readFileSync(path.join(root, "grok-workshop/index.html"), "utf8");
@@ -22,20 +22,21 @@ function count(hay, needle) {
 
 const offer = page.match(/var OFFER = \{([\s\S]*?)\n\};/);
 assert.ok(offer, "offer config");
-assert.match(offer[1], /name: "جلسة خاصة"/);
+assert.match(offer[1], /name: "البرنامج الخاص"/);
 assert.match(offer[1], /subtitle: "Grok Bot مفصّل على شركتك"/);
 assert.equal(offer[1].includes("price"), false);
 assert.equal(offer[1].includes("paymentUrl"), false);
 assert.equal((offer[1].match(/name:/g) || []).length, 1);
 
-const description = "جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.";
-assert.match(page, /<title>جلسة خاصة: Grok Bot مفصّل عليك \| مروان أبو سخا<\/title>/);
-assert.match(page, /property="og:title" content="جلسة خاصة: Grok Bot مفصّل عليك \| مروان أبو سخا"/);
+const description = "برنامج خاص مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.";
+assert.match(page, /<title>البرنامج الخاص: Grok Bot مفصّل عليك \| مروان أبو سخا<\/title>/);
+assert.match(page, /property="og:title" content="البرنامج الخاص: Grok Bot مفصّل عليك \| مروان أبو سخا"/);
 assert.ok(page.includes('name="description" content="' + description + '"'));
 assert.ok(page.includes('property="og:description" content="' + description + '"'));
 assert.ok(page.includes('name="twitter:description" content="' + description + '"'));
-assert.ok(page.includes('property="og:image:alt" content="جلسة خاصة: Grok Bot مفصّل على شركتك."'));
-assert.match(page, /property="og:image" content="https:\/\/marwandoesai\.com\/grok-private\/og\.png"/);
+assert.ok(page.includes('property="og:image:alt" content="البرنامج الخاص: Grok Bot مفصّل على شركتك."'));
+assert.match(page, /property="og:image" content="https:\/\/marwandoesai\.com\/grok-private\/og-program\.png"/);
+assert.match(page, /name="twitter:image" content="https:\/\/marwandoesai\.com\/grok-private\/og-program\.png"/);
 for (const token of ["2,500", "2500", "دولار", "$"]) {
   assert.equal(page.includes(token), false, "price token on /grok-private: " + token);
 }
@@ -58,34 +59,37 @@ assert.equal(page.includes("شامل الضريبة"), false);
 assert.equal(page.includes("/.netlify/functions/register"), false);
 assert.equal(page.includes("buy.stripe.com/"), false);
 
-assert.match(page, /<form[^>]*name="grok-private"/);
-assert.match(page, /data-netlify="true"/);
-assert.match(page, /netlify-honeypot="bot-field"/);
-assert.match(page, /name="form-name" value="grok-private"/);
-assert.match(page, /name="bot-field"/);
-assert.equal(page.includes('name="grok-workshop"'), false);
-for (const field of ["name", "email", "phone", "company", "automate"]) {
-  assert.match(page, new RegExp(`name="${field}"`));
+assert.equal(page.includes('name="grok-private"'), false);
+assert.equal(page.includes("automate"), false);
+assert.equal(page.includes("واحد لواحد"), false);
+assert.equal(page.includes("الجلسة"), false);
+assert.match(apply, /<form[^>]*name="grok-private"/);
+assert.match(apply, /data-netlify="true"/);
+assert.match(apply, /netlify-honeypot="bot-field"/);
+assert.match(apply, /name="form-name" value="grok-private"/);
+assert.match(apply, /name="form-name" value="grok-private-booking"/);
+assert.match(apply, /name="bot-field"/);
+assert.equal(apply.includes('name="automate"'), false);
+for (const field of ["name", "email", "phone", "company", "direct_reports", "start", "slot", "slot_iso"]) {
+  assert.match(apply, new RegExp(`name="${field}"`));
 }
-assert.match(page, /id="phone"[^>]*dir="ltr"/);
-assert.match(page, /خلال <bdi class="latin" dir="ltr">24<\/bdi> ساعة/);
-assert.match(page, /<select[^>]*name="direct_reports"[^>]*>/);
-assert.match(page, /<select[^>]*name="start"[^>]*>/);
-assert.ok(page.includes('value="1–4"'));
-assert.ok(page.includes('value="5–8"'));
-assert.ok(page.includes('value="9–15"'));
-assert.ok(page.includes('value="+15"'));
-assert.ok(page.includes('value="هالشهر"'));
-assert.ok(page.includes('value="الشهر الجاي"'));
-assert.ok(page.includes('value="لسا بستكشف"'));
-assert.ok(page.includes("شو أكثر شغل بيتكرر بيومك؟"));
-assert.ok(page.includes("احكيلنا شو أكثر شغل بيتكرر عندك."));
-assert.equal(page.includes("pay-link"), false);
-assert.equal(page.includes("payHref"), false);
-assert.equal(page.includes('id="thanks"'), false);
+assert.match(apply, /id="phone"[^>]*dir="ltr"/);
+assert.match(apply, /خلال <bdi class="latin" dir="ltr">24<\/bdi> ساعة/);
+assert.match(apply, /<select[^>]*name="direct_reports"[^>]*>/);
+assert.match(apply, /<select[^>]*name="start"[^>]*>/);
+assert.ok(apply.includes('value="1–4"'));
+assert.ok(apply.includes('value="أكثر من 15"'));
+assert.ok(apply.includes('value="هذا الشهر"'));
+assert.ok(apply.includes('value="الشهر القادم"'));
+assert.ok(apply.includes('value="ما زلت أستكشف"'));
+assert.ok(apply.includes("كم شخصاً أنت مسؤول عنه مباشرة؟"));
+assert.ok(apply.includes("متى تريد أن نبدأ؟"));
+assert.equal(apply.includes("pay-link"), false);
 assert.equal(page.includes("wa.me"), false);
-assert.match(page, /window\.location\.assign\("\/grok-private\/next"\)/);
-assert.match(page, /fetch\("\/"/);
+assert.equal(apply.includes("wa.me"), false);
+assert.match(apply, /fetch\("\/"/);
+assert.match(apply, /fetch\("\/\.netlify\/functions\/slots"\)/);
+assert.match(apply, /fetch\("\/\.netlify\/functions\/book"/);
 assert.match(page, /<script src="\/js\/track\.js" defer><\/script>/);
 assert.equal(page.split('<script src="/js/track.js" defer></script>').length - 1, 1);
 
@@ -113,26 +117,31 @@ for (const file of [
 assert.match(sitemap, /<loc>https:\/\/marwandoesai\.com\/grok-private<\/loc>/);
 assert.equal(sitemap.includes("https://marwandoesai.com/grok-private/next"), false);
 assert.match(toml, /from = "\/grok-private"\s+to = "\/grok-private\/index\.html"\s+status = 200\s+force = true/);
-assert.match(toml, /from = "\/grok-private\/next"\s+to = "\/grok-private\/next\/index\.html"\s+status = 200\s+force = true/);
+assert.match(toml, /from = "\/grok-private\/next"\s+to = "\/grok-private\/apply"\s+status = 301\s+force = true/);
+assert.match(toml, /from = "\/grok-private\/apply"\s+to = "\/grok-private\/apply\/index\.html"\s+status = 200\s+force = true/);
 
-assert.match(next, /<meta name="robots" content="noindex, nofollow">/);
-assert.match(next, /<title>الخطوة الجاية \| مروان أبو سخا<\/title>/);
-assert.match(next, /<h1>وصلنا طلبك<\/h1>/);
-assert.ok(next.includes("$2,500"));
-assert.ok(next.includes("للجلسة كاملة"));
-assert.ok(next.includes("أسبوعين متابعة معي بعد الجلسة"));
-assert.equal(next.includes("wa.me"), false);
+assert.match(apply, /<meta name="robots" content="noindex, nofollow">/);
+assert.match(apply, /<title>اطلب البرنامج \| مروان أبو سخا<\/title>/);
+assert.match(apply, /<h1>اطلب البرنامج<\/h1>/);
+assert.ok(apply.includes("$2,500"));
+assert.ok(apply.includes("للبرنامج كامل"));
+assert.ok(apply.includes("أسبوعين متابعة معي بعد البرنامج"));
+const applyDescription = apply.match(/name="description" content="([^"]*)"/);
+assert.ok(applyDescription);
+assert.equal(/2,500|2500|\$|دولار/.test(applyDescription[1]), false);
 for (const token of ["ضمان", "على حسابي", "بفتح", "سعر الإطلاق", "واتساب", "WhatsApp"]) {
   assert.equal(page.includes(token), false, token + " on /grok-private");
-  assert.equal(next.includes(token), false, token + " on /grok-private/next");
+  assert.equal(apply.includes(token), false, token + " on /grok-private/apply");
 }
-for (const token of ["TODO: SESSION_FORMAT", "TODO: GROK_PLAN", "TODO: BIO_COMPANY_LINE", "TODO: PROOF_ASSET", "اسأل مروان"]) {
+for (const token of ["TODO: SESSION_FORMAT", "TODO: GROK_PLAN", "TODO: PROOF_ASSET", "اسأل مروان"]) {
   assert.ok(page.includes(token), "missing " + token);
 }
-assert.ok(next.includes("TODO: SESSION_FORMAT"));
+assert.ok(apply.includes("TODO: SESSION_FORMAT"));
 assert.equal(page.includes("<h2>هيك شكل فريقي أنا</h2>"), false);
+assert.equal(page.includes("BIO_COMPANY_LINE"), false);
+assert.equal(page.includes("Kitchefy"), false);
 
-const png = fs.readFileSync(path.join(root, "grok-private/og.png"));
+const png = fs.readFileSync(path.join(root, "grok-private/og-program.png"));
 assert.equal(png.readUInt32BE(16), 1200);
 assert.equal(png.readUInt32BE(20), 630);
 assert.ok(png.length > 5000 && png.length < 400000);

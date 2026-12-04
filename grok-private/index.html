@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا</title>
-<meta name="description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
-<meta property="og:title" content="جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا">
-<meta property="og:description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
-<meta property="og:image" content="https://marwandoesai.com/grok-private/og.png">
+<title>البرنامج الخاص: Grok Bot مفصّل عليك | مروان أبو سخا</title>
+<meta name="description" content="برنامج خاص مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
+<meta property="og:title" content="البرنامج الخاص: Grok Bot مفصّل عليك | مروان أبو سخا">
+<meta property="og:description" content="برنامج خاص مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
+<meta property="og:image" content="https://marwandoesai.com/grok-private/og-program.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="جلسة خاصة: Grok Bot مفصّل على شركتك.">
+<meta property="og:image:alt" content="البرنامج الخاص: Grok Bot مفصّل على شركتك.">
 <meta property="og:url" content="https://marwandoesai.com/grok-private">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا">
-<meta name="twitter:description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
-<meta name="twitter:image" content="https://marwandoesai.com/grok-private/og.png">
+<meta name="twitter:title" content="البرنامج الخاص: Grok Bot مفصّل عليك | مروان أبو سخا">
+<meta name="twitter:description" content="برنامج خاص مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
+<meta name="twitter:image" content="https://marwandoesai.com/grok-private/og-program.png">
 <link rel="canonical" href="https://marwandoesai.com/grok-private">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 /* Offer name and subtitle. The title and social tags above repeat the
    public title for link previews that do not run JavaScript. */
 var OFFER = {
-  name: "جلسة خاصة",
+  name: "البرنامج الخاص",
   subtitle: "Grok Bot مفصّل على شركتك"
 };
 function offerSubtitleHtml() {
@@ -162,6 +162,11 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .fact .k{font-size:13px;color:#E4DDD2;font-weight:500;margin:0}
 .fact .v{margin:0;font-weight:700}
 .price-cta{margin-top:22px}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.point{border:1px solid var(--line);border-radius:18px;padding:16px 14px;background:var(--card)}
+.point p{margin:10px 0 0;color:var(--ink2);font-size:15px;line-height:1.65}
+.nda{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;max-width:46em;color:var(--ink2)}
+.nda p{margin:0}
 .fine{margin:0;color:#E4DDD2;font-size:15px;max-width:28em}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq details:first-of-type{border-top:1px solid var(--line)}
@@ -200,8 +205,12 @@ footer a:hover{color:var(--ink)}
 .js-anim .reveal.in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 @media (max-width:900px){
   .hero-grid,.price-layout,.host,.cards{grid-template-columns:1fr}
+  .points{grid-template-columns:1fr 1fr}
   .host{justify-items:start}
   .diagram{max-width:100%;min-height:260px}
+}
+@media (max-width:640px){
+  .points{grid-template-columns:1fr}
 }
 @media (max-width:768px){
   .wrap{padding:0 20px}
@@ -235,20 +244,20 @@ footer a:hover{color:var(--ink)}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="pill">واحد لواحد · أونلاين</p>
+        <p class="pill">خاص · أونلاين</p>
         <h1><script>document.write(OFFER.name)</script></h1>
         <p class="lockup"><script>document.write(offerSubtitleHtml())</script></p>
         <p class="promise">بتطلع بمساعد رئيسي مربوط بأدواتك، وأول بوتات ومسارات أتمتة شغّالة على شركتك.</p>
         <p class="sub">مش ورشة عامة. كل إشي مبني على شركتك وطريقة شغلك.</p>
         <ul class="chips">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>واحد لواحد مع مروان</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>خاص، مع مروان</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>أونلاين مباشرة</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><bdi class="latin" dir="ltr">8</bdi> ساعات<!-- TODO: SESSION_FORMAT — stat caption under the 8 ساعات figure skipped; the value was empty. --></li>
         </ul>
         <div class="cta-row">
-          <a class="btn hero-cta" href="#request">اطلب الجلسة</a>
+          <a class="btn hero-cta" href="/grok-private/apply">اطلب البرنامج</a>
         </div>
-        <p class="by">قبل ما نبلّش، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن الجلسة رح تفيدك، قبل ما تلتزم.</p>
+        <p class="by">قبل ما نبلّش، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن البرنامج رح يفيدك، قبل ما تلتزم.</p>
       </div>
       <div class="diagram" aria-hidden="true">
         <svg viewBox="0 0 520 400">
@@ -278,34 +287,34 @@ footer a:hover{color:var(--ink)}
 
   <section class="band" aria-labelledby="what-title">
     <div class="wrap">
-      <h2 id="what-title" class="reveal">شو هي الجلسة؟</h2>
-      <p class="sub reveal">جلسة واحد لواحد بنغوص فيها بشركتك وبمسؤولياتك إنت فيها. بنجهّز البوتات على أدواتك، وبنبني سوا أول مسارات الأتمتة عندك.</p>
+      <h2 id="what-title" class="reveal">شو هو البرنامج؟</h2>
+      <p class="sub reveal">برنامج خاص على شركتك وعلى مسؤولياتك إنت فيها. بنجهّز البوتات على أدواتك، وبنبني سوا أول مسارات الأتمتة عندك.</p>
     </div>
   </section>
 
   <section class="band" style="padding-top:0" aria-labelledby="fit-title">
     <div class="wrap">
-      <h2 id="fit-title" class="reveal">لمين هاي الجلسة؟</h2>
+      <h2 id="fit-title" class="reveal">لمين هاد البرنامج؟</h2>
       <div class="reveal">
         <ul class="outcomes">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مؤسس أو رئيس تنفيذي، أو مدير عام</p></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>بيرجعلك أكثر من <bdi class="latin" dir="ltr">4</bdi> أشخاص مباشرة</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مسؤول عن أكثر من <bdi class="latin" dir="ltr">4</bdi> أشخاص مباشرة</p></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>القرارات والتقارير والمتابعات بتمرّ من عندك</p></li>
         </ul>
-        <p class="note muted">إذا بيرجعلك <bdi class="latin" dir="ltr">4</bdi> أشخاص أو أقل، الورشة أنسب إلك. <a href="/grok-workshop">شوف الورشة ←</a></p>
+        <p class="note muted">إذا بتدوّر على مقدمة عامة أو استخدام أعم، الورشة أنسب إلك. <a href="/grok-workshop">شوف الورشة ←</a></p>
       </div>
     </div>
   </section>
 
   <section class="band" style="padding-top:0" aria-labelledby="out-title">
     <div class="wrap">
-      <h2 id="out-title" class="reveal">شو بتطلع فيه من الجلسة</h2>
+      <h2 id="out-title" class="reveal">شو بتطلع فيه من البرنامج</h2>
       <div class="reveal">
         <ul class="outcomes">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>بتقدر تبني بوتاتك لحالك لأي شغل بيتكرر وممكن يتأتمت عندك.</p></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مساعد شخصي رئيسي بتحكي معه أي وقت، ومربوط بكل أدواتك.</p></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مجموعة بوتات جاهزة لأول حالات اتفقنا عليها بالجلسة.</p></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>طريقة ومسار واضح تكمّل فيه الأتمتة بشركتك بعد الجلسة.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مجموعة بوتات جاهزة لأول حالات اتفقنا عليها بالبرنامج.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>بتقدر تبني بوتاتك لحالك لأي شغل بيتكرر وممكن يتأتمت عندك.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>طريقة ومسار واضح تكمّل فيه الأتمتة بشركتك بعد البرنامج.</p></li>
         </ul>
         <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إن البوت يمسك المتكرر على أدواتك، ووقت الفريق يروح على اللي بيفرق.</p>
       </div>
@@ -314,14 +323,14 @@ footer a:hover{color:var(--ink)}
 
   <section class="band" id="journey" style="padding-top:0" aria-labelledby="ag-title">
     <div class="wrap">
-      <h2 id="ag-title" class="reveal">شو رح نعمل بالجلسة</h2>
+      <h2 id="ag-title" class="reveal">شو رح نعمل بالبرنامج</h2>
       <p class="sub reveal">خمس مراحل، كلها على شركتك وأدواتك.</p>
       <div class="agenda reveal" data-agenda>
         <span class="agenda-rail" aria-hidden="true"></span>
         <span class="agenda-progress" aria-hidden="true"></span>
         <article class="day">
           <span class="day-num serif">1</span>
-          <h3>جلسة الفهم</h3>
+          <h3>فهم الشركة</h3>
           <p class="when">شركتك ودورك فيها</p>
           <ul>
             <li>بتشاركني هيكل شركتك: مين بيرجعلك، وشو مسؤولية كل حدا.</li>
@@ -379,7 +388,8 @@ footer a:hover{color:var(--ink)}
   </section>
 
   <section class="band" style="padding-top:0" aria-labelledby="host-title">
-    <div class="wrap host">
+    <div class="wrap">
+    <div class="host">
       <div class="portrait">
         <picture>
           <source srcset="/grok-workshop/marwan.webp" type="image/webp">
@@ -390,15 +400,18 @@ footer a:hover{color:var(--ink)}
         <h2 id="host-title" class="reveal">نبذة عني</h2>
         <p class="who-name">مروان أبو سخا</p>
         <p class="en latin" lang="en" dir="ltr">Marwan Abu Sakha</p>
-        <p><!-- TODO: BIO_COMPANY_LINE — company line skipped; the value was empty. -->قبلها أسست <bdi class="latin" lang="en" dir="ltr">Kitchefy</bdi>، وهلأ بأسس <bdi class="latin" lang="en" dir="ltr">Signal</bdi>. بشتغل كل يوم مع مساعد رئيسي وفريق بوتات مربوطين بأدواتي: تقارير، متابعات، وردود. بهاي الجلسة بنقل نفس الطريقة لشركتك.</p>
-        <div class="privacy">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <div>
-            <h3>الخصوصية</h3>
-            <p>ما في حدا ثالث بالجلسة، وكل إشي بتشاركه بضل بيني وبينك. وإذا بدك <bdi class="latin" lang="en" dir="ltr">NDA</bdi>، بنوقّعها قبل ما نبلّش.</p>
-          </div>
-        </div>
       </div>
+    </div>
+    <ul class="points reveal">
+      <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><p>أسست <bdi class="latin" dir="ltr">6</bdi> شركات تقنية</p></li>
+      <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>مختص بالأتمتة</p></li>
+      <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c.6-2.4 2.5-3.5 5-3.5s4.4 1.1 5 3.5M14 19c.3-1.6 1.4-2.5 3-2.5 1.2 0 2.2.5 2.7 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>بقود <bdi class="latin" dir="ltr">80</bdi> شخص في <bdi class="latin" dir="ltr">5</bdi> دول</p></li>
+      <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 3v4h4M8 12h8M8 16h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><p>بأتمت معظم شغلي، ومنه نص متل اللي بهاي الصفحة</p></li>
+    </ul>
+    <div class="nda">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <p>بنوقّع <bdi class="latin" lang="en" dir="ltr">NDA</bdi> قبل ما نبلّش، وكل إشي بتشاركه بضل بيني وبينك.</p>
+    </div>
     </div>
   </section>
 
@@ -408,13 +421,13 @@ footer a:hover{color:var(--ink)}
     <div class="wrap price-layout">
       <div>
         <h2 id="price-title">التفاصيل</h2>
-        <p class="fine">السعر والتفاصيل الكاملة بتوصلك بعد الطلب. وقبل ما تلتزم، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن الجلسة رح تفيدك.</p>
+        <p class="fine">السعر والتفاصيل بالصفحة الجاية. وقبل ما تلتزم، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن البرنامج رح يفيدك.</p>
         <div class="price-cta">
-          <a class="btn light" href="#request">اطلب الجلسة</a>
+          <a class="btn light" href="/grok-private/apply">اطلب البرنامج</a>
         </div>
       </div>
       <ul class="facts">
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">واحد لواحد، أونلاين مع مروان</p></div></li>
+        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">خاص، أونلاين مع مروان</p></div></li>
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v"><bdi class="latin" dir="ltr">8</bdi> ساعات<!-- TODO: SESSION_FORMAT — duration suffix skipped; the value was empty. --></p></div></li>
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></p></div></li>
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">النتيجة</p><p class="v">بوت شغّال على أدواتك</p></div></li>
@@ -430,8 +443,8 @@ footer a:hover{color:var(--ink)}
         <p>إنت بتربط حساباتك بإيدك، والبوت ما بيبعت ولا بيعمل إشي مهم بدون موافقتك. بنحط قواعد الأمان والموافقات أول إشي، قبل أي ربط.</p>
       </details>
       <details>
-        <summary>شو بصير إذا إشي وقف بعد الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>عندك أسبوعين متابعة معي بعد الجلسة، وبنصلّح سوا.</p>
+        <summary>شو بصير إذا إشي وقف بعد البرنامج؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>عندك أسبوعين متابعة معي بعد البرنامج، وبنصلّح سوا.</p>
       </details>
       <details>
         <summary>شو لازم يكون جاهز عندي؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
@@ -447,91 +460,27 @@ footer a:hover{color:var(--ink)}
       </details>
       <details>
         <summary>شو بختلف عن الورشة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p><a href="/grok-workshop">الورشة</a> للفرق الأصغر، وبتشرح الطريقة مع مجموعة. هون بنقعد أنا وإنت على شركتك ومسؤولياتك إنت. إذا بيرجعلك <bdi class="latin" dir="ltr">4</bdi> أشخاص أو أقل، الورشة أنسب إلك.</p>
+        <p><a href="/grok-workshop">الورشة</a> بتشرح الطريقة مع مجموعة، وبتناسب اللي بدو مقدمة عامة واستخدام أعم. بالبرنامج الخاص بنقعد أنا وإنت على شركتك ومسؤولياتك إنت.</p>
       </details>
       <details>
-        <summary>شو رح يكون جاهز آخر الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <summary>شو رح يكون جاهز آخر البرنامج؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
         <p>مساعد رئيسي مربوط بأدواتك، بوتات لأول حالات اتفقنا عليها، أول مسارات أتمتة شغّالة، وطريقة واضحة تكمّل فيها لحالك.</p>
       </details>
       <details>
-        <summary>كم مدة الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p><bdi class="latin" dir="ltr">8</bdi> ساعات واحد لواحد، على الوقت اللي بناسبك.<!-- TODO: SESSION_FORMAT — format phrase in the duration answer skipped; the value was empty. --></p>
+        <summary>كم مدة البرنامج؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p><bdi class="latin" dir="ltr">8</bdi> ساعات، على الوقت اللي بناسبك.<!-- TODO: SESSION_FORMAT — format phrase in the duration answer skipped; the value was empty. --></p>
       </details>
       <details>
         <summary>كيف منحدد الوقت والدفع؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>بتعبّي الطلب، وبتوصلك التفاصيل والسعر. بعدها بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد إن الجلسة رح تفيدك، وإذا مناسبة بنحجز الوقت.</p>
+        <p>بتعبّي الطلب وبتشوف السعر. بعدها بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد إن البرنامج رح يفيدك، وإذا مناسب بنحجز الوقت.</p>
       </details>
       <details>
-        <summary>وين الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>أونلاين، واحد لواحد، مباشرة معي. من الأردن والخليج، والوقت بنرتّبه سوا.</p>
+        <summary>وين البرنامج؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>أونلاين، مباشرة معي. من الأردن والخليج، والوقت بنرتّبه سوا.</p>
       </details>
     </div>
   </section>
 
-  <section class="band" id="request" style="padding-top:0" aria-labelledby="request-title">
-    <div class="wrap">
-      <div class="form-card">
-        <form name="grok-private" method="POST" action="/grok-private/next" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8" novalidate>
-          <h2 id="request-title">اطلب الجلسة</h2>
-          <p class="hint">عبّي الطلب، وبعدها بتشوف السعر والتفاصيل. مروان بيتواصل معك خلال <bdi class="latin" dir="ltr">24</bdi> ساعة نحجز مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة.</p>
-          <input type="hidden" name="form-name" value="grok-private">
-          <input type="hidden" name="subject" value="طلب جلسة خاصة — %{formName}">
-          <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="fields">
-            <div class="field">
-              <label for="full-name">اسمك</label>
-              <input id="full-name" name="name" type="text" autocomplete="name" required maxlength="120">
-              <p class="field-error" id="name-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="email">إيميلك</label>
-              <input id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required maxlength="160" spellcheck="false">
-              <p class="field-error" id="email-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="phone">تلفونك</label>
-              <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx" required maxlength="30">
-              <p class="field-hint">مع رمز الدولة، مثل <bdi class="latin" dir="ltr">+966</bdi> أو <bdi class="latin" dir="ltr">+971</bdi> أو <bdi class="latin" dir="ltr">+962</bdi></p>
-              <p class="field-error" id="phone-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="company">الشركة أو منصبك</label>
-              <input id="company" name="company" type="text" autocomplete="organization" placeholder="مثلًا: صاحب شركة، مدير عام" required maxlength="160">
-              <p class="field-error" id="company-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="direct-reports">كم شخص بيرجعلك مباشرة؟</label>
-              <select id="direct-reports" name="direct_reports" required>
-                <option value="">اختر</option>
-                <option value="1–4" dir="ltr">1–4</option>
-                <option value="5–8" dir="ltr">5–8</option>
-                <option value="9–15" dir="ltr">9–15</option>
-                <option value="+15" dir="ltr">+15</option>
-              </select>
-              <p class="field-error" id="direct_reports-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="start">إيمتى بدك نبلّش؟</label>
-              <select id="start" name="start" required>
-                <option value="">اختر</option>
-                <option value="هالشهر">هالشهر</option>
-                <option value="الشهر الجاي">الشهر الجاي</option>
-                <option value="لسا بستكشف">لسا بستكشف</option>
-              </select>
-              <p class="field-error" id="start-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="automate">شو أكثر شغل بيتكرر بيومك؟</label>
-              <textarea id="automate" name="automate" required maxlength="1000" placeholder="مثلًا: ردود العملاء، تقرير الأسبوع، متابعة اللي ما رد"></textarea>
-              <p class="field-error" id="automate-error" hidden></p>
-            </div>
-          </div>
-          <p class="form-error" id="form-error" hidden role="alert">ما وصل الطلب. تأكد من النت وجرّب مرة تانية.</p>
-          <button class="btn full" type="submit" style="margin-top:16px"><span class="btn-label">أرسل الطلب</span></button>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 <footer>
   <div class="wrap">
@@ -539,10 +488,10 @@ footer a:hover{color:var(--ink)}
     <a href="/bio">الروابط</a>
   </div>
 </footer>
-<!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. The bar keeps only "اطلب الجلسة". -->
-<nav class="sticky" id="sticky" aria-label="طلب الجلسة" aria-hidden="true" inert>
+<!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. The bar keeps only "اطلب البرنامج". -->
+<nav class="sticky" id="sticky" aria-label="طلب البرنامج" aria-hidden="true" inert>
   <div class="inner">
-    <a class="btn" href="#request" tabindex="-1">اطلب الجلسة</a>
+    <a class="btn" href="/grok-private/apply" tabindex="-1">اطلب البرنامج</a>
   </div>
 </nav>
 <script>
@@ -564,13 +513,11 @@ footer a:hover{color:var(--ink)}
     var sticky = document.getElementById("sticky");
     var stickyLink = sticky && sticky.querySelector("a");
     var heroCta = document.querySelector(".hero-cta");
-    var request = document.getElementById("request");
     var heroSeen = true;
-    var formSeen = false;
     function paintSticky() {
       if (!sticky) return;
       var narrow = window.matchMedia("(max-width: 768px)").matches;
-      var on = narrow && !heroSeen && !formSeen;
+      var on = narrow && !heroSeen;
       sticky.classList.toggle("show", on);
       if (on) {
         sticky.setAttribute("aria-hidden", "false");
@@ -582,21 +529,11 @@ footer a:hover{color:var(--ink)}
         if (stickyLink) stickyLink.setAttribute("tabindex", "-1");
       }
     }
-    if (sticky && heroCta && request && "IntersectionObserver" in window) {
+    if (sticky && heroCta && "IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         heroSeen = entries[0].isIntersecting;
         paintSticky();
       }).observe(heroCta);
-      new IntersectionObserver(function (entries) {
-        formSeen = entries[0].isIntersecting;
-        paintSticky();
-      }).observe(request);
-      if (stickyLink) {
-        stickyLink.addEventListener("click", function () {
-          formSeen = true;
-          paintSticky();
-        });
-      }
       window.addEventListener("resize", paintSticky);
     }
     if (!reduce && "IntersectionObserver" in window) {
@@ -627,96 +564,6 @@ footer a:hover{color:var(--ink)}
   } catch (err) {
     revealAll();
   }
-})();
-</script>
-<script>
-(function () {
-  var form = document.querySelector("form[name=grok-private]");
-  if (!form) return;
-  var button = form.querySelector("button[type=submit]");
-  var label = button.querySelector(".btn-label");
-  var error = document.getElementById("form-error");
-  var messages = {
-    name: "اكتب اسمك.",
-    email: "الإيميل مو واضح.",
-    phone: "حط الرقم مع رمز الدولة، مثل +966.",
-    company: "اكتب الشركة أو منصبك.",
-    direct_reports: "اختر كم شخص بيرجعلك مباشرة.",
-    start: "اختر إيمتى بدك نبلّش.",
-    automate: "احكيلنا شو أكثر شغل بيتكرر عندك."
-  };
-  function phoneOk(value) {
-    var compact = String(value || "").replace(/[\s\-()]/g, "");
-    if (compact.length < 9 || compact.length > 16) return false;
-    if (compact.charAt(0) !== "+") return false;
-    if (compact.charAt(1) < "1" || compact.charAt(1) > "9") return false;
-    for (var i = 2; i < compact.length; i++) {
-      var digit = compact.charAt(i);
-      if (digit < "0" || digit > "9") return false;
-    }
-    return true;
-  }
-  function applyMessages() {
-    var first = null;
-    var key;
-    for (key in messages) {
-      if (!Object.prototype.hasOwnProperty.call(messages, key)) continue;
-      var field = form.elements[key];
-      var slot = document.getElementById(key + "-error");
-      var value = String(field.value || "").trim();
-      var bad = !value;
-      if (key === "email" && value) bad = field.validity.typeMismatch;
-      if (key === "phone" && value) bad = !phoneOk(value);
-      if (bad) {
-        field.setAttribute("aria-invalid", "true");
-        slot.hidden = false;
-        slot.textContent = "";
-        if (key === "phone") {
-          slot.append("حط الرقم مع رمز الدولة، مثل ");
-          var code = document.createElement("bdi");
-          code.className = "latin";
-          code.dir = "ltr";
-          code.textContent = "+966";
-          slot.append(code);
-          slot.append(".");
-        } else {
-          slot.textContent = messages[key];
-        }
-        if (!first) first = field;
-      } else {
-        field.removeAttribute("aria-invalid");
-        slot.hidden = true;
-        slot.textContent = "";
-      }
-    }
-    return first;
-  }
-  window.addEventListener("pageshow", function (event) {
-    if (!event.persisted) return;
-    button.disabled = false;
-    label.textContent = "أرسل الطلب";
-    error.hidden = true;
-  });
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    error.hidden = true;
-    var firstInvalid = applyMessages();
-    if (firstInvalid) { firstInvalid.focus(); return; }
-    button.disabled = true;
-    label.textContent = "لحظة…";
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString()
-    }).then(function (response) {
-      if (!response.ok) throw new Error("form");
-      window.location.assign("/grok-private/next");
-    }).catch(function () {
-      button.disabled = false;
-      label.textContent = "أرسل الطلب";
-      error.hidden = false;
-    });
-  });
 })();
 </script>
 <script src="/js/track.js" defer></script>
