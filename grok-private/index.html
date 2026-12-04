@@ -193,18 +193,19 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .js-anim .viz.play .tline:nth-of-type(3){transition-delay:.24s}
 .js-anim .viz.play .tline:nth-of-type(4){transition-delay:.36s}
 .js-anim .viz.play .tline:nth-of-type(5){transition-delay:.48s}
-.hours{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.hours{position:relative;display:grid;gap:18px;max-width:36em;container-type:inline-size}
 .blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .blocks i{display:block;height:42px;border-radius:8px;background:#E7E2D8}
-.blocks i.give{background:var(--amber)}
-.js-anim .viz:not(.play) .blocks i.give{background:#E7E2D8}
-.js-anim .viz.play .blocks i.give{background:var(--amber);transition:background .45s var(--ease) .15s}
-.saved{display:grid;justify-items:center;gap:6px;min-width:9em;text-align:center}
-.saved p{margin:0;font-weight:700;color:var(--ink)}
-.saved svg{width:36px;height:36px}
-.plus{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--ink);font-family:"DM Sans",sans-serif;font-weight:700;line-height:1}
-.js-anim .viz:not(.play) .saved{opacity:0;transform:translateY(8px)}
-.js-anim .viz.play .saved{opacity:1;transform:none;transition:opacity .45s var(--ease) .35s,transform .45s var(--ease) .35s}
+.blocks i.hole{background:transparent;box-shadow:inset 0 0 0 1px rgba(26,26,26,.16)}
+.hour-k{margin:0 0 8px;color:var(--muted);font-size:14px;font-weight:500}
+.own-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+.own-wrap .hour-k{margin:0}
+.blocks.own{grid-template-columns:1fr 1fr;width:calc((100cqi - 42px) / 8 * 2 + 6px)}
+.hours .own i{background:var(--amber);box-shadow:none}
+.js-hours .hours .own i{background:transparent;box-shadow:inset 0 0 0 1px rgba(26,26,26,.16)}
+.mover{position:absolute;left:0;top:0;border-radius:8px;background:var(--amber);opacity:0;pointer-events:none}
+.js-hours .mover{opacity:1}
+.hours .keep{margin:2px 0 0;font-weight:700;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .stat{border:1px solid var(--line);border-radius:18px;padding:14px 12px;background:var(--card)}
 .stat b{display:block;font-size:28px;line-height:1.1;font-weight:700;color:var(--amber);font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
@@ -270,7 +271,6 @@ footer a:hover{color:var(--ink)}
 @media (max-width:640px){
   .points,.stats{grid-template-columns:1fr 1fr}
   .hours{grid-template-columns:1fr}
-  .saved{justify-items:start;text-align:start}
 }
 @media (max-width:768px){
   .wrap{padding:0 20px}
@@ -449,13 +449,18 @@ footer a:hover{color:var(--ink)}
         </ul>
         <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إن البوت يمسك المتكرر على أدواتك، ووقت الفريق يروح على اللي بيفرق.</p>
       </div>
-      <div class="hours viz" data-viz>
-        <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="give"></i><i class="give"></i></div>
-        <div class="saved">
-          <span class="plus" aria-hidden="true">+</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 10h2.2a2.2 2.2 0 0 1 0 4.4H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <p>ساعتين على الأقل كل يوم</p>
+      <div class="hours" data-hours>
+        <div>
+          <p class="hour-k">ساعات الشغل</p>
+          <div class="blocks work" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hole"></i><i class="hole"></i></div>
         </div>
+        <div class="own-wrap">
+          <p class="hour-k">وقتك إلك</p>
+          <div class="blocks own" aria-hidden="true"><i class="hole"></i><i class="hole"></i></div>
+        </div>
+        <p class="keep">ساعتين على الأقل كل يوم</p>
+        <span class="mover" aria-hidden="true"></span>
+        <span class="mover" aria-hidden="true"></span>
       </div>
     </div>
   </section>
@@ -710,6 +715,54 @@ footer a:hover{color:var(--ink)}
         paintSticky();
       }).observe(heroCta);
       window.addEventListener("resize", paintSticky);
+    }
+    var hours = document.querySelector("[data-hours]");
+    if (hours) {
+      var fromSlots = hours.querySelectorAll(".work .hole");
+      var toSlots = hours.querySelectorAll(".own .hole");
+      var movers = hours.querySelectorAll(".mover");
+      function placeHours(t) {
+        var origin = hours.getBoundingClientRect();
+        for (var i = 0; i < movers.length; i++) {
+          var a = fromSlots[i].getBoundingClientRect();
+          var b = toSlots[i].getBoundingClientRect();
+          var x = a.left + (b.left - a.left) * t - origin.left;
+          var y = a.top + (b.top - a.top) * t - origin.top;
+          movers[i].style.width = (a.width + (b.width - a.width) * t) + "px";
+          movers[i].style.height = (a.height + (b.height - a.height) * t) + "px";
+          movers[i].style.transform = "translate(" + x + "px," + y + "px)";
+        }
+      }
+      if (reduce) {
+        placeHours(1);
+      } else {
+        document.documentElement.classList.add("js-hours");
+        var hoursBusy = false;
+        function scrubHours() {
+          hoursBusy = false;
+          var rect = hours.getBoundingClientRect();
+          var view = window.innerHeight || 800;
+          var start = view * 0.9;
+          var end = view * 0.42;
+          var t = (start - rect.top) / (start - end);
+          if (t < 0) t = 0;
+          if (t > 1) t = 1;
+          placeHours(t);
+        }
+        function queueHours() {
+          if (hoursBusy) return;
+          hoursBusy = true;
+          requestAnimationFrame(scrubHours);
+        }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) queueHours();
+          }, { rootMargin: "20% 0px" }).observe(hours);
+        }
+        queueHours();
+        window.addEventListener("scroll", queueHours, { passive: true });
+        window.addEventListener("resize", queueHours);
+      }
     }
     if (!reduce && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-anim");
