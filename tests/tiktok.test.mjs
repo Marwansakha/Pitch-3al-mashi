@@ -58,9 +58,17 @@ assert.deepEqual(choices.map((row) => row.href), [
   "/tiktok/videos",
   "https://www.youtube.com/@Marwantalksbiz",
   APPLY,
-  "https://www.instagram.com/sakhamarwan/",
-  "mailto:marwandoesai@gmail.com"
+  "https://www.instagram.com/sakhamarwan/"
 ]);
+assert.equal(html.includes("mailto:"), false);
+assert.match(html, /<button class="choice" type="button" id="copyEmail"/);
+assert.match(html, /<p class="email-address" id="copyEmailAddress" dir="ltr">marwandoesai@gmail\.com<\/p>/);
+assert.match(html, /تم نسخ الإيميل ✓/);
+assert.match(html, /Email copied ✓/);
+assert.match(html, /navigator\.clipboard\.writeText\(email\)/);
+assert.match(html, /input\.select\(\)/);
+assert.match(html, /document\.execCommand\("copy"\)/);
+assert.match(html, /id="copyEmailInput"/);
 choices.forEach((row) => {
   const external = row.href.startsWith("http");
   assert.equal(row.rest.includes('target="_blank"'), external, row.href);
@@ -141,5 +149,86 @@ assert.equal(context.videoHref("a b"), "/bio/a%20b");
 for (let i = 1; i < sorted.length; i++) {
   assert.ok(context.postedTime(sorted[i - 1]) >= context.postedTime(sorted[i]));
 }
+
+const copyStart = html.indexOf('var btn = document.getElementById("copyEmail")');
+const copyEnd = html.indexOf("</script>", copyStart);
+assert.ok(copyStart > 0 && copyEnd > copyStart);
+const copyOpen = html.lastIndexOf("<script>", copyStart);
+const copyScript = html.slice(copyOpen + "<script>".length, copyEnd);
+
+function runCopy(userAgent, clipboard) {
+  const calls = [];
+  function field(id, value) {
+    const node = {
+      id,
+      hidden: true,
+      value,
+      style: {},
+      focused: false,
+      selected: false,
+      range: null,
+      removedStyle: false,
+      focus() { node.focused = true; },
+      blur() { node.focused = false; },
+      select() { node.selected = true; calls.push("select"); },
+      setSelectionRange(start, end) { node.range = [start, end]; },
+      getAttribute() { return ""; },
+      setAttribute() {},
+      removeAttribute(name) { if (name === "style") node.removedStyle = true; },
+      addEventListener(type, fn) { node["on" + type] = fn; }
+    };
+    return node;
+  }
+  const btn = field("copyEmail", "");
+  const input = field("copyEmailInput", "marwandoesai@gmail.com");
+  const note = field("copyEmailNote", "");
+  const nodes = { copyEmail: btn, copyEmailInput: input, copyEmailNote: note };
+  const sandbox = {
+    document: {
+      getElementById(id) { return nodes[id] || null; },
+      execCommand(command) { calls.push(command); return command === "copy"; }
+    },
+    navigator: { userAgent, clipboard }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(copyScript, sandbox);
+  return { btn, input, note, calls };
+}
+
+const copied = runCopy("Mozilla/5.0", {
+  writeText(text) {
+    assert.equal(text, "marwandoesai@gmail.com");
+    return Promise.resolve();
+  }
+});
+copied.btn.onclick();
+await Promise.resolve();
+assert.equal(copied.note.hidden, false);
+assert.equal(copied.calls.includes("copy"), false);
+
+const blocked = runCopy("Mozilla/5.0", {
+  writeText() { return Promise.reject(new Error("blocked")); }
+});
+blocked.btn.onclick();
+await Promise.resolve();
+await Promise.resolve();
+assert.equal(blocked.calls.includes("select"), true);
+assert.equal(blocked.calls.includes("copy"), true);
+assert.equal(blocked.note.hidden, false);
+assert.deepEqual(blocked.input.range, [0, "marwandoesai@gmail.com".length]);
+
+const webview = runCopy("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 musical_ly_32.0.0", {
+  writeText() { return Promise.reject(new Error("webview")); }
+});
+webview.btn.onclick();
+assert.equal(webview.calls.includes("select"), true);
+assert.equal(webview.calls.includes("copy"), true);
+assert.equal(webview.note.hidden, false);
+
+const missing = runCopy("Mozilla/5.0", undefined);
+missing.btn.onclick();
+assert.equal(missing.calls.includes("select"), true);
+assert.equal(missing.calls.includes("copy"), true);
+assert.equal(missing.note.hidden, false);
 
 console.log("tiktok page checks passed");
