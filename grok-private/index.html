@@ -193,19 +193,30 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .js-anim .viz.play .tline:nth-of-type(3){transition-delay:.24s}
 .js-anim .viz.play .tline:nth-of-type(4){transition-delay:.36s}
 .js-anim .viz.play .tline:nth-of-type(5){transition-delay:.48s}
-.hours{position:relative;display:grid;gap:18px;max-width:36em;container-type:inline-size}
-.blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-.blocks i{display:block;height:42px;border-radius:8px;background:#E7E2D8}
-.blocks i.hole{background:transparent;box-shadow:inset 0 0 0 1px rgba(26,26,26,.16)}
-.hour-k{margin:0 0 8px;color:var(--muted);font-size:14px;font-weight:500}
-.own-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
-.own-wrap .hour-k{margin:0}
-.blocks.own{grid-template-columns:1fr 1fr;width:calc((100cqi - 42px) / 8 * 2 + 6px)}
-.hours .own i{background:var(--amber);box-shadow:none}
-.js-hours .hours .own i{background:transparent;box-shadow:inset 0 0 0 1px rgba(26,26,26,.16)}
-.mover{position:absolute;left:0;top:0;border-radius:8px;background:var(--amber);opacity:0;pointer-events:none}
-.js-hours .mover{opacity:1}
-.hours .keep{margin:2px 0 0;font-weight:700;color:var(--ink)}
+.hours{position:relative;max-width:34em;container-type:inline-size}
+.hstack{display:grid;gap:5px}
+.hpill{display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#333}
+.hfrom{background:#333}
+.gold-anchor{position:absolute;left:0;top:0}
+.hto{width:100%;background:transparent}
+.hto .ico{opacity:0}
+.hto-stack{width:36cqi;display:grid;gap:5px}
+.gold-row{display:flex;align-items:center;gap:8px}
+.hcopy,.helk{opacity:0;transform:translateY(6px)}
+.hcopy{margin:0 0 8px}
+.plus2{margin:0;font-weight:700;font-size:15px;line-height:1}
+.plus2 b{font-size:28px;font-weight:700;margin-inline-end:4px;font-family:"DM Sans",sans-serif}
+.every{margin:2px 0 0;color:var(--muted);font-size:13px}
+.helk{display:inline-flex;align-items:center;gap:4px;margin:0;color:#333;font-size:14px;font-weight:500}
+.heart{width:16px;height:16px;flex:0 0 auto}
+.work-label{margin:10px 0 0;text-align:center;font-weight:700}
+.hmover{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#333;opacity:0;pointer-events:none}
+.hmover .ico{width:16px;height:16px;opacity:0}
+.ico{width:16px;height:16px}
+.js-hours .hfrom{background:transparent}
+.js-hours .hmover{opacity:1}
+.js-hours .hours:not(.in){opacity:0;transform:translateY(12px)}
+.js-hours .hours.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
 .stat{border:1px solid var(--line);border-radius:18px;padding:14px 12px;background:var(--card)}
 .stat b{display:block;font-size:28px;line-height:1.1;font-weight:700;color:var(--amber);font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
@@ -270,7 +281,6 @@ footer a:hover{color:var(--ink)}
 }
 @media (max-width:640px){
   .points,.stats{grid-template-columns:1fr 1fr}
-  .hours{grid-template-columns:1fr}
 }
 @media (max-width:768px){
   .wrap{padding:0 20px}
@@ -287,7 +297,13 @@ footer a:hover{color:var(--ink)}
   .agenda-progress,.card .bar{transform:none}
   .outcomes li,.reveal,.bubble,.saved{opacity:1;transform:none}
   .slash i,.mark path,.tline{stroke-dashoffset:0;transform:none}
-  .blocks i.give{background:var(--amber)}
+  .hfrom{background:transparent}
+  .hstay,.work-label{width:46%;margin-inline-end:auto}
+  .hto{background:#B8860B}
+  .hto .ico,.hcopy,.helk{opacity:1}
+  .hcopy,.helk{transform:none}
+  .hmover{display:none}
+  .hours{opacity:1;transform:none}
 }
 .daybook .lead{margin:0 0 18px;max-width:36em;color:var(--muted);font-weight:400}
 .daybook .routine{list-style:none;margin:0;padding:0;width:100%;max-width:40em;background:#fff;border:1px solid var(--line);border-radius:18px}
@@ -450,17 +466,34 @@ footer a:hover{color:var(--ink)}
         <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إن البوت يمسك المتكرر على أدواتك، ووقت الفريق يروح على اللي بيفرق.</p>
       </div>
       <div class="hours" data-hours>
-        <div>
-          <p class="hour-k">ساعات الشغل</p>
-          <div class="blocks work" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hole"></i><i class="hole"></i></div>
+        <div class="dark-side">
+            <div class="hstack">
+              <span class="hpill hfrom"></span>
+              <span class="hpill hfrom"></span>
+              <span class="hpill hstay"></span>
+              <span class="hpill hstay"></span>
+              <span class="hpill hstay"></span>
+              <span class="hpill hstay"></span>
+              <span class="hpill hstay"></span>
+              <span class="hpill hstay"></span>
+            </div>
+            <p class="work-label">وقت شغلك</p>
         </div>
-        <div class="own-wrap">
-          <p class="hour-k">وقتك إلك</p>
-          <div class="blocks own" aria-hidden="true"><i class="hole"></i><i class="hole"></i></div>
-        </div>
-        <p class="keep">ساعتين على الأقل كل يوم</p>
-        <span class="mover" aria-hidden="true"></span>
-        <span class="mover" aria-hidden="true"></span>
+          <div class="gold-anchor" dir="ltr">
+            <div class="hcopy">
+              <p class="plus2"><b dir="ltr">+2</b> ساعتين</p>
+              <p class="every">على الأقل · كل يوم</p>
+            </div>
+            <div class="gold-row">
+              <div class="hto-stack">
+                <span class="hpill hto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9h9v5.5a3.5 3.5 0 0 1-3.5 3.5h-2A3.5 3.5 0 0 1 6 14.5V9z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M15 11h1.8a2 2 0 0 1 0 4H15"/><path fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M9 6.2c.2.8-.2 1.2.2 2M12 6c.2.8-.2 1.2.2 2"/></svg></span>
+                <span class="hpill hto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.1" fill="#fff"/><path fill="#fff" d="M9.2 9.2c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8l.6 1.6c.2.6-.2 1.2-.8 1.2h-5.2c-.6 0-1-.6-.8-1.2l.6-1.6z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M5.5 16.5c1.6-1.6 3.6-2.4 6.5-2.4s4.9.8 6.5 2.4"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M7 17.2c1.4.6 2.6 1.6 3.4 2.6M17 17.2c-1.4.6-2.6 1.6-3.4 2.6"/></svg></span>
+              </div>
+              <p class="helk"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 19.2s-6.2-3.9-6.2-8.1A3.5 3.5 0 0 1 12 8.4a3.5 3.5 0 0 1 6.2 2.7c0 4.2-6.2 8.1-6.2 8.1z"/></svg>إلك</p>
+            </div>
+          </div>
+        <span class="hmover" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9h9v5.5a3.5 3.5 0 0 1-3.5 3.5h-2A3.5 3.5 0 0 1 6 14.5V9z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M15 11h1.8a2 2 0 0 1 0 4H15"/><path fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" d="M9 6.2c.2.8-.2 1.2.2 2M12 6c.2.8-.2 1.2.2 2"/></svg></span>
+        <span class="hmover" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.1" fill="#fff"/><path fill="#fff" d="M9.2 9.2c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8l.6 1.6c.2.6-.2 1.2-.8 1.2h-5.2c-.6 0-1-.6-.8-1.2l.6-1.6z"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M5.5 16.5c1.6-1.6 3.6-2.4 6.5-2.4s4.9.8 6.5 2.4"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M7 17.2c1.4.6 2.6 1.6 3.4 2.6M17 17.2c-1.4.6-2.6 1.6-3.4 2.6"/></svg></span>
       </div>
     </div>
   </section>
@@ -717,52 +750,83 @@ footer a:hover{color:var(--ink)}
       window.addEventListener("resize", paintSticky);
     }
     var hours = document.querySelector("[data-hours]");
-    if (hours) {
-      var fromSlots = hours.querySelectorAll(".work .hole");
-      var toSlots = hours.querySelectorAll(".own .hole");
-      var movers = hours.querySelectorAll(".mover");
+    if (hours && !reduce) {
+      document.documentElement.classList.add("js-hours");
+      var fromSlots = hours.querySelectorAll(".hfrom");
+      var toSlots = hours.querySelectorAll(".hto");
+      var movers = hours.querySelectorAll(".hmover");
+      var captions = hours.querySelectorAll(".hcopy, .helk");
+      var stays = hours.querySelectorAll(".hstay");
+      var workLabel = hours.querySelector(".work-label");
+      var grey = [51, 51, 51], gold = [184, 134, 11];
+      function easeOut(u) { return 1 - Math.pow(1 - u, 3); }
+      function seg(t, a, b) {
+        var u = (t - a) / (b - a);
+        if (u < 0) u = 0;
+        if (u > 1) u = 1;
+        return easeOut(u);
+      }
+      function mix(t) {
+        return "rgb(" + grey.map(function (v, i) { return Math.round(v + (gold[i] - v) * t); }).join(",") + ")";
+      }
       function placeHours(t) {
+        var layout = easeOut(t);
+        var narrow = (100 - layout * 54) + "%";
+        for (var s = 0; s < stays.length; s++) {
+          stays[s].style.width = narrow;
+          stays[s].style.marginInlineEnd = "auto";
+        }
+        workLabel.style.width = narrow;
+        workLabel.style.marginInlineEnd = "auto";
         var origin = hours.getBoundingClientRect();
+        var ps = [seg(t, 0, 0.78), seg(t, 0.16, 1)];
         for (var i = 0; i < movers.length; i++) {
+          var p = ps[i];
           var a = fromSlots[i].getBoundingClientRect();
           var b = toSlots[i].getBoundingClientRect();
-          var x = a.left + (b.left - a.left) * t - origin.left;
-          var y = a.top + (b.top - a.top) * t - origin.top;
-          movers[i].style.width = (a.width + (b.width - a.width) * t) + "px";
-          movers[i].style.height = (a.height + (b.height - a.height) * t) + "px";
-          movers[i].style.transform = "translate(" + x + "px," + y + "px)";
+          var icon = movers[i].querySelector(".ico");
+          movers[i].style.width = (a.width + (b.width - a.width) * p) + "px";
+          movers[i].style.height = (a.height + (b.height - a.height) * p) + "px";
+          movers[i].style.transform = "translate(" + (a.left + (b.left - a.left) * p - origin.left) + "px," + (a.top + (b.top - a.top) * p - origin.top) + "px)";
+          movers[i].style.background = mix(p);
+          if (icon) icon.style.opacity = String(p);
+        }
+        var c = ps[1];
+        var fade = c < 0.62 ? 0 : (c - 0.62) / 0.38;
+        if (fade < 0) fade = 0;
+        if (fade > 1) fade = 1;
+        for (var k = 0; k < captions.length; k++) {
+          captions[k].style.opacity = String(fade);
+          captions[k].style.transform = "translateY(" + (6 * (1 - fade)) + "px)";
         }
       }
-      if (reduce) {
-        placeHours(1);
-      } else {
-        document.documentElement.classList.add("js-hours");
-        var hoursBusy = false;
-        function scrubHours() {
-          hoursBusy = false;
-          var rect = hours.getBoundingClientRect();
-          var view = window.innerHeight || 800;
-          var start = view * 0.9;
-          var end = view * 0.42;
-          var t = (start - rect.top) / (start - end);
-          if (t < 0) t = 0;
-          if (t > 1) t = 1;
-          placeHours(t);
-        }
-        function queueHours() {
-          if (hoursBusy) return;
-          hoursBusy = true;
-          requestAnimationFrame(scrubHours);
-        }
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (entries) {
-            if (entries[0].isIntersecting) queueHours();
-          }, { rootMargin: "20% 0px" }).observe(hours);
-        }
-        queueHours();
-        window.addEventListener("scroll", queueHours, { passive: true });
-        window.addEventListener("resize", queueHours);
+      var hoursBusy = false;
+      function scrubHours() {
+        hoursBusy = false;
+        var rect = hours.getBoundingClientRect();
+        var view = window.innerHeight || 800;
+        var start = view * 0.88;
+        var end = view * 0.36;
+        var t = (start - rect.top) / (start - end);
+        if (t < 0) t = 0;
+        if (t > 1) t = 1;
+        placeHours(t);
       }
+      function queueHours() {
+        if (hoursBusy) return;
+        hoursBusy = true;
+        requestAnimationFrame(scrubHours);
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          hours.classList.add("in");
+          queueHours();
+        }, { threshold: 0.15 }).observe(hours);
+      } else hours.classList.add("in");
+      queueHours();
+      window.addEventListener("scroll", queueHours, { passive: true });
+      window.addEventListener("resize", queueHours);
     }
     if (!reduce && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-anim");
