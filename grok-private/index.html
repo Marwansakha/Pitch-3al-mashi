@@ -179,8 +179,7 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .mark path{fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 .js-anim .viz:not(.play) .mark path{stroke-dashoffset:1}
 .js-anim .viz.play .mark path{stroke-dashoffset:0;transition:stroke-dashoffset .35s var(--ease)}
-.js-anim .viz.play .daily-pills li:nth-child(2) .mark path{transition-delay:.35s}
-.js-anim .viz.play .daily-pills li:nth-child(3) .mark path{transition-delay:.7s}
+.js-anim .viz.play .daily-pills li:nth-child(2) .mark path{transition-delay:.4s}
 .loop{display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-weight:500}
 .spin{width:18px;height:18px}
 .js-anim .viz.play .spin{animation:spin .9s var(--ease) 1}
@@ -203,6 +202,7 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .saved{display:grid;justify-items:center;gap:6px;min-width:9em;text-align:center}
 .saved p{margin:0;font-weight:700;color:var(--ink)}
 .saved svg{width:36px;height:36px}
+.plus{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--ink);font-family:"DM Sans",sans-serif;font-weight:700;line-height:1}
 .js-anim .viz:not(.play) .saved{opacity:0;transform:translateY(8px)}
 .js-anim .viz.play .saved{opacity:1;transform:none;transition:opacity .45s var(--ease) .35s,transform .45s var(--ease) .35s}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
@@ -355,8 +355,7 @@ footer a:hover{color:var(--ink)}
       <div class="daily viz" data-viz>
         <ul class="daily-pills">
           <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>قراءة الإيميلات</li>
-          <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>تحضير التقارير</li>
-          <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>إرسال التقارير</li>
+          <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>تحضير التقارير وإرسالها</li>
         </ul>
         <p class="loop"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.5 5.8M4 12A8 8 0 0 1 17.5 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17 5h3.2V8.2M7 19H3.8v-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>كل يوم</p>
       </div>
@@ -367,7 +366,7 @@ footer a:hover{color:var(--ink)}
   <section class="band" style="padding-top:0" aria-labelledby="team-title">
     <div class="wrap">
       <h2 id="team-title" class="reveal">المساعد وفريقه</h2>
-      <p class="sub reveal">بتحكي مع المساعد الرئيسي، وهو يشغّل الفريق على أدوات شركتك.</p>
+      <p class="sub reveal">بتحكي مع المساعد الرئيسي، وهو بشغّل الفريق على أدوات شركتك.</p>
       <div class="team viz" data-viz>
         <svg viewBox="0 0 420 500" role="img" aria-label="مساعد رئيسي مربوط بوكلاء الإيميل والتقارير والردود، وبالإيميل وERP">
           <path class="tline" pathLength="1" d="M210 196 V128"/>
@@ -426,8 +425,9 @@ footer a:hover{color:var(--ink)}
       <div class="hours viz" data-viz>
         <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="give"></i><i class="give"></i></div>
         <div class="saved">
+          <span class="plus" aria-hidden="true">+</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 10h2.2a2.2 2.2 0 0 1 0 4.4H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <p><bdi class="latin" dir="ltr">+2</bdi> ساعتين على الأقل كل يوم</p>
+          <p>ساعتين على الأقل كل يوم</p>
         </div>
       </div>
     </div>
@@ -515,7 +515,7 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
     <ul class="stats viz" data-viz>
-      <li class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b dir="ltr" data-count="10" data-final="10">10</b><span>سنين</span><small>بالتقنية والشركات</small></li>
+      <li class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b dir="ltr" data-count="10" data-final="10">10</b><span>سنين</span><small>بالتقنية والأعمال</small></li>
       <li class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b dir="ltr" data-count="6" data-final="6">6</b><span>شركات</span></li>
       <li class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c.6-2.4 2.5-3.5 5-3.5s4.4 1.1 5 3.5M14 19c.3-1.6 1.4-2.5 3-2.5 1.2 0 2.2.5 2.7 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b dir="ltr" data-count="80" data-final="+80">+80</b><span>شخص</span></li>
       <li class="stat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12h16M12 4c2 2.5 3 5 3 8s-1 5.5-3 8c-2-2.5-3-5-3-8s1-5.5 3-8z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><b dir="ltr" data-count="5" data-final="5">5</b><span>دول</span></li>
