@@ -90,6 +90,7 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .js-anim .chips li:nth-child(4){animation-delay:240ms}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.close-cta{margin-top:32px}
 .by{margin:14px 0 0;color:var(--ink2);font-size:15px;max-width:36em}
 .diagram{position:relative;width:min(100%,480px);margin-inline:auto;aspect-ratio:520/400}
 .diagram svg{width:100%;height:100%}
@@ -242,11 +243,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
-.sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);color:var(--ink);border-top:1px solid var(--line);transform:translateY(100%);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);color:var(--ink);border-top:1px solid var(--line);transform:translateY(100%);opacity:0;pointer-events:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .sticky .inner{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
 .sticky .btn{flex:1}
-.js-anim .sticky{transition:transform .25s var(--ease)}
-.sticky.show{transform:translateY(0)}
+.js-anim .sticky{transition:transform .25s var(--ease),opacity .25s var(--ease)}
+.sticky.show{transform:translateY(0);opacity:1;pointer-events:auto}
 .js-anim .reveal{opacity:0;transform:translateY(12px)}
 .js-anim .reveal.in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 @media (max-width:900px){
@@ -264,6 +265,7 @@ footer a:hover{color:var(--ink)}
   .hero{padding:32px 0 8px}
   .facts{grid-template-columns:1fr 1fr}
   .form-card{padding:22px 16px}
+  .sticky{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -333,6 +335,9 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><bdi class="latin" dir="ltr">6–8</bdi> ساعات<!-- TODO: SESSION_FORMAT — caption under the duration chip skipped; the value was empty. --></li>
           <li class="nocode"><span class="slash" aria-hidden="true"><bdi class="latin" dir="ltr">&lt;/&gt;</bdi><i></i></span>ولا سطر برمجة</li>
         </ul>
+        <div class="cta-row">
+          <a class="btn hero-cta" href="/grok-private/apply">قدّم طلبك</a>
+        </div>
         <p class="by">قبل ما نبلّش، بنعمل مكالمة مدّتها <bdi class="latin" dir="ltr">30</bdi> دقيقة نشوف فيها إذا البرنامج مناسب إلك.</p>
       </div>
       <div class="diagram" aria-hidden="true">
@@ -940,6 +945,9 @@ footer a:hover{color:var(--ink)}
         <summary>وين رح يكون البرنامج؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
         <p>أونلاين، مباشرة معي. من الأردن والخليج، والوقت بنرتّبه سوا.</p>
       </details>
+      <div class="cta-row close-cta">
+        <a class="btn end-cta" id="end-cta" href="/grok-private/apply">قدّم طلبك</a>
+      </div>
     </div>
   </section>
 
@@ -950,6 +958,11 @@ footer a:hover{color:var(--ink)}
     <a href="/bio">الروابط</a>
   </div>
 </footer>
+<div class="sticky" id="sticky" aria-hidden="true" inert>
+  <div class="inner">
+    <a class="btn" href="/grok-private/apply" tabindex="-1">قدّم طلبك</a>
+  </div>
+</div>
 <!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. -->
 <script>
 (function () {
@@ -994,13 +1007,16 @@ footer a:hover{color:var(--ink)}
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var sticky = document.getElementById("sticky");
     var stickyLink = sticky && sticky.querySelector("a");
-    var heroCta = document.querySelector(".hero-cta");
+    var hero = document.querySelector(".hero");
+    var endCta = document.getElementById("end-cta");
     var heroSeen = true;
+    var endSeen = false;
     function paintSticky() {
       if (!sticky) return;
       var narrow = window.matchMedia("(max-width: 768px)").matches;
-      var on = narrow && !heroSeen;
+      var on = narrow && !heroSeen && !endSeen;
       sticky.classList.toggle("show", on);
+      document.body.style.paddingBottom = on ? sticky.offsetHeight + "px" : "";
       if (on) {
         sticky.setAttribute("aria-hidden", "false");
         sticky.removeAttribute("inert");
@@ -1011,11 +1027,16 @@ footer a:hover{color:var(--ink)}
         if (stickyLink) stickyLink.setAttribute("tabindex", "-1");
       }
     }
-    if (sticky && heroCta && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        heroSeen = entries[0].isIntersecting;
+    if (sticky && hero && endCta && "IntersectionObserver" in window) {
+      var stickyWatch = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].target === hero) heroSeen = entries[i].isIntersecting;
+          if (entries[i].target === endCta) endSeen = entries[i].isIntersecting;
+        }
         paintSticky();
-      }).observe(heroCta);
+      });
+      stickyWatch.observe(hero);
+      stickyWatch.observe(endCta);
       window.addEventListener("resize", paintSticky);
     }
     if (!reduce && "IntersectionObserver" in window) {
