@@ -128,6 +128,15 @@ h3{font-size:20px;line-height:1.4;margin:0;font-weight:700}
 .fact{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:18px 20px}
 .fact h3{font-size:18px;margin:0 0 6px}
 .fact p{margin:0;color:var(--ink2)}
+.cities{display:flex;flex-wrap:nowrap;gap:6px;margin:12px 0 0}
+.city-chip{
+  flex:1 1 0;min-width:0;min-height:40px;padding:6px 4px;border-radius:999px;
+  border:1px solid var(--rule);background:transparent;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:500;cursor:pointer;
+}
+.city-chip[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-deep)}
+.city-chip:hover{border-color:var(--ink2)}
+.spot{margin:12px 0 0;font-weight:700;color:var(--ink)}
 
 .block{margin-top:22px}
 .open-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
@@ -265,6 +274,13 @@ footer p{margin:0}
             <article class="fact reveal" style="--d:.05s">
               <h3><span class="ar">📍 وين بنلتقي؟</span><span class="en">📍 Where do we meet?</span></h3>
               <p><span class="ar">بنلتقي بمكان محدد، ومن هناك بنطلع سوا بالسيارة.</span><span class="en">We meet at a set spot, and from there we drive off together.</span></p>
+              <div class="cities" role="group">
+                <button class="city-chip" type="button" data-city="dubai" aria-pressed="false"><span class="ar">دبي</span><span class="en">Dubai</span></button>
+                <button class="city-chip" type="button" data-city="jeddah" aria-pressed="false"><span class="ar">جدة</span><span class="en">Jeddah</span></button>
+                <button class="city-chip" type="button" data-city="amman" aria-pressed="true"><span class="ar">عمّان</span><span class="en">Amman</span></button>
+              </div>
+              <p class="spot" id="meetSpot"><span class="ar">بون أبيتيت، عبدون</span><span class="en">Bon Appétit, Abdoun</span></p>
+              <a class="watch" id="meetMap" href="https://www.google.com/maps/search/?api=1&amp;query=Bon+App%C3%A8tit+Omar+bin+Ekremah+Street+44+Abdoun+Amman" target="_blank" rel="noopener noreferrer"><span class="ar">افتح الموقع</span><span class="en">Open in Maps</span></a>
             </article>
             <article class="fact reveal" style="--d:.1s">
               <h3><span class="ar">🗣️ اللغة</span><span class="en">🗣️ Language</span></h3>
@@ -505,6 +521,81 @@ footer p{margin:0}
   placeProgress();
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
+
+  var MEET = {
+    dubai: {
+      ar: "كايت بيتش",
+      en: "Kite Beach",
+      href: "https://www.google.com/maps/search/?api=1&query=Kite+Beach+Dubai"
+    },
+    jeddah: {
+      ar: "ممشى الكورنيش",
+      en: "the Corniche walk",
+      href: "https://www.google.com/maps/search/?api=1&query=J494%2BJP6+Jeddah"
+    },
+    amman: {
+      ar: "بون أبيتيت، عبدون",
+      en: "Bon Appétit, Abdoun",
+      href: "https://www.google.com/maps/search/?api=1&query=Bon+App%C3%A8tit+Omar+bin+Ekremah+Street+44+Abdoun+Amman"
+    }
+  };
+  var CITY_KEY = "p3m-guide-city";
+  var DUBAI = { AE: 1, OM: 1, QA: 1, BH: 1, KW: 1 };
+  var JEDDAH = { SA: 1, EG: 1, YE: 1, SD: 1 };
+  var chips = document.querySelectorAll(".city-chip");
+  var spot = document.getElementById("meetSpot");
+  var mapLink = document.getElementById("meetMap");
+  var chosen = "amman";
+
+  function cityForCountry(code) {
+    var c = String(code || "").trim().toUpperCase();
+    if (DUBAI[c]) return "dubai";
+    if (JEDDAH[c]) return "jeddah";
+    return "amman";
+  }
+  function readCity() {
+    try { return localStorage.getItem(CITY_KEY) || ""; } catch (err) { return ""; }
+  }
+  function writeCity(id) {
+    try { localStorage.setItem(CITY_KEY, id); } catch (err) {}
+  }
+  function showCity(id) {
+    if (!MEET[id]) id = "amman";
+    chosen = id;
+    var place = MEET[id];
+    if (spot) {
+      var ar = spot.querySelector(".ar");
+      var en = spot.querySelector(".en");
+      if (ar) ar.textContent = place.ar;
+      if (en) en.textContent = place.en;
+    }
+    if (mapLink) mapLink.href = place.href;
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-city") === id ? "true" : "false");
+    }
+  }
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener("click", function () {
+      var id = this.getAttribute("data-city");
+      showCity(id);
+      writeCity(id);
+    });
+  }
+  var queryCity = "";
+  try { queryCity = new URLSearchParams(location.search).get("city") || ""; } catch (err2) {}
+  queryCity = String(queryCity).toLowerCase();
+  if (MEET[queryCity]) {
+    showCity(queryCity);
+  } else {
+    var savedCity = readCity();
+    if (MEET[savedCity]) showCity(savedCity);
+    else {
+      fetch("/.netlify/functions/currency-geo").then(function (res) { return res.json(); }).then(function (data) {
+        if (readCity()) return;
+        showCity(cityForCountry(data && data.country));
+      }).catch(function () {});
+    }
+  }
 })();
 </script>
 </body>
