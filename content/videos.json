@@ -10,6 +10,28 @@
   },
   "videos": [
     {
+      "slug": "ai-usage-arab-countries",
+      "title": "أكتر دولة بال AI.. دولة عربية!",
+      "titleEn": "The country that uses AI the most in the world is an Arab country",
+      "thumbnail": "/links/thumbs/ai-usage-arab-countries.jpg",
+      "date": "2026-12-03",
+      "postedAt": "2026-12-03T21:49:16+03:00",
+      "tags": [
+        "AI",
+        "Microsoft"
+      ],
+      "description": "تقرير مايكروسوفت للربع الثاني من 2026: الإمارات أولاً عالمياً بـ 73.3%، وبعدها قطر والسعودية والأردن من أعلى الدول العربية.",
+      "descriptionEn": "Microsoft's Q2 2026 report: the UAE leads the world at 73.3%, with Qatar, Saudi Arabia and Jordan among the top Arab countries.",
+      "links": [
+        {
+          "label": "تقرير مايكروسوفت",
+          "labelEn": "Microsoft report",
+          "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/09/Microsoft-AI-Diffusion-Report-2026-Q2.pdf"
+        }
+      ],
+      "videoUrl": "https://www.instagram.com/reel/DgfycI4KDTD/"
+    },
+    {
       "slug": "buffett-munger-partner",
       "title": "دايما دور على شريك زي تشارلي!",
       "titleEn": "Always look for a partner like Charlie (Buffett & Munger)",
