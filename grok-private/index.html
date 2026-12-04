@@ -276,8 +276,6 @@ footer a:hover{color:var(--ink)}
   .wrap{padding:0 20px}
   .band,.price-band{padding:56px 0}
   .hero{padding:32px 0 8px}
-  .sticky{display:block}
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .facts{grid-template-columns:1fr 1fr}
   .form-card{padding:22px 16px}
 }
@@ -350,9 +348,6 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><bdi class="latin" dir="ltr">6–8</bdi> ساعات<!-- TODO: SESSION_FORMAT — caption under the duration chip skipped; the value was empty. --></li>
           <li class="nocode"><span class="slash" aria-hidden="true"><bdi class="latin" dir="ltr">&lt;/&gt;</bdi><i></i></span>ولا سطر برمجة</li>
         </ul>
-        <div class="cta-row">
-          <a class="btn hero-cta" href="/grok-private/apply">اطلب البرنامج</a>
-        </div>
         <p class="by">قبل ما نبلّش، بنعمل مكالمة مدّتها <bdi class="latin" dir="ltr">30</bdi> دقيقة نشوف فيها إذا البرنامج مناسب إلك.</p>
       </div>
       <div class="diagram" aria-hidden="true">
@@ -585,9 +580,6 @@ footer a:hover{color:var(--ink)}
       <div>
         <h2 id="price-title">التفاصيل</h2>
         <p class="fine">السعر والتفاصيل بالصفحة الجاية. وقبل ما تلتزم، بنعمل مكالمة مدّتها <bdi class="latin" dir="ltr">30</bdi> دقيقة نشوف فيها إذا البرنامج مناسب إلك.</p>
-        <div class="price-cta">
-          <a class="btn light" href="/grok-private/apply">اطلب البرنامج</a>
-        </div>
       </div>
       <ul class="facts">
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">برنامج خاص أونلاين مع مروان</p></div></li>
@@ -651,12 +643,7 @@ footer a:hover{color:var(--ink)}
     <a href="/bio">الروابط</a>
   </div>
 </footer>
-<!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. The bar keeps only "اطلب البرنامج". -->
-<nav class="sticky" id="sticky" aria-label="طلب البرنامج" aria-hidden="true" inert>
-  <div class="inner">
-    <a class="btn" href="/grok-private/apply" tabindex="-1">اطلب البرنامج</a>
-  </div>
-</nav>
+<!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. -->
 <script>
 (function () {
   function revealAll() {
