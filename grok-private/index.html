@@ -291,6 +291,26 @@ footer a:hover{color:var(--ink)}
   .slash i,.mark path,.tline{stroke-dashoffset:0;transform:none}
   .blocks i.give{background:var(--amber)}
 }
+.daybook .lead{margin:0 0 18px;max-width:36em;color:var(--muted);font-weight:400}
+.daybook .routine{list-style:none;margin:0;padding:0;width:100%;max-width:40em;background:#fff;border:1px solid var(--line);border-radius:18px}
+.daybook .routine li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:18px 22px}
+.daybook .routine li+li{border-top:1px solid var(--line)}
+.daybook .when{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;background:rgba(184,134,11,.12);color:var(--amber);font-size:14px;font-weight:600;line-height:1.4}
+.daybook .when i{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.daybook .act{min-width:0}
+.js-anim .daybook .routine li{opacity:0;transform:translateY(8px)}
+.js-anim .daybook .routine.play li{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.js-anim .daybook .routine.play li:nth-child(2){transition-delay:100ms}
+.js-anim .daybook .routine.play li:nth-child(3){transition-delay:200ms}
+.js-anim .daybook .routine.play li:nth-child(4){transition-delay:300ms}
+.daybook .punch{display:flex;align-items:center;gap:10px;margin:18px 0 0;color:var(--amber);font-size:20px;font-weight:600}
+.daybook .punch::before{content:"";width:28px;height:2px;background:var(--amber);flex:0 0 auto}
+@media (max-width:640px){
+  .daybook .routine li{grid-template-columns:1fr;gap:8px;justify-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .daybook .routine li{opacity:1;transform:none;transition:none}
+}
 </style>
 <script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
 </head>
@@ -348,18 +368,17 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="band" aria-labelledby="what-title">
+  <section class="band daybook" aria-labelledby="what-title">
     <div class="wrap">
-      <h2 id="what-title" class="reveal">شو هو البرنامج؟</h2>
-      <p class="sub reveal">برنامج خاص بنشتغل فيه على أتمتة شغل شركتك، حسب مسؤولياتك فيها. بنجهّز البوتات على الأدوات اللي بتستخدمها، وبنبني سوا أول مسارات الأتمتة عندك.</p>
-      <div class="daily viz" data-viz>
-        <ul class="daily-pills">
-          <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>قراءة الإيميلات</li>
-          <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5 9 16l10-9"/></svg>تحضير التقارير وإرسالها</li>
-        </ul>
-        <p class="loop"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.5 5.8M4 12A8 8 0 0 1 17.5 6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17 5h3.2V8.2M7 19H3.8v-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>كل يوم</p>
-      </div>
-      <p class="note">مش بس بيحكيلك شو تعمل. الوكيل بنفّذ الشغل.</p>
+      <h2 id="what-title" class="reveal">احكيله مرة، وهو بيعملها كل يوم.</h2>
+      <p class="lead">بنبني سوا مساعد مربوط على إيميلك وتقاريرك والـERP، وبيشتغل لحاله على مواعيد ثابتة.</p>
+      <ul class="routine" data-viz>
+        <li><span class="when"><i aria-hidden="true"></i>٨ الصبح</span><span class="act">بيقرأ إيميلاتك وبيجهّزلك الردود</span></li>
+        <li><span class="when"><i aria-hidden="true"></i>بكل اجتماع</span><span class="act">بيحضر معك وبيكتبلك الملخص والمهام</span></li>
+        <li><span class="when"><i aria-hidden="true"></i>٥ المسا</span><span class="act">بيسحب أرقام المبيعات وبيبعتلك التقرير</span></li>
+        <li><span class="when"><i aria-hidden="true"></i>كل أحد</span><span class="act">بيبعتلك ملخص اجتماعاتك لهالأسبوع</span></li>
+      </ul>
+      <p class="punch">إنت بتوافق، هو بينفّذ.</p>
     </div>
   </section>
 
