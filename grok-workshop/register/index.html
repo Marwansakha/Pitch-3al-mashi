@@ -148,6 +148,7 @@ footer a{color:var(--muted);text-decoration:none}
         <h2 id="form-title">سجّل مقعدك</h2>
         <p class="hint" id="form-hint">الورشة يومين: 18 و19 ديسمبر 2026. عبّي بياناتك. كل الحقول مطلوبة.</p>
         <input type="hidden" name="form-name" value="grok-workshop">
+        <input type="hidden" name="src" value="">
         <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="fields">
           <div class="field">
@@ -197,6 +198,10 @@ footer a{color:var(--muted);text-decoration:none}
 (function () {
   var form = document.querySelector("form[name=grok-workshop]");
   var payTimer = 0;
+  try {
+    var srcParam = new URLSearchParams(location.search).get("src") || "";
+    if (form.elements.src) form.elements.src.value = String(srcParam).trim().slice(0, 80);
+  } catch (err) {}
   function logPay(source) {
     try {
       var body = JSON.stringify({
@@ -462,6 +467,7 @@ footer a{color:var(--muted);text-decoration:none}
       phone: form.elements.phone.value,
       city: form.elements.city.value
     };
+    if (form.elements.src && String(form.elements.src.value || "").trim()) payload.src = String(form.elements.src.value).trim();
     fetch("/.netlify/functions/register", {
       method: "POST",
       headers: { "content-type": "application/json" },

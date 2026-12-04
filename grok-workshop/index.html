@@ -35,6 +35,7 @@
   color-scheme:light;box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}
@@ -211,19 +212,47 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .faq details[open] .chev{transform:rotate(180deg)}
 .faq details p{margin:10px 0 0;color:var(--ink2);max-width:42em}
 
-.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;max-width:640px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 18px;max-width:480px}
 .form-card h2{margin-bottom:6px}
-.hint{margin:0 0 18px;color:var(--muted)}
-.fields{display:grid;gap:14px}
+.hint{margin:0 0 14px;color:var(--muted);font-size:15px}
+.fields{display:grid;gap:12px}
 .field{display:grid;gap:6px}
-.field label{font-weight:500;font-size:15px}
-.field input,.field select{width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.field label,.pick legend{font-weight:500;font-size:15px}
+.field input:not([type="radio"]),.field select{width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 .field input:hover,.field select:hover{border-color:var(--ink2)}
 .field input:focus,.field select:focus{border-color:var(--amber)}
 .field input[dir="ltr"]{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;text-align:start}
-.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#8A3B2C}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.pick[aria-invalid="true"]{border-color:#8A3B2C}
 .field-error{margin:0;color:#8A3B2C;font-size:14px;font-weight:500}
 .form-error{margin:0;color:#8A3B2C;font-weight:500}
+#book{scroll-margin-top:76px;padding:0 0 8px}
+#book h2{font-size:22px;line-height:1.35;margin:0 0 10px;font-weight:700}
+#book .form-card{margin-inline:auto;max-width:520px}
+#book .facts{grid-template-columns:1fr;gap:8px 12px;margin:0}
+#book .fact{grid-template-columns:22px 1fr;gap:8px}
+#book .fact .icon{width:18px;height:18px;margin-top:1px}
+#book .fact .k{color:var(--muted);font-size:12px}
+#book .fact .v{font-size:15px;font-weight:600;line-height:1.45}
+#book .book-rule{border:0;border-top:1px solid var(--line);margin:12px 0 14px}
+@media (min-width:700px){
+  #book .facts{grid-template-columns:1fr 1fr}
+  #book .fact-time{grid-column:1 / -1}
+}
+#book .pick{margin:0;padding:0;border:0;min-inline-size:0}
+#book .pick legend{padding:0}
+#book .pick-list{display:grid;gap:8px}
+#book .pick-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px}
+#book .pick-opt:has(input:checked){border-color:var(--ink);background:#fff;font-weight:500}
+#book .pick-opt input{width:18px;height:18px;margin:0;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--ink);flex:none}
+#book .fx{margin:10px 0 0}
+#book .fx label{font-size:14px;font-weight:500;color:var(--muted)}
+#book .fx select{flex:1;min-width:0}
+#book .fx-note{color:var(--muted)}
+#book .pay-line{margin-top:14px}
+#price-num{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
+#book .btn-busy{display:inline-flex;align-items:center;gap:8px}
+#book .btn-spin{width:18px;height:18px;animation:spin .7s linear infinite}
+@media (max-width:768px){#book .form-card{padding:16px 14px}}
 .thanks h2{margin:12px 0 8px}
 .thanks p{margin:0;color:var(--ink2);font-size:18px}
 .draw{width:56px;height:56px}
@@ -374,7 +403,7 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>أونلاين مباشرة</li>
         </ul>
         <div class="cta-row">
-          <a class="btn hero-cta" href="/grok-workshop/register">احجز مقعدك</a>
+          <a class="btn hero-cta" href="#book">احجز مقعدك</a>
           <a class="text-link" href="#agenda">شو رح نتعلم؟ <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M4 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
         </div>
         <p class="by">مع مروان أبو سخا</p>
@@ -474,7 +503,7 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>12 قالب جاهز للنسخ، وخطة لأول 7 أيام وأول 30 يوم</span></li>
         </ul>
         <p class="tk-note">قلّب الدليل: الغلاف والفهرس مفتوحين، وباقي الصفحات بتفتح بعد الورشة.</p>
-        <a class="btn" href="/grok-workshop/register">احجز مقعدك</a>
+        <a class="btn" href="#book">احجز مقعدك</a>
       </div>
       <div class="tk-book" data-tk tabindex="0" role="region" aria-roledescription="كتاب" aria-label="معاينة دليل الإعداد. استخدم الأسهم لتقليب الصفحات">
         <div class="tk-stage">
@@ -559,22 +588,78 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="price-band" aria-labelledby="price-title">
-    <div class="wrap price-layout">
-      <div>
+  <section id="book" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="form-card">
         <h2 id="price-title">التفاصيل</h2>
-        <div class="price-cta">
-          <a class="btn light" href="/grok-workshop/register">احجز مقعدك</a>
-          <p class="fine">بعد ما تسجّل، رح نتواصل معك بكل التفاصيل.</p>
+        <ul class="facts">
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">التاريخ</p><p class="v">18 و19 ديسمبر 2026</p></div></li>
+          <li class="fact fact-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الوقت</p><p class="v"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">أونلاين، مباشرة مع مروان</p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v">يومين، ساعتين كل يوم</p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/><path d="M9 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
+        </ul>
+        <hr class="book-rule">
+        <div class="thanks" id="book-thanks" hidden tabindex="-1">
+          <h2>تم تسجيلك على قائمة الانتظار</h2>
+          <p>اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</p>
         </div>
+        <form id="book-form" method="post" action="#book" accept-charset="UTF-8" novalidate>
+          <h2 id="book-title">احجز مقعدك</h2>
+          <p class="hint">كل الحقول مطلوبة.</p>
+          <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="fields">
+            <div class="field">
+              <label for="book-name">الاسم</label>
+              <input id="book-name" name="name" type="text" autocomplete="name" required maxlength="120">
+              <p class="field-error" id="book-name-error" hidden></p>
+            </div>
+            <fieldset class="field pick" id="book-session-field">
+              <legend>الجلسة</legend>
+              <div class="pick-list" id="book-sessions" role="radiogroup" aria-label="الجلسة">
+                <label class="pick-opt">
+                  <input type="radio" name="session" value="2026-12-18" checked required>
+                  <span>18 و19 ديسمبر 2026</span>
+                </label>
+                <label class="pick-opt">
+                  <input type="radio" name="session" value="waitlist">
+                  <span>قائمة الانتظار للجلسات القادمة</span>
+                </label>
+              </div>
+              <p class="field-error" id="book-session-error" hidden></p>
+            </fieldset>
+            <div class="field">
+              <label for="book-city">المدينة</label>
+              <input id="book-city" name="city" type="text" autocomplete="address-level2" required maxlength="80">
+              <p class="field-error" id="book-city-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="book-email">الإيميل</label>
+              <input id="book-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required maxlength="160" spellcheck="false">
+              <p class="field-error" id="book-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="book-phone">رقم الواتساب</label>
+              <input id="book-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx" required maxlength="30">
+              <p class="field-error" id="book-phone-error" hidden></p>
+            </div>
+          </div>
+          <p class="form-error" id="book-error" hidden role="alert"></p>
+          <div class="pay-line">
+            <button class="btn full" type="submit" id="book-pay">
+              <span class="btn-label" data-pay>ادفع <bdi class="money" id="price-num" dir="ltr">780</bdi> <span class="money-label">درهم</span></span>
+              <span class="btn-label" data-wait hidden>سجّلني على القائمة</span>
+              <span class="btn-busy" data-loading hidden><svg class="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>لحظة…</span>
+            </button>
+            <div class="fx">
+              <label for="currency">العملة</label>
+              <select id="currency"></select>
+            </div>
+            <p class="fx-note" id="fx-note"></p>
+            <p class="hint" id="book-note">المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.</p>
+          </div>
+        </form>
       </div>
-      <ul class="facts">
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">التاريخ</p><p class="v">18 و19 ديسمبر 2026</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الوقت</p><p class="v"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">أونلاين، مباشرة مع مروان</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v">يومين، ساعتين كل يوم</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/><path d="M9 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
-      </ul>
     </div>
   </section>
 
@@ -610,7 +695,7 @@ footer a:hover{color:var(--ink)}
 <div class="sticky" id="sticky">
   <div class="inner">
     <b>18 و19 ديسمبر</b>
-    <a class="btn light" href="/grok-workshop/register">احجز مقعدك</a>
+    <a class="btn light" href="#book">احجز مقعدك</a>
   </div>
 </div>
 <script>
@@ -632,10 +717,23 @@ footer a:hover{color:var(--ink)}
     var sticky = document.getElementById("sticky");
     var heroCta = document.querySelector(".hero-cta");
     if (sticky && heroCta && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
+      var heroOut = false;
+      var bookSeen = false;
+      function syncSticky() {
         var narrow = window.matchMedia("(max-width: 768px)").matches;
-        sticky.classList.toggle("show", narrow && !entries[0].isIntersecting);
+        sticky.classList.toggle("show", narrow && heroOut && !bookSeen);
+      }
+      new IntersectionObserver(function (entries) {
+        heroOut = !entries[0].isIntersecting;
+        syncSticky();
       }).observe(heroCta);
+      var bookTarget = document.getElementById("book");
+      if (bookTarget) {
+        new IntersectionObserver(function (entries) {
+          bookSeen = entries[0].isIntersecting;
+          syncSticky();
+        }, { threshold: 0.2 }).observe(bookTarget);
+      }
       window.addEventListener("resize", function () {
         if (!window.matchMedia("(max-width: 768px)").matches) sticky.classList.remove("show");
       });
@@ -684,7 +782,9 @@ footer a:hover{color:var(--ink)}
   }
   fetch("/grok-workshop/rates.json").then(function (res) { return res.json(); }).then(function (rates) {
     var select = document.getElementById("currency");
+    var note = document.getElementById("fx-note");
     var i;
+    if (note && rates.note) note.textContent = rates.note;
     function find(code) {
       for (i = 0; i < rates.currencies.length; i++) {
         if (rates.currencies[i].code === code) return rates.currencies[i];
@@ -779,6 +879,254 @@ footer a:hover{color:var(--ink)}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && zoom.classList.contains("on")) closeZoom(); });
   prev.disabled = true;
   load(1);
+})();
+</script>
+<script>
+(function () {
+  var form = document.getElementById("book-form");
+  if (!form) return;
+  var button = document.getElementById("book-pay");
+  var payLabel = button.querySelector("[data-pay]");
+  var waitLabel = button.querySelector("[data-wait]");
+  var loadingLabel = button.querySelector("[data-loading]");
+  var sessionsBox = document.getElementById("book-sessions");
+  var sessionField = document.getElementById("book-session-field");
+  var note = document.getElementById("book-note");
+  var PAY = "https://buy.stripe.com/9B66oH0ewePha0b8F6cEw0Y";
+  var sending = false;
+
+  function readSrc() {
+    try {
+      return String(new URLSearchParams(location.search).get("src") || "").trim().slice(0, 80);
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function selectedSession() {
+    var picked = form.querySelector('input[name="session"]:checked');
+    return picked ? picked.value : "";
+  }
+
+  function sessionOption(id, label) {
+    var wrap = document.createElement("label");
+    var input = document.createElement("input");
+    var text = document.createElement("span");
+    wrap.className = "pick-opt";
+    input.type = "radio";
+    input.name = "session";
+    input.value = id;
+    input.required = true;
+    text.textContent = label;
+    wrap.appendChild(input);
+    wrap.appendChild(text);
+    return wrap;
+  }
+
+  function applyMode() {
+    var waitlist = selectedSession() === "waitlist";
+    if (!button.disabled) {
+      payLabel.hidden = waitlist;
+      waitLabel.hidden = !waitlist;
+    }
+    if (note) {
+      note.textContent = waitlist
+        ? "بنراسلك أول ما ينفتح تاريخ جديد."
+        : "المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.";
+    }
+  }
+
+  function paintSessions(list) {
+    if (!list || !list.length) return;
+    var current = selectedSession();
+    var open = [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].closed || list[i].full || list[i].seatsLeft === 0) continue;
+      open.push(list[i]);
+    }
+    var pick = current;
+    sessionsBox.textContent = "";
+    for (i = 0; i < open.length; i++) sessionsBox.appendChild(sessionOption(open[i].id, open[i].label || ""));
+    sessionsBox.appendChild(sessionOption("waitlist", "قائمة الانتظار للجلسات القادمة"));
+    if (!/^[\w-]+$/.test(pick) || !sessionsBox.querySelector('input[value="' + pick + '"]')) {
+      pick = open.length ? open[0].id : "waitlist";
+    }
+    var chosen = sessionsBox.querySelector('input[value="' + pick + '"]');
+    if (chosen) chosen.checked = true;
+    applyMode();
+  }
+
+  fetch("/.netlify/functions/register").then(function (res) {
+    if (!res.ok) throw new Error("seats");
+    return res.json();
+  }).then(function (data) {
+    paintSessions(data && data.sessions);
+  }).catch(function () {});
+
+  sessionsBox.addEventListener("change", applyMode);
+  applyMode();
+
+  var messages = {
+    name: "اكتب اسمك",
+    session: "اختار الجلسة",
+    city: "اكتب مدينتك",
+    email: "اكتب إيميل صحيح",
+    phone: "اكتب رقم الواتساب"
+  };
+
+  function mark(el, slot, bad, text) {
+    if (!el || !slot) return;
+    if (bad) {
+      el.setAttribute("aria-invalid", "true");
+      slot.hidden = false;
+      slot.textContent = text;
+    } else {
+      el.removeAttribute("aria-invalid");
+      slot.hidden = true;
+      slot.textContent = "";
+    }
+  }
+
+  function applyMessages() {
+    var first = null;
+    var name = form.elements.name;
+    var city = form.elements.city;
+    var email = form.elements.email;
+    var phone = form.elements.phone;
+    var sessionBad = !selectedSession();
+    mark(name, document.getElementById("book-name-error"), !String(name.value || "").trim(), messages.name);
+    mark(sessionField, document.getElementById("book-session-error"), sessionBad, messages.session);
+    mark(city, document.getElementById("book-city-error"), !String(city.value || "").trim(), messages.city);
+    mark(email, document.getElementById("book-email-error"), !String(email.value || "").trim() || email.validity.typeMismatch, messages.email);
+    mark(phone, document.getElementById("book-phone-error"), !String(phone.value || "").trim(), messages.phone);
+    if (!String(name.value || "").trim()) first = name;
+    else if (sessionBad) first = form.querySelector('input[name="session"]');
+    else if (!String(city.value || "").trim()) first = city;
+    else if (!String(email.value || "").trim() || email.validity.typeMismatch) first = email;
+    else if (!String(phone.value || "").trim()) first = phone;
+    return first;
+  }
+
+  function setLoading(on) {
+    button.disabled = on;
+    button.setAttribute("aria-busy", on ? "true" : "false");
+    loadingLabel.hidden = !on;
+    if (on) {
+      payLabel.hidden = true;
+      waitLabel.hidden = true;
+    } else {
+      applyMode();
+    }
+  }
+
+  function payUrl() {
+    return PAY + "?prefilled_email=" + encodeURIComponent(String(form.elements.email.value || "").trim());
+  }
+
+  function logPay(source) {
+    try {
+      var body = JSON.stringify({
+        email: String(form.elements.email.value || "").trim(),
+        sessionId: selectedSession(),
+        source: source
+      });
+      var endpoint = "/.netlify/functions/pay-click";
+      var sent = false;
+      if (navigator.sendBeacon) sent = navigator.sendBeacon(endpoint, new Blob([body], { type: "application/json" }));
+      if (!sent) fetch(endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+    } catch (err) {}
+  }
+
+  function beaconJson(endpoint, data) {
+    var body = JSON.stringify(data);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: "application/json" }))) return;
+    } catch (err) {}
+    fetch(endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+  }
+
+  function netlifyBody(src) {
+    var data = new URLSearchParams();
+    data.set("form-name", "grok-workshop");
+    data.set("bot-field", String((form.elements["bot-field"] && form.elements["bot-field"].value) || ""));
+    data.set("session", selectedSession());
+    data.set("name", form.elements.name.value);
+    data.set("email", form.elements.email.value);
+    data.set("role", "");
+    data.set("phone", form.elements.phone.value);
+    data.set("city", form.elements.city.value);
+    if (src) data.set("src", src);
+    return data.toString();
+  }
+
+  function beaconForm(body) {
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon("/", new Blob([body], { type: "application/x-www-form-urlencoded" }))) return;
+    } catch (err) {}
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body, keepalive: true }).catch(function () {});
+  }
+
+  function showWait() {
+    form.hidden = true;
+    var thanks = document.getElementById("book-thanks");
+    thanks.hidden = false;
+    thanks.focus();
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (sending) return;
+    document.getElementById("book-error").hidden = true;
+    var firstInvalid = applyMessages();
+    if (firstInvalid) { firstInvalid.focus(); return; }
+    if (String((form.elements["bot-field"] && form.elements["bot-field"].value) || "").trim()) return;
+    sending = true;
+    setLoading(true);
+    var src = readSrc();
+    var payload = {
+      sessionId: selectedSession(),
+      name: form.elements.name.value,
+      email: form.elements.email.value,
+      role: "",
+      phone: form.elements.phone.value,
+      city: form.elements.city.value
+    };
+    if (src) payload.src = src;
+    var formBody = netlifyBody(src);
+    var finished = false;
+    function finish(saved) {
+      if (finished) return;
+      finished = true;
+      if (!saved) beaconJson("/.netlify/functions/register", payload);
+      beaconForm(formBody);
+      if (selectedSession() === "waitlist") { showWait(); return; }
+      logPay("redirect");
+      window.location.assign(payUrl());
+    }
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (ctrl) ctrl.abort();
+      else finish(false);
+    }, 6000);
+    fetch("/.netlify/functions/register", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        clearTimeout(timer);
+        finish(!!(res.ok && data && data.ok));
+      }, function () {
+        clearTimeout(timer);
+        finish(false);
+      });
+    }).catch(function () {
+      clearTimeout(timer);
+      finish(false);
+    });
+  });
 })();
 </script>
 <script src="/js/track.js" defer></script>
