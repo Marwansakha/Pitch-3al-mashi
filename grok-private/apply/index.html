@@ -119,18 +119,18 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="col">
       <h1>اطلب البرنامج</h1>
-      <p class="lead">قبل ما تلتزم، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن البرنامج رح يفيدك.</p>
+      <p class="lead">قبل ما تلتزم، بنعمل مكالمة مدّتها <bdi class="latin" dir="ltr">30</bdi> دقيقة نشوف فيها إذا البرنامج مناسب إلك.</p>
       <article class="price-card" aria-labelledby="price-title">
         <h2 id="price-title">التفاصيل والسعر</h2>
         <p class="amount"><bdi class="num serif latin" dir="ltr">$2,500</bdi></p>
         <p class="per">للبرنامج كامل</p>
         <ul class="outcomes">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p><bdi class="latin" dir="ltr">8</bdi> ساعات<!-- TODO: SESSION_FORMAT — format phrase skipped; the value was empty. --></p></li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>فهم الشركة، فرص الأتمتة، وخريطة البوتات لشركتك</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>نفهم شركتك ومسؤولياتك، فرص الأتمتة، وخريطة البوتات لشركتك</p></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مساعد رئيسي وبوتات أول حالات، مربوطين بأدواتك</p></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>أسبوعين متابعة معي بعد البرنامج</p></li>
         </ul>
-        <p class="note">الدفع بعد المكالمة، إذا اتفقنا إن البرنامج مناسب.</p>
+        <p class="note">الدفع بعد المكالمة، إذا اتفقنا إن البرنامج مناسب إلك.</p>
       </article>
       <div class="form-card">
         <div id="thanks" hidden tabindex="-1">
@@ -169,7 +169,7 @@ footer a:hover{color:var(--ink)}
               <p class="field-error" id="company-error" hidden></p>
             </div>
             <div class="field">
-              <label for="direct-reports">كم شخصاً أنت مسؤول عنه مباشرة؟</label>
+              <label for="direct-reports">كم شخصًا أنت مسؤول عنه مباشرة؟</label>
               <select id="direct-reports" name="direct_reports" required>
                 <option value="">اختر</option>
                 <option value="1–4" dir="ltr">1–4</option>
@@ -231,7 +231,7 @@ footer a:hover{color:var(--ink)}
     email: "الإيميل مو واضح.",
     phone: "حط الرقم مع رمز الدولة، مثل +966.",
     company: "اكتب الشركة أو منصبك.",
-    direct_reports: "اختر كم شخصاً أنت مسؤول عنه مباشرة.",
+    direct_reports: "اختر كم شخصًا أنت مسؤول عنه مباشرة.",
     start: "اختر متى تريد أن نبدأ."
   };
   function phoneOk(value) {
@@ -365,7 +365,7 @@ footer a:hover{color:var(--ink)}
       var link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([data.ics], { type: "text/calendar" }));
       link.download = "call.ics";
-      link.textContent = "أضف للتقويم";
+      link.textContent = "ضيفه على التقويم";
       booked.appendChild(line);
       booked.appendChild(link);
     }).catch(function (err) {
