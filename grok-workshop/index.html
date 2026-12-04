@@ -608,7 +608,7 @@ footer a:hover{color:var(--ink)}
       <div class="form-card">
         <div class="offer-head">
           <h2 id="price-title"><span class="ar">الورشة</span><span class="en">Workshop</span></h2>
-          <p class="offer-price"><bdi class="offer-usd latin" id="offer-usd" dir="ltr">$212.39</bdi></p>
+          <p class="offer-price"><bdi class="offer-usd latin" id="offer-usd" dir="ltr">$212</bdi></p>
         </div>
         <ul class="offer-list">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ar">مساعدك وفريقك، شغالين وياك</span><span class="en">Your assistant and team, up and running</span></span></li>
@@ -835,7 +835,7 @@ footer a:hover{color:var(--ink)}
     function renderUsd() {
       var el = document.getElementById("offer-usd");
       var usd = find("USD");
-      if (el && usd) el.textContent = "$" + formatAmount(rates.amount, usd);
+      if (el && usd) el.textContent = "$" + Math.round(rates.amount * usd.perAed);
     }
     function render(code) {
       var item = find(code) || find(rates.base) || rates.currencies[0];
