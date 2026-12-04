@@ -162,4 +162,19 @@ assert.match(toml, /from = "\/links"\s+to = "\/bio"\s+status = 301\s+force = tru
 assert.match(toml, /from = "\/bio"\s+to = "\/links\/index\.html"\s+status = 200/);
 assert.equal(links.includes('href="/links"'), false);
 
+const promoAt = page.indexOf('class="hero-promo"');
+assert.ok(promoAt > page.indexOf("hero-cta") && promoAt < page.indexOf('id="fit-title"'));
+assert.match(page, /id="promo-video"/);
+assert.match(page, /src="https:\/\/iframe\.mediadelivery\.net\/embed\/831539\/fcb27b1b-19b1-4a42-85e4-47c3d0c4c88e\?autoplay=true&amp;muted=true&amp;loop=false&amp;preload=true&amp;responsive=true"/);
+assert.match(page, /allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"/);
+assert.match(page, /allowfullscreen/);
+assert.match(page, /loading="eager"/);
+assert.equal(page.includes('loading="lazy"'), false);
+assert.match(page, /aspect-ratio:16\/9/);
+assert.match(page, /id="promo-sound"[^>]*>🔊 اضغط للصوت/);
+assert.match(page, /https:\/\/assets\.mediadelivery\.net\/playerjs\/player-0\.1\.0\.min\.js/);
+assert.match(page, /player\.unmute\(\)/);
+assert.equal(register.includes("mediadelivery.net"), false);
+assert.equal(thanks.includes("mediadelivery.net"), false);
+
 console.log("grok-workshop page checks passed");
