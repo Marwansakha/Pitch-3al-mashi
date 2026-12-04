@@ -36,6 +36,9 @@ async function catalog(request) {
     if (session.overrideBaselineBooked != null && session.overrideBaselineBooked !== "") {
       row.overrideBaselineBooked = Number(session.overrideBaselineBooked);
     }
+    if (typeof session.displaySeats === "string" && session.displaySeats) {
+      row.displaySeats = session.displaySeats;
+    }
     return row;
   });
   return { defaultCapacity, sessions };

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { book, offeredSessions, releaseTests, seatsLeft } from "../grok-workshop/seat-math.mjs";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { DISPLAY_SEATS_DEC18, book, offeredSessions, releaseTests, seatsLeft } from "../grok-workshop/seat-math.mjs";
 
 const sessions = [
   { id: "2026-12-18", capacity: 20, seeded: 9 },
@@ -130,5 +133,30 @@ assert.equal(overrideRows.filter((row) => row.sessionId === "2026-12-25").length
 assert.equal(book(hiddenOffered, overrideRows, { sessionId: "2026-12-18", name: "بعد", email: "too-late@example.com" }).error, "full");
 assert.deepEqual(offeredSessions(hiddenLike, overrideRows, 20).map((session) => session.id), ["2026-12-18"]);
 assert.equal(offeredSessions(hiddenLike, overrideRows, 20).some((session) => session.id === "2027-01-01"), false);
+
+// 18–19 December shows DISPLAY_SEATS_DEC18 no matter how many people sign up, and signup stays open.
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const catalogFile = JSON.parse(fs.readFileSync(path.join(root, "grok-workshop/sessions.json"), "utf8"));
+const dec18 = catalogFile.sessions.find((session) => session.id === "2026-12-18");
+assert.equal(DISPLAY_SEATS_DEC18, 6);
+assert.equal(dec18.displaySeats, "DISPLAY_SEATS_DEC18");
+assert.equal(dec18.seatsLeftOverride, undefined);
+assert.equal(dec18.overrideBaselineBooked, undefined);
+const registerFn = fs.readFileSync(path.join(root, "netlify/functions/register.mjs"), "utf8");
+assert.match(registerFn, /row\.displaySeats = session\.displaySeats/);
+const pinnedBookings = Array.from({ length: 40 }, (_, i) => ({ sessionId: "2026-12-18", email: "pinned" + i + "@example.com", name: "P" + i }));
+const pinnedOffered = offeredSessions(catalogFile.sessions, pinnedBookings, catalogFile.capacity);
+assert.deepEqual(pinnedOffered.map((session) => session.id), ["2026-12-18"]);
+assert.equal(pinnedOffered[0].displaySeats, "DISPLAY_SEATS_DEC18");
+assert.equal(seatsLeft(pinnedOffered[0], []), DISPLAY_SEATS_DEC18);
+assert.equal(seatsLeft(pinnedOffered[0], pinnedBookings), DISPLAY_SEATS_DEC18);
+const stillOpen = book(pinnedOffered, pinnedBookings, { sessionId: "2026-12-18", name: "TEST بعد", email: "still-open@example.com" });
+assert.equal(stillOpen.ok, true);
+assert.equal(stillOpen.seatsLeft, DISPLAY_SEATS_DEC18);
+assert.equal(stillOpen.bookings.filter((row) => row.sessionId === "2026-12-18").length, 41);
+assert.equal(seatsLeft(pinnedOffered[0], stillOpen.bookings), DISPLAY_SEATS_DEC18);
+const pinnedDuplicate = book(pinnedOffered, stillOpen.bookings, { sessionId: "2026-12-18", name: "TEST بعد", email: "still-open@example.com" });
+assert.equal(pinnedDuplicate.error, "duplicate");
+assert.equal(pinnedDuplicate.seatsLeft, DISPLAY_SEATS_DEC18);
 
 console.log("seat math passed");
