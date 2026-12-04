@@ -28,7 +28,7 @@ assert.equal(offer[1].includes("price"), false);
 assert.equal(offer[1].includes("paymentUrl"), false);
 assert.equal((offer[1].match(/name:/g) || []).length, 1);
 
-const description = "برنامج أتمتة خاص باستخدام Grok Bot مع مروان أبو سخا للمؤسسين والمديرين التنفيذيين. 8 ساعات بنشتغل فيها على شركتك، وبنجهّز البوتات ومسارات الأتمتة سوا.";
+const description = "برنامج أتمتة خاص باستخدام Grok Bot مع مروان أبو سخا للمؤسسين والمديرين التنفيذيين. 6 إلى 8 ساعات بنشتغل فيها على شركتك، وبنجهّز البوتات ومسارات الأتمتة سوا.";
 assert.match(page, /<title>برنامج أتمتة خاص باستخدام Grok Bot \| مروان أبو سخا<\/title>/);
 assert.match(page, /property="og:title" content="برنامج أتمتة خاص باستخدام Grok Bot \| مروان أبو سخا"/);
 assert.ok(page.includes('name="description" content="' + description + '"'));
@@ -95,7 +95,9 @@ assert.equal(page.split('<script src="/js/track.js" defer></script>').length - 1
 
 const journey = page.slice(page.indexOf('id="journey"'), page.indexOf('id="host-title"'));
 assert.equal(/ساعة/.test(journey), false, "journey must not break the work into hours");
-assert.match(page, /<bdi class="latin" dir="ltr">8<\/bdi> ساعات/);
+assert.match(page, /<bdi class="latin" dir="ltr">6–8<\/bdi> ساعات/);
+assert.equal(page.includes('<bdi class="latin" dir="ltr">8</bdi> ساعات'), false);
+assert.equal(apply.includes('<bdi class="latin" dir="ltr">8</bdi> ساعات'), false);
 
 assert.match(page, /marwan\.webp/);
 assert.match(page, /alt="مروان أبو سخا ببليزر كريمي/);
