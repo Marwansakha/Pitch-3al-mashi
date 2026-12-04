@@ -1,17 +1,10 @@
-import { getStore } from "@netlify/blobs";
 import { buildSchedule, calendarIcs, offeredStart, riyadhRangeLabel } from "./lib/availability.mjs";
 import { busyFromFeeds } from "./lib/calendar.mjs";
+import { feedUrls } from "./lib/feeds.mjs";
+import { namedStore, quietRanges } from "./lib/holds.mjs";
 
 function store() {
-  const context = Netlify.env.get("CONTEXT") || "dev";
-  return getStore({ name: "gp-book-" + context, consistency: "strong" });
-}
-
-function feedUrls() {
-  return String(Netlify.env.get("CAL_ICS_URLS") || "")
-    .split(",")
-    .map((url) => url.trim())
-    .filter(Boolean);
+  return namedStore("gp-book");
 }
 
 function clean(value, max) {
@@ -73,7 +66,14 @@ export default async function book(req) {
     console.error("booking list failed");
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
-  const schedule = buildSchedule({ now, busy, bookedStarts: taken, dayCount: 14 });
+  const meetRanges = (await quietRanges("meet-book", now)) || [];
+  const schedule = buildSchedule({
+    now,
+    busy,
+    bookedStarts: taken,
+    bookedRanges: meetRanges,
+    dayCount: 14
+  });
   const slot = offeredStart(schedule, new Date(start).toISOString());
   if (!slot) return Response.json({ error: "taken" }, { status: 409 });
   const record = {
