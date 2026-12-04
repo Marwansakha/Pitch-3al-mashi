@@ -28,7 +28,7 @@ assert.equal(offer[1].includes("price"), false);
 assert.equal(offer[1].includes("paymentUrl"), false);
 assert.equal((offer[1].match(/name:/g) || []).length, 1);
 
-const description = "برنامج أتمتة خاص باستخدام Grok Bot مع مروان أبو سخا للمؤسسين والمديرين التنفيذيين. 6 إلى 8 ساعات بنشتغل فيها على شركتك، وبنجهّز الوكلاء ومسارات الأتمتة سوا.";
+const description = "برنامج أتمتة خاص باستخدام Grok Bot مع مروان أبو سخا للمؤسسين والمديرين التنفيذيين. 6 إلى 8 ساعات بنشتغل فيها على شركتك، وبنجهّز البوتات ومسارات الأتمتة سوا.";
 assert.match(page, /<title>برنامج أتمتة خاص باستخدام Grok Bot \| مروان أبو سخا<\/title>/);
 assert.match(page, /property="og:title" content="برنامج أتمتة خاص باستخدام Grok Bot \| مروان أبو سخا"/);
 assert.ok(page.includes('name="description" content="' + description + '"'));
@@ -46,7 +46,7 @@ assert.match(page, /property="og:image:width" content="1200"/);
 assert.match(page, /property="og:image:height" content="630"/);
 assert.match(page, /name="twitter:card" content="summary_large_image"/);
 assert.match(page, /<html lang="ar" dir="rtl">/);
-assert.ok(page.includes("بتطلع بمساعد رئيسي مربوط بأدواتك، وأول وكلاء ومسارات أتمتة شغّالة على شركتك."));
+assert.ok(page.includes("بتطلع بمساعد رئيسي مربوط بأدواتك، وأول بوتات ومسارات أتمتة شغّالة على شركتك."));
 assert.ok(page.includes("مش ورشة عامة. كل إشي مبني على شركتك وطريقة شغلك."));
 assert.equal(count(page, "بتطلع وكل إشي مربوط"), 0);
 assert.equal(count(page, "مش بس فاهم كيف يشتغل"), 0);
