@@ -155,7 +155,7 @@ html[lang="en"] .host h1{letter-spacing:-.03em;font-weight:800}
 .actions a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;text-decoration:none;font-weight:700;padding:10px 14px}
 .actions .primary{background:var(--ink);color:var(--on-ink)}
 .actions .primary:hover{background:var(--amber);color:#0D0D0D}
-.actions .ghost{border:1px solid var(--ink);background:transparent}
+.actions .ghost{border:1px solid var(--ink);background:#fff;color:var(--ink)}
 .actions .ghost:hover{background:var(--ink);color:var(--on-ink)}
 @media (min-width:900px){
   .page{padding:72px 24px 56px}
@@ -401,8 +401,19 @@ html[lang="en"] .host h1{letter-spacing:-.03em;font-weight:800}
   function fact(icon, text) {
     var li = el("li");
     li.appendChild(icon);
-    li.appendChild(el("span", "", text));
+    if (text && text.nodeType) li.appendChild(text);
+    else li.appendChild(el("span", "", text));
     return li;
+  }
+  function whenLine(start, end, timeZone) {
+    var span = el("span");
+    var day = new Intl.DateTimeFormat(lang(), { timeZone: timeZone, weekday: "long", day: "numeric", month: "long" }).format(new Date(start));
+    span.appendChild(document.createTextNode(day + " · "));
+    var times = el("bdi");
+    times.dir = "ltr";
+    times.textContent = clock(start, timeZone) + "–" + clock(end, timeZone);
+    span.appendChild(times);
+    return span;
   }
   function summary(includeWhen, backTarget) {
     var box = el("div", "side");
@@ -418,7 +429,7 @@ html[lang="en"] .host h1{letter-spacing:-.03em;font-weight:800}
     facts.appendChild(fact(iconClock(), state.duration === 15 ? t("15 دقيقة", "15 min") : t("30 دقيقة", "30 min")));
     facts.appendChild(fact(iconVideo(), t("تفاصيل المكالمة بتوصلك بعد التأكيد", "Web conferencing details provided upon confirmation")));
     if (includeWhen && state.start) {
-      facts.appendChild(fact(iconClock(), fullWhen(state.start, state.end, state.zone)));
+      facts.appendChild(fact(iconClock(), whenLine(state.start, state.end, state.zone)));
       facts.appendChild(fact(iconClock(), zoneLabel(state.zone)));
     }
     box.appendChild(facts);
@@ -638,7 +649,7 @@ html[lang="en"] .host h1{letter-spacing:-.03em;font-weight:800}
     var list = document.createElement("ul");
     list.appendChild(fact(iconClock(), eventName()));
     list.appendChild(fact(photo("avatar"), hostName()));
-    list.appendChild(fact(iconClock(), fullWhen(data.start || state.start, data.end || state.end, state.zone)));
+    list.appendChild(fact(iconClock(), whenLine(data.start || state.start, data.end || state.end, state.zone)));
     list.appendChild(fact(iconClock(), zoneLabel(state.zone)));
     list.appendChild(fact(iconVideo(), t("تفاصيل المكالمة بتوصلك بعد التأكيد", "Web conferencing details provided upon confirmation")));
     card.appendChild(list);
