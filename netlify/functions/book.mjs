@@ -41,17 +41,6 @@ async function notify(request, fields) {
 }
 
 export default async function book(req) {
-  if (req.method === "DELETE") {
-    let payload = {};
-    try { payload = await req.json(); } catch (error) { payload = {}; }
-    const key = clean(payload.start, 40);
-    const current = key ? await store().get(key, { type: "json" }) : null;
-    if (!current || current.email !== "preview-test@example.com") {
-      return Response.json({ deleted: false }, { status: current ? 403 : 404 });
-    }
-    await store().delete(key);
-    return Response.json({ deleted: true });
-  }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   let payload;
   try {
