@@ -1,5 +1,18 @@
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
+// Shown seats for 18–19 December 2026. Not derived from sign-ups.
+export const DISPLAY_SEATS_DEC18 = 6;
+
+const FIXED_DISPLAY_SEATS = {
+  DISPLAY_SEATS_DEC18
+};
+
+function fixedDisplaySeats(session) {
+  const key = session && session.displaySeats;
+  if (typeof key !== "string" || !Object.prototype.hasOwnProperty.call(FIXED_DISPLAY_SEATS, key)) return null;
+  return FIXED_DISPLAY_SEATS[key];
+}
+
 function parseISO(id) {
   const parts = String(id).split("-").map(Number);
   return Date.UTC(parts[0], parts[1] - 1, parts[2]);
@@ -56,6 +69,9 @@ function sessionFromCatalog(session, fallback) {
   if (session.overrideBaselineBooked != null && session.overrideBaselineBooked !== "") {
     next.overrideBaselineBooked = Number(session.overrideBaselineBooked);
   }
+  if (typeof session.displaySeats === "string" && session.displaySeats) {
+    next.displaySeats = session.displaySeats;
+  }
   return next;
 }
 
@@ -98,6 +114,8 @@ export function offeredSessions(sessions, bookings, defaultCapacity) {
 }
 
 export function seatsLeft(session, bookings) {
+  const fixed = fixedDisplaySeats(session);
+  if (fixed != null) return fixed;
   const real = (bookings || []).filter((row) => row.sessionId === session.id).length;
   const override = session.seatsLeftOverride;
   const baseline = session.overrideBaselineBooked;
@@ -127,7 +145,8 @@ export function book(sessions, bookings, entry) {
   if (bookings.some((item) => item.sessionId === session.id && item.email === email)) {
     return { error: "duplicate", seatsLeft: seatsLeft(session, bookings) };
   }
-  if (seatsLeft(session, bookings) <= 0) return { error: "full", seatsLeft: 0 };
+  // A fixed display count is not a capacity. Keep accepting sign-ups for that session.
+  if (fixedDisplaySeats(session) == null && seatsLeft(session, bookings) <= 0) return { error: "full", seatsLeft: 0 };
   const next = bookings.concat([Object.assign({}, row, { sessionId: session.id })]);
   return { ok: true, bookings: next, seatsLeft: seatsLeft(session, next) };
 }
