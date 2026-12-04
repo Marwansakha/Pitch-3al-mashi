@@ -1,6 +1,4 @@
-import { createRequire } from "node:module";
-
-const ical = createRequire(import.meta.url)("node-ical");
+import ical from "node-ical";
 
 function textValue(value) {
   if (!value) return "";
