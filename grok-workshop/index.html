@@ -225,9 +225,19 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .field input[aria-invalid="true"],.field select[aria-invalid="true"],.pick[aria-invalid="true"]{border-color:#8A3B2C}
 .field-error{margin:0;color:#8A3B2C;font-size:14px;font-weight:500}
 .form-error{margin:0;color:#8A3B2C;font-weight:500}
-#book{scroll-margin-top:76px;padding:0 0 28px}
+#book{scroll-margin-top:76px;padding:0 0 8px}
 #book h2{font-size:22px;line-height:1.35;margin:0 0 10px;font-weight:700}
-#book .form-card{margin-inline:auto}
+#book .form-card{margin-inline:auto;max-width:520px}
+#book .facts{grid-template-columns:1fr;gap:8px 12px;margin:0}
+#book .fact{grid-template-columns:22px 1fr;gap:8px}
+#book .fact .icon{width:18px;height:18px;margin-top:1px}
+#book .fact .k{color:var(--muted);font-size:12px}
+#book .fact .v{font-size:15px;font-weight:600;line-height:1.45}
+#book .book-rule{border:0;border-top:1px solid var(--line);margin:12px 0 14px}
+@media (min-width:700px){
+  #book .facts{grid-template-columns:1fr 1fr}
+  #book .fact-time{grid-column:1 / -1}
+}
 #book .pick{margin:0;padding:0;border:0;min-inline-size:0}
 #book .pick legend{padding:0}
 #book .pick-list{display:grid;gap:8px}
@@ -578,50 +588,18 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="price-band" aria-labelledby="price-title">
-    <div class="wrap price-layout">
-      <div>
-        <h2 id="price-title">التفاصيل</h2>
-        <div class="price-cta">
-          <a class="btn light" href="#book">احجز مقعدك</a>
-          <p class="fine">النموذج بآخر الصفحة. ادفع لتأكيد مقعدك.</p>
-        </div>
-      </div>
-      <ul class="facts">
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">التاريخ</p><p class="v">18 و19 ديسمبر 2026</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الوقت</p><p class="v"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">أونلاين، مباشرة مع مروان</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v">يومين، ساعتين كل يوم</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/><path d="M9 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <h2 id="faq-title">أسئلة سريعة</h2>
-      <details>
-        <summary>لازم أكون تقني؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>لا، أبدًا. الورشة معمولة لأصحاب الشركات والمدراء اللي ما عندهم خلفية تقنية. ما في ولا سطر كود.</p>
-      </details>
-      <details>
-        <summary>شو رح أبني بالضبط؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>فريق صغير من الوكلاء على <bdi class="latin" dir="ltr">Grok Bot</bdi>، ومسار شغل واحد على الأقل بيخدم شركتك.</p>
-      </details>
-      <details>
-        <summary>كم مدة الورشة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>يومين أونلاين، 18 و19 ديسمبر 2026 • <bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي.</p>
-      </details>
-      <details>
-        <summary>كيف بدفع وبعرف التفاصيل؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>سجّل من <a href="/grok-workshop/register">صفحة الحجز</a>، وبعدها ادفع لتأكيد مقعدك. المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.</p>
-      </details>
-    </div>
-  </section>
-
-  <section id="book" aria-labelledby="book-title">
+  <section id="book" aria-labelledby="price-title">
     <div class="wrap">
       <div class="form-card">
+        <h2 id="price-title">التفاصيل</h2>
+        <ul class="facts">
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">التاريخ</p><p class="v">18 و19 ديسمبر 2026</p></div></li>
+          <li class="fact fact-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الوقت</p><p class="v"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">أونلاين، مباشرة مع مروان</p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v">يومين، ساعتين كل يوم</p></div></li>
+          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/><path d="M9 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
+        </ul>
+        <hr class="book-rule">
         <div class="thanks" id="book-thanks" hidden tabindex="-1">
           <h2>تم تسجيلك على قائمة الانتظار</h2>
           <p>اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</p>
@@ -682,6 +660,28 @@ footer a:hover{color:var(--ink)}
           </div>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section class="band faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">أسئلة سريعة</h2>
+      <details>
+        <summary>لازم أكون تقني؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>لا، أبدًا. الورشة معمولة لأصحاب الشركات والمدراء اللي ما عندهم خلفية تقنية. ما في ولا سطر كود.</p>
+      </details>
+      <details>
+        <summary>شو رح أبني بالضبط؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>فريق صغير من الوكلاء على <bdi class="latin" dir="ltr">Grok Bot</bdi>، ومسار شغل واحد على الأقل بيخدم شركتك.</p>
+      </details>
+      <details>
+        <summary>كم مدة الورشة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>يومين أونلاين، 18 و19 ديسمبر 2026 • <bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي.</p>
+      </details>
+      <details>
+        <summary>كيف بدفع وبعرف التفاصيل؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>سجّل من <a href="/grok-workshop/register">صفحة الحجز</a>، وبعدها ادفع لتأكيد مقعدك. المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.</p>
+      </details>
     </div>
   </section>
 
