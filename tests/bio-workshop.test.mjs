@@ -28,7 +28,7 @@ for (const slug of grokSlugs) {
   const video = videos.find((item) => item.slug === slug);
   assert.ok(video, slug);
   assert.equal(video.workshopUrl, "/grok-workshop");
-  assert.equal(context.workshopHref(video), "/grok-workshop");
+  assert.equal(context.workshopHref(video), "/grok-workshop?src=bio");
   assert.equal(context.isGrokEntry(video), true);
 }
 
@@ -48,12 +48,12 @@ const taggedOnly = { slug: "future-reel", tags: ["Grok"] };
 const botTagged = { slug: "future-bot", tags: ["AI", "Grok Bot"] };
 const slugOnly = { slug: "using-grok-at-work", tags: ["AI tools"] };
 const untouched = { slug: "openai-agents-court", tags: ["AI", "OpenAI"] };
-assert.equal(context.workshopHref(taggedOnly), "/grok-workshop");
-assert.equal(context.workshopHref(botTagged), "/grok-workshop");
-assert.equal(context.workshopHref(slugOnly), "/grok-workshop");
+assert.equal(context.workshopHref(taggedOnly), "/grok-workshop?src=bio");
+assert.equal(context.workshopHref(botTagged), "/grok-workshop?src=bio");
+assert.equal(context.workshopHref(slugOnly), "/grok-workshop?src=bio");
 assert.equal(context.workshopHref(untouched), "");
-assert.equal(context.workshopHref({ slug: "custom", workshopUrl: "/grok-workshop/register" }), "/grok-workshop/register");
-assert.equal(context.workshopHref({ slug: "bad", tags: ["Grok"], workshopUrl: "javascript:alert(1)" }), "/grok-workshop");
+assert.equal(context.workshopHref({ slug: "custom", workshopUrl: "/grok-workshop/register" }), "/grok-workshop/register?src=bio");
+assert.equal(context.workshopHref({ slug: "bad", tags: ["Grok"], workshopUrl: "javascript:alert(1)" }), "/grok-workshop?src=bio");
 
 const withField = videos.filter((video) => Object.hasOwn(video, "workshopUrl")).map((video) => video.slug).sort();
 assert.deepEqual(withField, grokSlugs.slice().sort());
@@ -67,7 +67,7 @@ assert.match(html, /btn workshop/);
 assert.match(html, /\.grid\{[^}]*direction:ltr/);
 assert.match(html, /وفر ساعتين من يومك/);
 assert.match(html, /سجّل بالورشة/);
-assert.match(html, /href="\/grok-workshop\/"/);
+assert.match(html, /href="\/grok-workshop\?src=bio"/);
 assert.match(html, /grok-bot-mark\.svg/);
 assert.equal(data.profile.photo, "/links/marwan.jpg");
 assert.match(html, /#F5F3EE/);

@@ -10,6 +10,8 @@ import {
   buildEvents,
   cleanPath,
   cleanRef,
+  sourceFromSearch,
+  visitSource,
   eventKey,
   isBot,
   validVid
@@ -173,6 +175,28 @@ const single = buildEvents({ t: "pv", path: "/mirofish-howto/", vid: "abcdefgh" 
 assert.equal(single[0].path, "/mirofish-howto");
 assert.equal(single[0].area, "mirofish");
 assert.equal(buildEvents({ events: [{ t: "pv", path: "/", vid: "no" }] }, { host: "marwandoesai.com", now: now }).length, 0);
+
+assert.equal(visitSource("tiktok"), "tiktok");
+assert.equal(visitSource("bio"), "instagram-bio");
+assert.equal(visitSource("instagram"), "instagram-bio");
+assert.equal(visitSource("instagram-bio"), "instagram-bio");
+assert.equal(visitSource("direct/original"), "direct/original");
+assert.equal(visitSource("other"), "");
+assert.equal(sourceFromSearch("?src=tiktok&utm_medium=bio"), "tiktok");
+assert.equal(sourceFromSearch("utm_source=tiktok&utm_medium=bio"), "tiktok");
+assert.equal(sourceFromSearch("?src=bio"), "instagram-bio");
+assert.equal(sourceFromSearch("?utm_source=instagram&utm_medium=bio"), "instagram-bio");
+assert.equal(sourceFromSearch(""), "");
+const tiktokVisit = buildEvents({ t: "pv", path: "/grok-workshop?src=tiktok", vid: "abcdefgh", src: "tiktok" }, { host: "marwandoesai.com", now: now });
+assert.equal(tiktokVisit[0].path, "/grok-workshop");
+assert.equal(tiktokVisit[0].area, "workshop");
+assert.equal(tiktokVisit[0].src, "tiktok");
+const bioVisit = buildEvents({ t: "click", path: "/grok-workshop/register", vid: "abcdefgh", label: "احجز", src: "bio" }, { host: "marwandoesai.com", now: now });
+assert.equal(bioVisit[0].src, "instagram-bio");
+const directVisit = buildEvents({ t: "pv", path: "/grok-workshop", vid: "abcdefgh" }, { host: "marwandoesai.com", now: now });
+assert.equal(directVisit[0].src, "direct/original");
+const homeVisit = buildEvents({ t: "pv", path: "/", vid: "abcdefgh", src: "tiktok" }, { host: "marwandoesai.com", now: now });
+assert.equal(homeVisit[0].src, undefined);
 
 const batch = [];
 for (let i = 0; i < 25; i++) batch.push({ t: "pv", path: "/bio", vid: "abcdefgh" });

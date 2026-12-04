@@ -21,6 +21,10 @@ assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18",
 assert.equal(buildClick({ email: "bad", sessionId: "2026-12-18", source: "button" }).error, "email");
 assert.equal(buildClick({ email: "paytest@example.com", sessionId: "x".repeat(81), source: "button" }).error, "session");
 assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18", source: "other" }).error, "source");
+assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18", source: "button", visit: "tiktok" }).row.visit, "tiktok");
+assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18", source: "redirect", visit: "instagram-bio" }).row.visit, "instagram-bio");
+assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18", source: "button", visit: "direct/original" }).row.visit, "direct/original");
+assert.equal(buildClick({ email: "paytest@example.com", sessionId: "2026-12-18", source: "button", visit: "other" }).row.visit, undefined);
 
 const full = [];
 for (let i = 0; i < MAX_CLICKS; i++) full.push({ email: i + "@example.com" });

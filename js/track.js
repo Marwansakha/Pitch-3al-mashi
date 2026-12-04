@@ -4,6 +4,7 @@
     if (navigator.webdriver || !ua || /bot|spider|crawl|slurp|facebookexternalhit|pingdom|lighthouse|headless|prerender|netlify|jackbot|website-monitor/i.test(ua)) return;
 
     var ENDPOINT = "/.netlify/functions/track";
+    var SRC_KEY = "mda-workshop-src";
     var queue = [];
     var timer = 0;
     var lastPath = "";
@@ -68,6 +69,35 @@
 
     function currentPath() {
       return cleanUrlPath(location.pathname || "/") || "/";
+    }
+
+    function namedSource(value) {
+      var key = String(value || "").trim().toLowerCase();
+      if (key === "tiktok") return "tiktok";
+      if (key === "bio" || key === "instagram" || key === "instagram-bio") return "instagram-bio";
+      return "";
+    }
+
+    function querySource() {
+      var params;
+      try { params = new URLSearchParams(location.search || ""); } catch (error) { return ""; }
+      return namedSource(params.get("src")) || namedSource(params.get("utm_source"));
+    }
+
+    function workshopPath(path) {
+      return path === "/grok-workshop" || path.indexOf("/grok-workshop/") === 0;
+    }
+
+    function workshopSource(path) {
+      if (!workshopPath(path)) return "";
+      var fromQuery = querySource();
+      if (fromQuery) {
+        try { sessionStorage.setItem(SRC_KEY, fromQuery); } catch (error) {}
+        return fromQuery;
+      }
+      var stored = "";
+      try { stored = sessionStorage.getItem(SRC_KEY) || ""; } catch (error) {}
+      return namedSource(stored) || "direct/original";
     }
 
     function cleanRef(referrer) {
@@ -179,6 +209,8 @@
       if (lang) event.lang = lang;
       var ref = cleanRef(document.referrer);
       if (ref) event.ref = ref;
+      var src = workshopSource(path);
+      if (src) event.src = src;
       enqueue(event);
     }
 
@@ -203,6 +235,8 @@
       lastAt = now;
       var item = { t: "click", path: currentPath(), vid: visitorId(), label: label };
       if (href) item.href = href;
+      var src = workshopSource(item.path);
+      if (src) item.src = src;
       var lang = pageLang();
       if (lang) item.lang = lang;
       enqueue(item);
