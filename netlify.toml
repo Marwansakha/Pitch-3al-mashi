@@ -102,6 +102,14 @@
   status = 200
   force = true
 
+# The page after a private-session request. Force the bare path so
+# /grok-private/next returns 200, same as /grok-private/next/.
+[[redirects]]
+  from = "/grok-private/next"
+  to = "/grok-private/next/index.html"
+  status = 200
+  force = true
+
 # The MiroFish how-to is a real file. Force the bare path so
 # /mirofish-howto returns 200, same as /mirofish-howto/.
 [[redirects]]
@@ -217,5 +225,21 @@
 
 [[headers]]
   for = "/startups/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# The post-request page names the price. Keep it out of search results.
+[[headers]]
+  for = "/grok-private/next"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-private/next/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-private/next/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"

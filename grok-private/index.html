@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا</title>
-<meta name="description" content="بنقعد سوا، بنفهم شغلك، وبنطلع وبوتك شغّال على أدواتك. جلسة واحد لواحد مع مروان أبو سخا. 2,500 دولار ($2,500) للشخص.">
+<meta name="description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
 <meta property="og:title" content="جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا">
-<meta property="og:description" content="بنقعد سوا، بنفهم شغلك، وبنطلع وبوتك شغّال على أدواتك. جلسة واحد لواحد مع مروان أبو سخا. 2,500 دولار ($2,500) للشخص.">
+<meta property="og:description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
 <meta property="og:image" content="https://marwandoesai.com/grok-private/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="جلسة خاصة: Grok Bot مفصّل عليك. 2,500 دولار.">
+<meta property="og:image:alt" content="جلسة خاصة: Grok Bot مفصّل على شركتك.">
 <meta property="og:url" content="https://marwandoesai.com/grok-private">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="جلسة خاصة: Grok Bot مفصّل عليك | مروان أبو سخا">
-<meta name="twitter:description" content="بنقعد سوا، بنفهم شغلك، وبنطلع وبوتك شغّال على أدواتك. جلسة واحد لواحد مع مروان أبو سخا. 2,500 دولار ($2,500) للشخص.">
+<meta name="twitter:description" content="جلسة واحد لواحد مع مروان أبو سخا للمؤسسين والمدراء التنفيذيين: بنفهم شركتك ومسؤولياتك، بنجهّز البوتات، وبنبني سوا أول مسارات الأتمتة.">
 <meta name="twitter:image" content="https://marwandoesai.com/grok-private/og.png">
 <link rel="canonical" href="https://marwandoesai.com/grok-private">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -29,26 +29,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-/* Offer config. Change the name, subtitle, price, and payment link here.
-   The <title> and og/twitter tags above repeat the name for link previews
-   that do not run JavaScript. Keep those tags in sync with this object. */
+/* Offer name and subtitle. The title and social tags above repeat the
+   public title for link previews that do not run JavaScript. */
 var OFFER = {
   name: "جلسة خاصة",
-  subtitle: "Grok Bot مفصّل عليك",
-  priceAmount: "2,500",
-  priceCurrency: "دولار",
-  priceUsd: "$2,500",
-  // TODO: Stripe payment link for the private session. Leave empty until it exists.
-  paymentUrl: ""
+  subtitle: "Grok Bot مفصّل على شركتك"
 };
 function offerSubtitleHtml() {
   var lead = "Grok Bot";
   if (OFFER.subtitle.indexOf(lead) !== 0) return OFFER.subtitle;
   var rest = OFFER.subtitle.slice(lead.length).replace(/^\s+/, "");
   return '<bdi class="latin" lang="en" dir="ltr">' + lead + "</bdi> " + rest;
-}
-function offerPriceLine() {
-  return OFFER.priceAmount + " " + OFFER.priceCurrency + ' · <bdi class="latin" dir="ltr">' + OFFER.priceUsd + "</bdi>";
 }
 </script>
 <style>
@@ -99,7 +90,7 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .js-anim .chips li:nth-child(4){animation-delay:240ms}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
-.by{margin:14px 0 0;color:var(--muted);font-size:15px}
+.by{margin:14px 0 0;color:var(--ink2);font-size:15px;max-width:36em}
 .diagram{position:relative;width:min(100%,480px);margin-inline:auto;aspect-ratio:520/400}
 .diagram svg{width:100%;height:100%}
 .link{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
@@ -116,7 +107,7 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 @keyframes tick{0%,18%{opacity:0;stroke-dashoffset:1}22%{opacity:1;stroke-dashoffset:0}30%{opacity:0}40%{opacity:0}44%{opacity:1;stroke-dashoffset:0}52%{opacity:0}62%{opacity:0}66%{opacity:1}74%{opacity:0}84%{opacity:0}88%{opacity:1}96%,100%{opacity:0}}
 .task{fill:var(--amber)}
 .band{padding:72px 0}
-.band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:0 0 28px;font-weight:700}
+.band h2,.price-band h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:0 0 28px;font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px 20px 24px;position:relative;overflow:hidden}
 .card .bar{position:absolute;top:0;inset-inline:0;height:2px;background:var(--amber);transform:scaleX(1);transform-origin:right center}
@@ -128,30 +119,15 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
   .card{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
   .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,26,26,.08)}
 }
-.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
-.ba-col{border:1px solid var(--line);border-radius:18px;padding:18px}
-.ba-col h3{margin:0 0 12px;font-size:18px}
-.pills{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.pill-task{position:relative;background:#E7E2D8;color:var(--ink2);border-radius:999px;padding:10px 16px;font-size:15px}
-.pill-task::after{content:"";position:absolute;top:50%;inset-inline:14px;height:1px;background:var(--muted);transform:scaleX(0);transform-origin:right center}
-.js-anim .in .pill-task::after{transform:scaleX(1);transition:transform .5s var(--ease)}
-.js-anim .in .pill-task:nth-child(2)::after{transition-delay:.12s}
-.js-anim .in .pill-task:nth-child(3)::after{transition-delay:.24s}
-.js-anim .in .pill-task:nth-child(4)::after{transition-delay:.36s}
-.pill-done{display:flex;align-items:flex-start;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:15px}
-.pill-done b{display:block;font-size:12px;font-weight:500;color:#7A5A08}
-.js-anim .pill-done{opacity:0;transform:translateX(12px)}
-.js-anim .in .pill-done{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.js-anim .in .pill-done:nth-child(2){transition-delay:.12s}
-.js-anim .in .pill-done:nth-child(3){transition-delay:.24s}
-.js-anim .in .pill-done:nth-child(4){transition-delay:.36s}
-.ba-arrow{align-self:center;color:var(--ink)}
 .note{margin:18px 0 0;color:var(--ink2);max-width:40em}
+.note.muted{color:var(--muted)}
+.note a,.faq a{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.note a:hover,.faq a:hover{color:#7A5A08}
 .outcomes{list-style:none;margin:0;padding:0}
 .outcomes li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
 .outcomes li:last-child{border-bottom:1px solid var(--line)}
 .outcomes h3{margin:0;font-size:18px}
-.outcomes p{margin:4px 0 0;color:var(--ink2)}
+.outcomes p{margin:0;color:var(--ink2)}
 .js-anim .outcomes li{opacity:0;transform:translateY(12px)}
 .js-anim .in .outcomes li{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .js-anim .in .outcomes li:nth-child(2){transition-delay:.08s}
@@ -175,19 +151,18 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .host .who-name{font-size:28px;font-weight:700;margin:0}
 .host .en{margin:2px 0 12px;color:var(--muted);font-size:14px}
 .host p{margin:0;color:var(--ink2);max-width:38em}
+.privacy{display:flex;align-items:flex-start;gap:12px;margin-top:22px;max-width:40em;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.privacy h3{margin:0 0 4px;font-size:18px}
+.privacy p{margin:0;color:var(--ink2);max-width:none}
 .price-band{background:var(--ink);color:var(--on);padding:72px 0}
 .price-band h2{color:var(--on)}
 .price-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
-.amount{display:flex;align-items:baseline;gap:10px;margin:0}
-.amount .num{font-size:clamp(64px,10vw,96px);line-height:.9;color:var(--on)}
-.amount .cur{font-size:28px;color:var(--amber);font-weight:500}
-.per{margin:6px 0 0;color:#E4DDD2}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;margin:0;padding:0}
 .fact{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
 .fact .k{font-size:13px;color:#E4DDD2;font-weight:500;margin:0}
 .fact .v{margin:0;font-weight:700}
 .price-cta{margin-top:22px}
-.fine{margin:12px 0 0;color:#E4DDD2;font-size:15px}
+.fine{margin:0;color:#E4DDD2;font-size:15px;max-width:28em}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq details:first-of-type{border-top:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
@@ -201,29 +176,24 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .fields{display:grid;gap:14px}
 .field{display:grid;gap:6px}
 .field label{font-weight:500;font-size:15px}
-.field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;scroll-margin-top:84px}
-.field input{height:48px;padding:0 14px}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;scroll-margin-top:84px}
+.field input,.field select{height:48px;padding:0 14px}
+.field select{cursor:pointer}
 .field textarea{min-height:96px;line-height:1.6;resize:vertical}
-.field input:hover,.field textarea:hover{border-color:var(--ink2)}
-.field input:focus,.field textarea:focus{border-color:var(--amber);outline:none}
+.field input:hover,.field textarea:hover,.field select:hover{border-color:var(--ink2)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--amber);outline:none}
 .field input[dir="ltr"]{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;text-align:start}
-.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:#8A3B2C}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#8A3B2C}
 .field-hint{margin:0;color:var(--muted);font-size:13px}
 .field-error{margin:0;color:#8A3B2C;font-size:14px;font-weight:500}
 .form-error{margin:12px 0 0;color:#8A3B2C;font-weight:500}
-.thanks h2{margin:12px 0 8px}
-.thanks p{margin:0;color:var(--ink2);font-size:18px}
-.thanks .btn{margin-top:18px}
-.draw{width:56px;height:56px}
-.draw circle,.draw path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.js-anim .thanks:not([hidden]) .draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--ease) forwards}
 footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
-.sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:none;background:var(--ink);color:var(--on);transform:translateY(100%);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.sticky .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding-inline-start:64px}
-.sticky b{font-weight:500}
+.sticky{position:fixed;inset-inline:0;bottom:0;z-index:30;display:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);color:var(--ink);border-top:1px solid var(--line);transform:translateY(100%);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky .inner{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+.sticky .btn{flex:1}
 .js-anim .sticky{transition:transform .25s var(--ease)}
 .sticky.show{transform:translateY(0)}
 .js-anim .reveal{opacity:0;transform:translateY(12px)}
@@ -237,28 +207,18 @@ footer a:hover{color:var(--ink)}
   .wrap{padding:0 20px}
   .band,.price-band{padding:56px 0}
   .hero{padding:32px 0 8px}
-  .ba{grid-template-columns:1fr}
-  .ba-arrow{justify-self:center}
   .sticky{display:block}
   body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .facts{grid-template-columns:1fr 1fr}
   .form-card{padding:22px 16px}
 }
-@media (min-width:769px){
-  .ba-arrow.down{display:none}
-  .ba-arrow.side{display:grid}
-}
-@media (max-width:768px){
-  .ba-arrow.side{display:none}
-  .ba-arrow.down{display:grid}
-}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .link,.draw path{stroke-dashoffset:0}
+  .link{stroke-dashoffset:0}
   .task,.check{display:none}
-  .agenda-progress,.card .bar,.pill-task::after{transform:none}
-  .pill-done,.outcomes li,.reveal{opacity:1;transform:none}
+  .agenda-progress,.card .bar{transform:none}
+  .outcomes li,.reveal{opacity:1;transform:none}
 }
 </style>
 <script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
@@ -278,17 +238,17 @@ footer a:hover{color:var(--ink)}
         <p class="pill">واحد لواحد · أونلاين</p>
         <h1><script>document.write(OFFER.name)</script></h1>
         <p class="lockup"><script>document.write(offerSubtitleHtml())</script></p>
-        <p class="promise">بنقعد سوا، بنفهم شغلك، وبنطلع وبوتك شغّال على أدواتك… <strong>مش بس فاهم كيف يشتغل.</strong></p>
-        <p class="sub">مش ورشة عامة… هاي جلسة لشغلك إنت، وبتطلع وكل إشي مربوط.</p>
+        <p class="promise">بتطلع بمساعد رئيسي مربوط بأدواتك، وأول بوتات ومسارات أتمتة شغّالة على شركتك.</p>
+        <p class="sub">مش ورشة عامة. كل إشي مبني على شركتك وطريقة شغلك.</p>
         <ul class="chips">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>واحد لواحد مع مروان</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>أونلاين مباشرة</li>
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><bdi class="latin" dir="ltr">8</bdi> ساعات</li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><bdi class="latin" dir="ltr">8</bdi> ساعات<!-- TODO: SESSION_FORMAT — stat caption under the 8 ساعات figure skipped; the value was empty. --></li>
         </ul>
         <div class="cta-row">
           <a class="btn hero-cta" href="#request">اطلب الجلسة</a>
         </div>
-        <p class="by">مع مروان أبو سخا · <script>document.write(offerPriceLine())</script> للشخص</p>
+        <p class="by">قبل ما نبلّش، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن الجلسة رح تفيدك، قبل ما تلتزم.</p>
       </div>
       <div class="diagram" aria-hidden="true">
         <svg viewBox="0 0 520 400">
@@ -316,124 +276,103 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="band" aria-labelledby="fit-title">
+  <section class="band" aria-labelledby="what-title">
     <div class="wrap">
-      <h2 id="fit-title" class="reveal">الجلسة مناسبة أكثر لـ…</h2>
-      <div class="cards">
-        <article class="card reveal">
-          <span class="bar"></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <h3>صاحب شركة مشغول</h3>
-          <p>بدك ساعات ترجع ليومك، والبوت يشتغل على أدوات شركتك. مش على مثال عام.</p>
-        </article>
-        <article class="card reveal">
-          <span class="bar"></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>مدير تنفيذي</h3>
-          <p>فريقك غرقان بالشغل المتكرر. بدك التقارير والمتابعات تمشي، وإنت تضل على القرار.</p>
-        </article>
-        <article class="card reveal">
-          <span class="bar"></span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          <h3>اللي بدو نتيجة على شركته</h3>
-          <p>من الأردن والخليج. بنقعد على شغلك، وبتطلع وكل إشي مربوط وشغّال.</p>
-        </article>
-      </div>
+      <h2 id="what-title" class="reveal">شو هي الجلسة؟</h2>
+      <p class="sub reveal">جلسة واحد لواحد بنغوص فيها بشركتك وبمسؤولياتك إنت فيها. بنجهّز البوتات على أدواتك، وبنبني سوا أول مسارات الأتمتة عندك.</p>
     </div>
   </section>
 
-  <section class="band" style="padding-top:0" aria-labelledby="ba-title">
+  <section class="band" style="padding-top:0" aria-labelledby="fit-title">
     <div class="wrap">
-      <h2 id="ba-title" class="reveal">اليوم، وبعد الجلسة</h2>
-      <div class="ba reveal" data-ba>
-        <div class="ba-col">
-          <h3>اليوم</h3>
-          <ul class="pills">
-            <li class="pill-task">بترد على نفس الأسئلة كل يوم</li>
-            <li class="pill-task">أدواتك مش مربوطة ببعض</li>
-            <li class="pill-task">البوت لسا فكرة، مش شغّال عندك</li>
-            <li class="pill-task">المتابعات بتضيع بين الإيميل والواتساب</li>
-          </ul>
-        </div>
-        <div class="ba-arrow down" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-        <div class="ba-arrow side" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M20 12H6M12 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-        <div class="ba-col">
-          <h3>بعد الجلسة</h3>
-          <ul class="pills">
-            <li class="pill-done"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><span><b>وقت يومك:</b> ساعات بترجع، لأن البوت مسك المتكرر</span></li>
-            <li class="pill-done"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><span><b>أدواتك:</b> الإيميل والتقويم والحسابات مربوطة</span></li>
-            <li class="pill-done"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><span><b>بوتك:</b> شغّال على شركتك، مش بس فاهم الفكرة</span></li>
-            <li class="pill-done"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><span><b>المتابعة:</b> كل إشي بمكان واحد، وعلى وقتك</span></li>
-          </ul>
-        </div>
+      <h2 id="fit-title" class="reveal">لمين هاي الجلسة؟</h2>
+      <div class="reveal">
+        <ul class="outcomes">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مؤسس أو رئيس تنفيذي، أو مدير عام</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>بيرجعلك أكثر من <bdi class="latin" dir="ltr">4</bdi> أشخاص مباشرة</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>القرارات والتقارير والمتابعات بتمرّ من عندك</p></li>
+        </ul>
+        <p class="note muted">إذا بيرجعلك <bdi class="latin" dir="ltr">4</bdi> أشخاص أو أقل، الورشة أنسب إلك. <a href="/grok-workshop">شوف الورشة ←</a></p>
       </div>
-      <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إن البوت يمسك المتكرر على أدواتك، ووقت الفريق يروح على اللي بيفرق.</p>
     </div>
   </section>
 
   <section class="band" style="padding-top:0" aria-labelledby="out-title">
     <div class="wrap">
-      <h2 id="out-title" class="reveal">شو بتطلع فيه</h2>
-      <p class="sub reveal">آخر الجلسة في بوت شغّال على شركتك. مش ملف بتقراه بعدين.</p>
-      <ul class="outcomes reveal">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>ساعات من يومك بترجع</h3><p>البوت بيمسك الشغل المتكرر بشركتك. الوقت بيرجع لك، مش بس يوم ما نقعد.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>أدواتك مربوطة وبتشتغل</h3><p>بنوصّل <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi> بحساباتك قدامك. بتطلع وكل إشي مربوط.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c.6-2.4 2.5-3.5 5-3.5s4.4 1.1 5 3.5M14 19c.3-1.6 1.4-2.5 3-2.5 1.2 0 2.2.5 2.7 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>فريق بوتات على شركتك</h3><p>كل بوت إله شغل واضح عندك: رد، تقرير، متابعة. على طريقتك، مش قالب جاهز.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>بتكمّل لحالك</h3><p>بتطلع فاهم الطريقة اللي أنا بستخدمها كل يوم، وبتقدر تبني عليها بعدين.</p></div></li>
-      </ul>
+      <h2 id="out-title" class="reveal">شو بتطلع فيه من الجلسة</h2>
+      <div class="reveal">
+        <ul class="outcomes">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>بتقدر تبني بوتاتك لحالك لأي شغل بيتكرر وممكن يتأتمت عندك.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مساعد شخصي رئيسي بتحكي معه أي وقت، ومربوط بكل أدواتك.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>مجموعة بوتات جاهزة لأول حالات اتفقنا عليها بالجلسة.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round"/></svg><p>طريقة ومسار واضح تكمّل فيه الأتمتة بشركتك بعد الجلسة.</p></li>
+        </ul>
+        <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إن البوت يمسك المتكرر على أدواتك، ووقت الفريق يروح على اللي بيفرق.</p>
+      </div>
     </div>
   </section>
 
   <section class="band" id="journey" style="padding-top:0" aria-labelledby="ag-title">
     <div class="wrap">
-      <h2 id="ag-title" class="reveal">كيف بنمشي</h2>
-      <p class="sub reveal">بنقعد على شغلك، وبنخلّص والبوت شغّال. كلها تطبيق، على أدواتك.</p>
+      <h2 id="ag-title" class="reveal">شو رح نعمل بالجلسة</h2>
+      <p class="sub reveal">خمس مراحل، كلها على شركتك وأدواتك.</p>
       <div class="agenda reveal" data-agenda>
         <span class="agenda-rail" aria-hidden="true"></span>
         <span class="agenda-progress" aria-hidden="true"></span>
         <article class="day">
           <span class="day-num serif">1</span>
-          <h3>بنفهمك</h3>
-          <p class="when">الشخص، الشغل، واليوم</p>
+          <h3>جلسة الفهم</h3>
+          <p class="when">شركتك ودورك فيها</p>
           <ul>
-            <li>بنحكي عن يومك: وين بيروح الوقت، وشو بتعيد.</li>
-            <li>بنشوف أدواتك وحساباتك، وكيف بتشتغل عليها.</li>
-            <li>بنحدد شو بدك يرجع لك، وشو لازم يضل بإيدك.</li>
+            <li>بتشاركني هيكل شركتك: مين بيرجعلك، وشو مسؤولية كل حدا.</li>
+            <li>بتشاركني دورك إنت: القرارات والتقارير والمتابعات اللي بتمرّ من عندك.</li>
+            <li>بنمرق على أدواتك وحساباتك: الإيميل، التقويم، والأنظمة اللي بتشتغلوا عليها.</li>
           </ul>
-          <p class="take">بنطلع فاهمين شغلك، مش حاطين قالب عام.</p>
+          <p class="take">بنطلع بصورة واضحة لمسؤولياتك وأدواتك.</p>
         </article>
         <article class="day">
           <span class="day-num serif">2</span>
-          <h3>بنلاقي وين البوت يفيد</h3>
-          <p class="when">خريطة على شركتك</p>
+          <h3>فرص الأتمتة</h3>
+          <p class="when">وين البوت بيفرق</p>
           <ul>
-            <li>بنحط الشغل المتكرر قدامنا، واحد واحد.</li>
-            <li>بنشوف شو البوت يمسكه، وشو يضل قرارك.</li>
-            <li>بنرتّب الأولويات على شغلك إنت، مش على قائمة جاهزة.</li>
+            <li>بنمرق على مسؤولياتك وحدة وحدة.</li>
+            <li>بنحدد لكل وحدة: البوت بيمسكها كاملة، أو بيجهّزها وإنت بتوافق، أو بتضل بإيدك.</li>
+            <li>بنرتّبها حسب الوقت اللي بتوفّره وسهولة البناء.</li>
           </ul>
-          <p class="take">بتطلع عارف من وين نبلّش، وليه.</p>
+          <p class="take">قائمة فرص مرتبة، بنبلّش من أولها.</p>
         </article>
         <article class="day">
           <span class="day-num serif">3</span>
-          <h3>بنبنيه على شركتك</h3>
-          <p class="when">نفس مواضيع الورشة، مفصّلة عليك</p>
+          <h3>خريطة البوتات</h3>
+          <p class="when"><bdi class="latin" lang="en" dir="ltr">Bot Map</bdi> لشركتك</p>
           <ul>
-            <li>بنبني فريق بوتات، كل واحد إله شغل عندك.</li>
-            <li>بنحوّل المتكرر لروتين، على مواعيد شركتك.</li>
-            <li>بنرتّب المسارات اللي بتوفّر وقت، على طريقتك.</li>
+            <li>المساعد الرئيسي: اللي بتحكي معه، ومربوط بكل أدواتك.</li>
+            <li>البوتات الفرعية: كل بوت إله مهمة وحدة، وبيرجع للمساعد الرئيسي.</li>
+            <li>لكل بوت: شو بيقرأ، إيمتى بيشتغل، وشو بيحتاج موافقتك.</li>
           </ul>
-          <p class="take">بتطلع والبوتات مبنية على شغلك، مش على عرض.</p>
+          <p class="take">الخريطة جاهزة قبل ما نبني أي إشي.</p>
         </article>
         <article class="day">
           <span class="day-num serif">4</span>
-          <h3>بنوصّله وبتجربه</h3>
-          <p class="when">كل أداة صح، وكل حساب مربوط</p>
+          <h3>البناء والربط</h3>
+          <p class="when">على حساباتك، سوا</p>
           <ul>
-            <li>بنتأكد إنك تستخدم كل أداة صح، قدامي.</li>
-            <li>بنربط <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi> بحساباتك وأدواتك، سوا.</li>
-            <li>بتجرب الشغل لين ما يمشي، قبل ما نسكّر.</li>
+            <li>بنبني المساعد الرئيسي وبنربطه بإيميلك وتقويمك وأدواتك.</li>
+            <li>بنبني بوتات أول حالات اتفقنا عليها.</li>
+            <li>بنحوّل الشغل المتكرر لمسارات بمواعيد ثابتة.</li>
           </ul>
-          <p class="take">بتطلع والبوت شغّال على أدواتك. مش بس فاهم كيف يشتغل.</p>
+          <p class="take">المساعد والبوتات مبنية على شغلك، مش على مثال.</p>
+        </article>
+        <article class="day">
+          <span class="day-num serif">5</span>
+          <h3>التجربة والتسليم</h3>
+          <p class="when">شغّال قبل ما نسكّر</p>
+          <ul>
+            <li>بنجرّب كل مسار على شغل حقيقي من شركتك.</li>
+            <li>بنصلّح اللي ما زبط لحد ما يمشي.</li>
+            <li>بنمرق على الطريقة عشان تبني بوتات جديدة لحالك.</li>
+          </ul>
+          <p class="take">بتطلع والبوتات شغّالة، وعارف كيف تكمّل.</p>
         </article>
       </div>
     </div>
@@ -448,29 +387,36 @@ footer a:hover{color:var(--ink)}
         </picture>
       </div>
       <div>
-        <h2 id="host-title" class="reveal">مين رح يقدّمها</h2>
+        <h2 id="host-title" class="reveal">نبذة عني</h2>
         <p class="who-name">مروان أبو سخا</p>
         <p class="en latin" lang="en" dir="ltr">Marwan Abu Sakha</p>
-        <p>بشتغل كل يوم مع فريق ذكاء اصطناعي بيساعدني بشغلي، وبشارك اللي بتعلمه مع رواد الأعمال والمدراء. بهاي الجلسة رح أوريك نفس الطريقة اللي أنا بستخدمها، على شركتك إنت.</p>
+        <p><!-- TODO: BIO_COMPANY_LINE — company line skipped; the value was empty. -->قبلها أسست <bdi class="latin" lang="en" dir="ltr">Kitchefy</bdi>، وهلأ بأسس <bdi class="latin" lang="en" dir="ltr">Signal</bdi>. بشتغل كل يوم مع مساعد رئيسي وفريق بوتات مربوطين بأدواتي: تقارير، متابعات، وردود. بهاي الجلسة بنقل نفس الطريقة لشركتك.</p>
+        <div class="privacy">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h3>الخصوصية</h3>
+            <p>ما في حدا ثالث بالجلسة، وكل إشي بتشاركه بضل بيني وبينك. وإذا بدك <bdi class="latin" lang="en" dir="ltr">NDA</bdi>، بنوقّعها قبل ما نبلّش.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- TODO: PROOF_ASSET — section "هيك شكل فريقي أنا" skipped, including its heading. Captions when a file exists: "تقرير بيوصلني لحاله"، "متابعة اللي ما رد"، "ردود جاهزة أراجعها وأوافق". -->
 
   <section class="price-band" aria-labelledby="price-title">
     <div class="wrap price-layout">
       <div>
         <h2 id="price-title">التفاصيل</h2>
-        <p class="amount"><span class="num serif latin" dir="ltr"><script>document.write(OFFER.priceAmount)</script></span><span class="cur"><script>document.write(OFFER.priceCurrency)</script></span></p>
-        <p class="per"><bdi class="latin" dir="ltr"><script>document.write(OFFER.priceUsd)</script></bdi> للشخص</p>
+        <p class="fine">السعر والتفاصيل الكاملة بتوصلك بعد الطلب. وقبل ما تلتزم، بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد فيها إن الجلسة رح تفيدك.</p>
         <div class="price-cta">
           <a class="btn light" href="#request">اطلب الجلسة</a>
-          <p class="fine">بعد الطلب، بتواصل معك خلال 24 ساعة عشان نحجز الوقت ونبعت الدفع.</p>
         </div>
       </div>
       <ul class="facts">
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">واحد لواحد، أونلاين مع مروان</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v"><bdi class="latin" dir="ltr">8</bdi> ساعات</p></div></li>
-        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
+        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v"><bdi class="latin" dir="ltr">8</bdi> ساعات<!-- TODO: SESSION_FORMAT — duration suffix skipped; the value was empty. --></p></div></li>
+        <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></p></div></li>
         <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 1 0-7l1-1a5 5 0 0 1 7 7l-1 1M14 11a5 5 0 0 1 0 7l-1 1a5 5 0 0 1-7-7l1-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">النتيجة</p><p class="v">بوت شغّال على أدواتك</p></div></li>
       </ul>
     </div>
@@ -480,24 +426,40 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <h2 id="faq-title">أسئلة سريعة</h2>
       <details>
+        <summary>بياناتي وحساباتي آمنة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>إنت بتربط حساباتك بإيدك، والبوت ما بيبعت ولا بيعمل إشي مهم بدون موافقتك. بنحط قواعد الأمان والموافقات أول إشي، قبل أي ربط.</p>
+      </details>
+      <details>
+        <summary>شو بصير إذا إشي وقف بعد الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>عندك أسبوعين متابعة معي بعد الجلسة، وبنصلّح سوا.</p>
+      </details>
+      <details>
+        <summary>شو لازم يكون جاهز عندي؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>لابتوب، اشتراك <bdi class="latin" lang="en" dir="ltr">Grok</bdi>، والدخول لحساباتك اللي بدك نربطها.<!-- TODO: GROK_PLAN — plan name skipped; the value was empty. --></p>
+      </details>
+      <details>
+        <summary><span>ليش <bdi class="latin" lang="en" dir="ltr">Grok</bdi>؟</span> <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <p>لأنه الأداة اللي بشتغل عليها كل يوم، وبعرف وين بتنفع ووين حدودها.</p>
+      </details>
+      <details>
         <summary>لازم أكون تقني؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
         <p>لا. بنمشي خطوة بخطوة على أدواتك. ما في كود، وما في مصطلحات معقدة.</p>
       </details>
       <details>
         <summary>شو بختلف عن الورشة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>الورشة بتشرح الطريقة مع مجموعة. هون بنقعد أنا وإنت على شركتك: أدواتك، حساباتك، وشغلك. بتطلع وكل إشي مربوط وشغّال.</p>
+        <p><a href="/grok-workshop">الورشة</a> للفرق الأصغر، وبتشرح الطريقة مع مجموعة. هون بنقعد أنا وإنت على شركتك ومسؤولياتك إنت. إذا بيرجعلك <bdi class="latin" dir="ltr">4</bdi> أشخاص أو أقل، الورشة أنسب إلك.</p>
       </details>
       <details>
         <summary>شو رح يكون جاهز آخر الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>بوت شغّال على أدواتك، وفريق صغير على مهام شركتك، وروتين على الأقل بيمشي. مش شرح وبتبلّش لحالك.</p>
+        <p>مساعد رئيسي مربوط بأدواتك، بوتات لأول حالات اتفقنا عليها، أول مسارات أتمتة شغّالة، وطريقة واضحة تكمّل فيها لحالك.</p>
       </details>
       <details>
         <summary>كم مدة الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>الجلسة <bdi class="latin" dir="ltr">8</bdi> ساعات، واحد لواحد. الوقت بناسبه معك لما نتواصل.</p>
+        <p><bdi class="latin" dir="ltr">8</bdi> ساعات واحد لواحد، على الوقت اللي بناسبك.<!-- TODO: SESSION_FORMAT — format phrase in the duration answer skipped; the value was empty. --></p>
       </details>
       <details>
         <summary>كيف منحدد الوقت والدفع؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-        <p>بتبعت الطلب، وبتواصل معك خلال 24 ساعة عشان نحجز الوقت ونبعتلك الدفع. السعر <script>document.write(offerPriceLine())</script> للشخص.</p>
+        <p>بتعبّي الطلب، وبتوصلك التفاصيل والسعر. بعدها بنعمل مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة نتأكد إن الجلسة رح تفيدك، وإذا مناسبة بنحجز الوقت.</p>
       </details>
       <details>
         <summary>وين الجلسة؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
@@ -509,15 +471,9 @@ footer a:hover{color:var(--ink)}
   <section class="band" id="request" style="padding-top:0" aria-labelledby="request-title">
     <div class="wrap">
       <div class="form-card">
-        <div class="thanks" id="thanks" hidden tabindex="-1">
-          <svg class="draw" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" pathLength="1"/><path d="M16 29l8 8 16-18" pathLength="1"/></svg>
-          <h2>وصلنا طلبك</h2>
-          <p>مروان رح يتواصل معك خلال 24 ساعة عشان نحجز الوقت، ونبعتلك طريقة الدفع.</p>
-          <a class="btn" id="pay-link" hidden>ادفع لتأكيد الجلسة</a>
-        </div>
-        <form name="grok-private" method="POST" action="/grok-private#request" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8" novalidate>
+        <form name="grok-private" method="POST" action="/grok-private/next" data-netlify="true" netlify-honeypot="bot-field" accept-charset="UTF-8" novalidate>
           <h2 id="request-title">اطلب الجلسة</h2>
-          <p class="hint">السعر <script>document.write(offerPriceLine())</script> للشخص. عبّي الطلب، ومروان بيتواصل معك خلال 24 ساعة.</p>
+          <p class="hint">عبّي الطلب، وبعدها بتشوف السعر والتفاصيل. مروان بيتواصل معك خلال <bdi class="latin" dir="ltr">24</bdi> ساعة نحجز مكالمة <bdi class="latin" dir="ltr">30</bdi> دقيقة.</p>
           <input type="hidden" name="form-name" value="grok-private">
           <input type="hidden" name="subject" value="طلب جلسة خاصة — %{formName}">
           <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -535,7 +491,7 @@ footer a:hover{color:var(--ink)}
             <div class="field">
               <label for="phone">تلفونك</label>
               <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx" required maxlength="30">
-              <p class="field-hint">مع رمز الدولة، مثل +966 أو +971 أو +962</p>
+              <p class="field-hint">مع رمز الدولة، مثل <bdi class="latin" dir="ltr">+966</bdi> أو <bdi class="latin" dir="ltr">+971</bdi> أو <bdi class="latin" dir="ltr">+962</bdi></p>
               <p class="field-error" id="phone-error" hidden></p>
             </div>
             <div class="field">
@@ -544,7 +500,28 @@ footer a:hover{color:var(--ink)}
               <p class="field-error" id="company-error" hidden></p>
             </div>
             <div class="field">
-              <label for="automate">شو بدك تأتمت؟</label>
+              <label for="direct-reports">كم شخص بيرجعلك مباشرة؟</label>
+              <select id="direct-reports" name="direct_reports" required>
+                <option value="">اختر</option>
+                <option value="1–4" dir="ltr">1–4</option>
+                <option value="5–8" dir="ltr">5–8</option>
+                <option value="9–15" dir="ltr">9–15</option>
+                <option value="+15" dir="ltr">+15</option>
+              </select>
+              <p class="field-error" id="direct_reports-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="start">إيمتى بدك نبلّش؟</label>
+              <select id="start" name="start" required>
+                <option value="">اختر</option>
+                <option value="هالشهر">هالشهر</option>
+                <option value="الشهر الجاي">الشهر الجاي</option>
+                <option value="لسا بستكشف">لسا بستكشف</option>
+              </select>
+              <p class="field-error" id="start-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="automate">شو أكثر شغل بيتكرر بيومك؟</label>
               <textarea id="automate" name="automate" required maxlength="1000" placeholder="مثلًا: ردود العملاء، تقرير الأسبوع، متابعة اللي ما رد"></textarea>
               <p class="field-error" id="automate-error" hidden></p>
             </div>
@@ -562,16 +539,16 @@ footer a:hover{color:var(--ink)}
     <a href="/bio">الروابط</a>
   </div>
 </footer>
-<div class="sticky" id="sticky">
+<!-- TODO: enquiry number — "اسأل مروان" button skipped; the number value was empty. The bar keeps only "اطلب الجلسة". -->
+<nav class="sticky" id="sticky" aria-label="طلب الجلسة" aria-hidden="true" inert>
   <div class="inner">
-    <b><script>document.write(OFFER.priceAmount + " " + OFFER.priceCurrency)</script></b>
-    <a class="btn light" href="#request">اطلب الجلسة</a>
+    <a class="btn" href="#request" tabindex="-1">اطلب الجلسة</a>
   </div>
-</div>
+</nav>
 <script>
 (function () {
   function revealAll() {
-    var nodes = document.querySelectorAll(".reveal, .pill-done, .outcomes li, .chips li");
+    var nodes = document.querySelectorAll(".reveal, .outcomes li, .chips li");
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].classList.add("in");
       nodes[i].style.opacity = "1";
@@ -585,6 +562,7 @@ footer a:hover{color:var(--ink)}
   try {
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var sticky = document.getElementById("sticky");
+    var stickyLink = sticky && sticky.querySelector("a");
     var heroCta = document.querySelector(".hero-cta");
     var request = document.getElementById("request");
     var heroSeen = true;
@@ -592,7 +570,17 @@ footer a:hover{color:var(--ink)}
     function paintSticky() {
       if (!sticky) return;
       var narrow = window.matchMedia("(max-width: 768px)").matches;
-      sticky.classList.toggle("show", narrow && !heroSeen && !formSeen);
+      var on = narrow && !heroSeen && !formSeen;
+      sticky.classList.toggle("show", on);
+      if (on) {
+        sticky.setAttribute("aria-hidden", "false");
+        sticky.removeAttribute("inert");
+        if (stickyLink) stickyLink.removeAttribute("tabindex");
+      } else {
+        sticky.setAttribute("aria-hidden", "true");
+        sticky.setAttribute("inert", "");
+        if (stickyLink) stickyLink.setAttribute("tabindex", "-1");
+      }
     }
     if (sticky && heroCta && request && "IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
@@ -603,6 +591,12 @@ footer a:hover{color:var(--ink)}
         formSeen = entries[0].isIntersecting;
         paintSticky();
       }).observe(request);
+      if (stickyLink) {
+        stickyLink.addEventListener("click", function () {
+          formSeen = true;
+          paintSticky();
+        });
+      }
       window.addEventListener("resize", paintSticky);
     }
     if (!reduce && "IntersectionObserver" in window) {
@@ -614,7 +608,7 @@ footer a:hover{color:var(--ink)}
           io.unobserve(entry.target);
         });
       }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
-      var nodes = document.querySelectorAll(".reveal, [data-ba]");
+      var nodes = document.querySelectorAll(".reveal");
       for (var n = 0; n < nodes.length; n++) io.observe(nodes[n]);
       var agenda = document.querySelector("[data-agenda]");
       var bar = agenda && agenda.querySelector(".agenda-progress");
@@ -642,17 +636,25 @@ footer a:hover{color:var(--ink)}
   var button = form.querySelector("button[type=submit]");
   var label = button.querySelector(".btn-label");
   var error = document.getElementById("form-error");
-  var thanks = document.getElementById("thanks");
   var messages = {
     name: "اكتب اسمك.",
     email: "الإيميل مو واضح.",
     phone: "حط الرقم مع رمز الدولة، مثل +966.",
     company: "اكتب الشركة أو منصبك.",
-    automate: "احكيلنا شو بدك تأتمت."
+    direct_reports: "اختر كم شخص بيرجعلك مباشرة.",
+    start: "اختر إيمتى بدك نبلّش.",
+    automate: "احكيلنا شو أكثر شغل بيتكرر عندك."
   };
   function phoneOk(value) {
     var compact = String(value || "").replace(/[\s\-()]/g, "");
-    return /^\+[1-9]\d{7,14}$/.test(compact);
+    if (compact.length < 9 || compact.length > 16) return false;
+    if (compact.charAt(0) !== "+") return false;
+    if (compact.charAt(1) < "1" || compact.charAt(1) > "9") return false;
+    for (var i = 2; i < compact.length; i++) {
+      var digit = compact.charAt(i);
+      if (digit < "0" || digit > "9") return false;
+    }
+    return true;
   }
   function applyMessages() {
     var first = null;
@@ -668,7 +670,18 @@ footer a:hover{color:var(--ink)}
       if (bad) {
         field.setAttribute("aria-invalid", "true");
         slot.hidden = false;
-        slot.textContent = messages[key];
+        slot.textContent = "";
+        if (key === "phone") {
+          slot.append("حط الرقم مع رمز الدولة، مثل ");
+          var code = document.createElement("bdi");
+          code.className = "latin";
+          code.dir = "ltr";
+          code.textContent = "+966";
+          slot.append(code);
+          slot.append(".");
+        } else {
+          slot.textContent = messages[key];
+        }
         if (!first) first = field;
       } else {
         field.removeAttribute("aria-invalid");
@@ -678,12 +691,12 @@ footer a:hover{color:var(--ink)}
     }
     return first;
   }
-  function payHref(email) {
-    var url = String(OFFER.paymentUrl || "").trim();
-    if (!url) return "";
-    if (url.indexOf("buy.stripe.com") === -1 || url.indexOf("prefilled_email=") !== -1) return url;
-    return url + (url.indexOf("?") === -1 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(email);
-  }
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    button.disabled = false;
+    label.textContent = "أرسل الطلب";
+    error.hidden = true;
+  });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     error.hidden = true;
@@ -697,17 +710,7 @@ footer a:hover{color:var(--ink)}
       body: new URLSearchParams(new FormData(form)).toString()
     }).then(function (response) {
       if (!response.ok) throw new Error("form");
-      var href = payHref(String(form.elements.email.value || "").trim());
-      var pay = document.getElementById("pay-link");
-      if (href) {
-        pay.href = href;
-        pay.hidden = false;
-      }
-      form.hidden = true;
-      thanks.hidden = false;
-      thanks.focus();
-      var box = document.getElementById("request");
-      window.scrollTo(0, box.getBoundingClientRect().top + window.pageYOffset - 16);
+      window.location.assign("/grok-private/next");
     }).catch(function () {
       button.disabled = false;
       label.textContent = "أرسل الطلب";
