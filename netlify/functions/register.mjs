@@ -111,7 +111,8 @@ export default async function handler(request) {
     email: body.email,
     role: body.role,
     phone: body.phone,
-    city: body.city
+    city: body.city,
+    country: body.country
   };
   if (!entry.sessionId || !String(entry.name || "").trim() || !String(entry.email || "").trim()) {
     return reply({ error: "fields" }, 400);
