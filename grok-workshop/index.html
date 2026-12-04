@@ -228,20 +228,27 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 #book{scroll-margin-top:76px;padding:0 0 8px}
 #book h2{font-size:22px;line-height:1.35;margin:0 0 10px;font-weight:700}
 #book .form-card{margin-inline:auto;max-width:520px}
-#book .facts{grid-template-columns:1fr;gap:8px 12px;margin:0}
-#book .fact{grid-template-columns:22px 1fr;gap:8px}
-#book .fact .icon{width:18px;height:18px;margin-top:1px}
-#book .fact .k{color:var(--muted);font-size:12px}
-#book .fact .v{font-size:15px;font-weight:600;line-height:1.45}
+html[lang="ar"] #book .en,html[lang="en"] #book .ar{display:none!important}
+html[lang="en"] #book .form-card{direction:ltr}
+#book .offer-head{display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:10px 12px;margin:0 0 12px}
+#book .offer-head h2{margin:0}
+#book .offer-price{margin:0}
+#book .offer-usd{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:26px;line-height:1;color:#7A5A08;white-space:nowrap;text-shadow:0 0 10px rgba(184,134,11,.4);animation:offerGlow 2.8s ease-in-out infinite}
+@keyframes offerGlow{0%,100%{text-shadow:0 0 8px rgba(184,134,11,.28)}50%{text-shadow:0 0 16px rgba(184,134,11,.7),0 0 28px rgba(184,134,11,.32)}}
+#book .offer-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#book .offer-list li{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:500;line-height:1.45}
+#book .offer-list .icon{width:18px;height:18px;margin-top:3px;color:var(--amber)}
 #book .book-rule{border:0;border-top:1px solid var(--line);margin:12px 0 14px}
-@media (min-width:700px){
-  #book .facts{grid-template-columns:1fr 1fr}
-  #book .fact-time{grid-column:1 / -1}
-}
 #book .pick{margin:0;padding:0;border:0;min-inline-size:0}
 #book .pick legend{padding:0}
 #book .pick-list{display:grid;gap:8px}
-#book .pick-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px}
+#book .pick-opt{display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px}
+#book .pick-opt input{margin-top:2px}
+#book .pick-copy{display:grid;gap:2px;min-width:0;flex:1}
+#book .pick-top{display:flex;align-items:center;gap:10px}
+#book .pick-date{flex:1;line-height:1.35}
+#book .pick-time{display:grid;gap:1px;color:var(--muted);font-size:13px;font-weight:400;line-height:1.35}
+#book .pick-device{width:22px;height:22px;flex:none;color:var(--ink2)}
 #book .pick-opt:has(input:checked){border-color:var(--ink);background:#fff;font-weight:500}
 #book .pick-opt input{width:18px;height:18px;margin:0;padding:0;border:0;border-radius:0;background:transparent;accent-color:var(--ink);flex:none}
 #book .fx{margin:10px 0 0}
@@ -302,6 +309,7 @@ footer a:hover{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  #book .offer-usd{animation:none;text-shadow:0 0 12px rgba(184,134,11,.45)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .link{stroke-dashoffset:0}
   .task,.check{display:none}
@@ -346,6 +354,13 @@ footer a:hover{color:var(--ink)}
 @media (max-width:900px){.tk-grid{grid-template-columns:1fr}.tk-book{width:min(100%,340px)}}
 @media (prefers-reduced-motion:reduce){.tk-page.in-next,.tk-page.in-prev{animation:none!important}}
 </style>
+<script>
+(function () {
+  try {
+    if (new URLSearchParams(location.search).get("lang") === "en") document.documentElement.lang = "en";
+  } catch (err) {}
+})();
+</script>
 <!-- Boosthis speed and error monitor -->
 <script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
 </head>
@@ -591,72 +606,86 @@ footer a:hover{color:var(--ink)}
   <section id="book" aria-labelledby="price-title">
     <div class="wrap">
       <div class="form-card">
-        <h2 id="price-title">التفاصيل</h2>
-        <ul class="facts">
-          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">التاريخ</p><p class="v">18 و19 ديسمبر 2026</p></div></li>
-          <li class="fact fact-time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الوقت</p><p class="v"><span class="times"><span><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً بتوقيت عمّان والرياض</span><span> • <bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً بتوقيت دبي</span></span></p></div></li>
-          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 19c.8-3 3-4.5 7-4.5S18.2 16 19 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الشكل</p><p class="v">أونلاين، مباشرة مع مروان</p></div></li>
-          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">المدة</p><p class="v">يومين، ساعتين كل يوم</p></div></li>
-          <li class="fact"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="13" r="1" fill="currentColor"/><circle cx="14" cy="13" r="1" fill="currentColor"/><path d="M9 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><p class="k">الأداة</p><p class="v"><bdi class="latin" dir="ltr">Grok Bot</bdi></p></div></li>
+        <div class="offer-head">
+          <h2 id="price-title"><span class="ar">الورشة</span><span class="en">Workshop</span></h2>
+          <p class="offer-price"><bdi class="offer-usd latin" id="offer-usd" dir="ltr">$212.39</bdi></p>
+        </div>
+        <ul class="offer-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ar">مساعدك وفريقك، شغالين وياك</span><span class="en">Your assistant and team, up and running</span></span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ar">بتأتمت شغل حقيقي</span><span class="en">A real workflow, automated</span></span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ar">روتينات بتشتغل بالموعد</span><span class="en">Routines that run on schedule</span></span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="ar">دليل الإعداد، تكمّل لحالك</span><span class="en">The setup toolkit to keep going</span></span></li>
         </ul>
         <hr class="book-rule">
         <div class="thanks" id="book-thanks" hidden tabindex="-1">
-          <h2>تم تسجيلك على قائمة الانتظار</h2>
-          <p>اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</p>
+          <h2><span class="ar">تم تسجيلك على قائمة الانتظار</span><span class="en">You're on the waitlist</span></h2>
+          <p><span class="ar">اسمك على القائمة. بنبعتلك إيميل أول ما ينفتح تاريخ الجلسة الجاية.</span><span class="en">You're on the list. We'll email you when the next session date opens.</span></p>
         </div>
         <form id="book-form" method="post" action="#book" accept-charset="UTF-8" novalidate>
-          <h2 id="book-title">احجز مقعدك</h2>
-          <p class="hint">كل الحقول مطلوبة.</p>
+          <h2 id="book-title"><span class="ar">احجز مقعدك</span><span class="en">Reserve your seat</span></h2>
+          <p class="hint"><span class="ar">كل الحقول مطلوبة.</span><span class="en">All fields are required.</span></p>
           <p hidden><label>لا تعبّي هاد الحقل <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="city" id="book-city" value="">
           <div class="fields">
             <div class="field">
-              <label for="book-name">الاسم</label>
+              <label for="book-name"><span class="ar">الاسم</span><span class="en">Name</span></label>
               <input id="book-name" name="name" type="text" autocomplete="name" required maxlength="120">
               <p class="field-error" id="book-name-error" hidden></p>
             </div>
             <fieldset class="field pick" id="book-session-field">
-              <legend>الجلسة</legend>
+              <legend><span class="ar">الجلسة</span><span class="en">Session</span></legend>
               <div class="pick-list" id="book-sessions" role="radiogroup" aria-label="الجلسة">
                 <label class="pick-opt">
                   <input type="radio" name="session" value="2026-12-18" checked required>
-                  <span>18 و19 ديسمبر 2026</span>
+                  <span class="pick-copy">
+                    <span class="pick-top">
+                      <span class="pick-date"><span class="ar">18 و19 ديسمبر 2026</span><span class="en">18 &amp; 19 December 2026</span></span>
+                      <svg class="pick-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 16.5h18l-1.1 2.1a1 1 0 0 1-.9.5H5a1 1 0 0 1-.9-.5L3 16.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="pick-time">
+                      <span class="ar"><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً عمّان/الرياض</span>
+                      <span class="ar"><bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً دبي</span>
+                      <span class="en">6:00–8:00 PM Amman/Riyadh</span>
+                      <span class="en">7:00–9:00 PM Dubai</span>
+                    </span>
+                  </span>
                 </label>
                 <label class="pick-opt">
                   <input type="radio" name="session" value="waitlist">
-                  <span>قائمة الانتظار للجلسات القادمة</span>
+                  <span class="pick-copy"><span class="pick-top"><span class="pick-date"><span class="ar">قائمة الانتظار للجلسات القادمة</span><span class="en">Waitlist for upcoming sessions</span></span><svg class="pick-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 16.5h18l-1.1 2.1a1 1 0 0 1-.9.5H5a1 1 0 0 1-.9-.5L3 16.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
                 </label>
               </div>
               <p class="field-error" id="book-session-error" hidden></p>
             </fieldset>
             <div class="field">
-              <label for="book-city">المدينة</label>
-              <input id="book-city" name="city" type="text" autocomplete="address-level2" required maxlength="80">
-              <p class="field-error" id="book-city-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="book-email">الإيميل</label>
+              <label for="book-email"><span class="ar">الإيميل</span><span class="en">Email</span></label>
               <input id="book-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required maxlength="160" spellcheck="false">
               <p class="field-error" id="book-email-error" hidden></p>
             </div>
             <div class="field">
-              <label for="book-phone">رقم الواتساب</label>
+              <label for="book-phone"><span class="ar">رقم الواتساب</span><span class="en">WhatsApp number</span></label>
               <input id="book-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="+966 5x xxx xxxx" required maxlength="30">
               <p class="field-error" id="book-phone-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="book-country"><span class="ar">الدولة</span><span class="en">Country</span></label>
+              <input id="book-country" name="country" type="text" autocomplete="country-name" required maxlength="80">
+              <p class="field-error" id="book-country-error" hidden></p>
             </div>
           </div>
           <p class="form-error" id="book-error" hidden role="alert"></p>
           <div class="pay-line">
             <button class="btn full" type="submit" id="book-pay">
-              <span class="btn-label" data-pay>ادفع <bdi class="money" id="price-num" dir="ltr">780</bdi> <span class="money-label">درهم</span></span>
-              <span class="btn-label" data-wait hidden>سجّلني على القائمة</span>
-              <span class="btn-busy" data-loading hidden><svg class="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>لحظة…</span>
+              <span class="btn-label" data-pay><span class="ar">ادفع</span><span class="en">Pay</span> <bdi class="money" id="price-num" dir="ltr">780</bdi> <span class="money-label">درهم</span></span>
+              <span class="btn-label" data-wait hidden><span class="ar">سجّلني على القائمة</span><span class="en">Join the waitlist</span></span>
+              <span class="btn-busy" data-loading hidden><svg class="btn-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ar">لحظة…</span><span class="en">One moment…</span></span>
             </button>
             <div class="fx">
-              <label for="currency">العملة</label>
+              <label for="currency"><span class="ar">العملة</span><span class="en">Currency</span></label>
               <select id="currency"></select>
             </div>
             <p class="fx-note" id="fx-note"></p>
-            <p class="hint" id="book-note">المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.</p>
+            <p class="hint" id="book-note" hidden></p>
           </div>
         </form>
       </div>
@@ -784,29 +813,40 @@ footer a:hover{color:var(--ink)}
     var select = document.getElementById("currency");
     var note = document.getElementById("fx-note");
     var i;
-    if (note && rates.note) note.textContent = rates.note;
+    if (note && rates.note) note.textContent = document.documentElement.lang === "en" ? "Approximate price." : rates.note;
     function find(code) {
       for (i = 0; i < rates.currencies.length; i++) {
         if (rates.currencies[i].code === code) return rates.currencies[i];
       }
       return null;
     }
+    var english = document.documentElement.lang === "en";
     for (i = 0; i < rates.currencies.length; i++) {
       var option = document.createElement("option");
       option.value = rates.currencies[i].code;
-      option.textContent = rates.currencies[i].name;
+      option.textContent = english ? rates.currencies[i].code : rates.currencies[i].name;
       select.appendChild(option);
+    }
+    function formatAmount(amount, item) {
+      var text = (amount * item.perAed).toFixed(item.decimals);
+      if (item.decimals > 0) text = text.replace(/0+$/, "").replace(/\.$/, "");
+      return text;
+    }
+    function renderUsd() {
+      var el = document.getElementById("offer-usd");
+      var usd = find("USD");
+      if (el && usd) el.textContent = "$" + formatAmount(rates.amount, usd);
     }
     function render(code) {
       var item = find(code) || find(rates.base) || rates.currencies[0];
-      var text = (rates.amount * item.perAed).toFixed(item.decimals);
-      if (item.decimals > 0) text = text.replace(/0+$/, "").replace(/\.$/, "");
+      var text = formatAmount(rates.amount, item);
       var amounts = document.querySelectorAll(".money");
       var labels = document.querySelectorAll(".money-label");
       var n;
       for (n = 0; n < amounts.length; n++) amounts[n].textContent = text;
-      for (n = 0; n < labels.length; n++) labels[n].textContent = item.label;
+      for (n = 0; n < labels.length; n++) labels[n].textContent = document.documentElement.lang === "en" ? item.code : item.label;
       select.value = item.code;
+      renderUsd();
     }
     select.addEventListener("change", function () {
       writeSaved(select.value);
@@ -881,6 +921,7 @@ footer a:hover{color:var(--ink)}
   load(1);
 })();
 </script>
+<script src="/grok-workshop/dial-codes.js"></script>
 <script>
 (function () {
   var form = document.getElementById("book-form");
@@ -908,18 +949,59 @@ footer a:hover{color:var(--ink)}
     return picked ? picked.value : "";
   }
 
+  function t(ar, en) {
+    return document.documentElement.lang === "en" ? en : ar;
+  }
+
+  function spanText(cls, text) {
+    var node = document.createElement("span");
+    node.className = cls;
+    node.textContent = text;
+    return node;
+  }
+
+  function laptopIcon() {
+    var holder = document.createElement("div");
+    holder.innerHTML = '<svg class="pick-device" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 16.5h18l-1.1 2.1a1 1 0 0 1-.9.5H5a1 1 0 0 1-.9-.5L3 16.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    return holder.firstChild;
+  }
+
   function sessionOption(id, label) {
     var wrap = document.createElement("label");
     var input = document.createElement("input");
-    var text = document.createElement("span");
+    var copy = document.createElement("span");
+    var date = document.createElement("span");
+    var waitlist = id === "waitlist";
     wrap.className = "pick-opt";
     input.type = "radio";
     input.name = "session";
     input.value = id;
     input.required = true;
-    text.textContent = label;
+    var top = document.createElement("span");
+    copy.className = "pick-copy";
+    top.className = "pick-top";
+    date.className = "pick-date";
+    if (waitlist) {
+      date.appendChild(spanText("ar", "قائمة الانتظار للجلسات القادمة"));
+      date.appendChild(spanText("en", "Waitlist for upcoming sessions"));
+    } else if (id === "2026-12-18") {
+      date.appendChild(spanText("ar", label || "18 و19 ديسمبر 2026"));
+      date.appendChild(spanText("en", "18 & 19 December 2026"));
+    } else {
+      date.appendChild(spanText("ar", label || id));
+      date.appendChild(spanText("en", label || id));
+    }
+    top.appendChild(date);
+    top.appendChild(laptopIcon());
+    copy.appendChild(top);
+    if (!waitlist) {
+      var time = document.createElement("span");
+      time.className = "pick-time";
+      time.innerHTML = '<span class="ar"><bdi class="latin" dir="ltr">6:00–8:00</bdi> مساءً عمّان/الرياض</span><span class="ar"><bdi class="latin" dir="ltr">7:00–9:00</bdi> مساءً دبي</span><span class="en">6:00–8:00 PM Amman/Riyadh</span><span class="en">7:00–9:00 PM Dubai</span>';
+      copy.appendChild(time);
+    }
     wrap.appendChild(input);
-    wrap.appendChild(text);
+    wrap.appendChild(copy);
     return wrap;
   }
 
@@ -929,10 +1011,15 @@ footer a:hover{color:var(--ink)}
       payLabel.hidden = waitlist;
       waitLabel.hidden = !waitlist;
     }
+    if (sessionsBox) sessionsBox.setAttribute("aria-label", t("الجلسة", "Session"));
     if (note) {
-      note.textContent = waitlist
-        ? "بنراسلك أول ما ينفتح تاريخ جديد."
-        : "المقعد بيضل محجوز لمدة يومين لحين إتمام الدفع.";
+      if (waitlist) {
+        note.hidden = false;
+        note.textContent = t("بنراسلك أول ما ينفتح تاريخ جديد.", "We'll message you when a new date opens.");
+      } else {
+        note.hidden = true;
+        note.textContent = "";
+      }
     }
   }
 
@@ -967,13 +1054,45 @@ footer a:hover{color:var(--ink)}
   sessionsBox.addEventListener("change", applyMode);
   applyMode();
 
-  var messages = {
-    name: "اكتب اسمك",
-    session: "اختار الجلسة",
-    city: "اكتب مدينتك",
-    email: "اكتب إيميل صحيح",
-    phone: "اكتب رقم الواتساب"
-  };
+  var phoneInput = document.getElementById("book-phone");
+  var countryInput = document.getElementById("book-country");
+  var lastDial = "";
+  var autoCountry = "";
+  var countryEdited = false;
+  function syncCountry() {
+    var dial = window.workshopDial;
+    if (!phoneInput || !countryInput || !dial) return;
+    var code = dial.dialCodeFromPhone(phoneInput.value);
+    var name = code ? dial.countryFromPhone(phoneInput.value, document.documentElement.lang === "en" ? "en" : "ar") : "";
+    if (code !== lastDial) {
+      lastDial = code;
+      countryEdited = false;
+    }
+    if (countryEdited) return;
+    countryInput.value = name;
+    autoCountry = name;
+  }
+  if (countryInput) {
+    countryInput.addEventListener("input", function () {
+      countryEdited = countryInput.value !== autoCountry;
+    });
+  }
+  if (phoneInput) {
+    phoneInput.addEventListener("input", syncCountry);
+    phoneInput.addEventListener("change", syncCountry);
+    syncCountry();
+  }
+
+  function msg(key) {
+    var copy = {
+      name: ["اكتب اسمك", "Enter your name"],
+      session: ["اختار الجلسة", "Choose a session"],
+      email: ["اكتب إيميل صحيح", "Enter a valid email"],
+      phone: ["اكتب رقم الواتساب", "Enter your WhatsApp number"],
+      country: ["اكتب دولتك", "Enter your country"]
+    };
+    return t(copy[key][0], copy[key][1]);
+  }
 
   function mark(el, slot, bad, text) {
     if (!el || !slot) return;
@@ -991,20 +1110,20 @@ footer a:hover{color:var(--ink)}
   function applyMessages() {
     var first = null;
     var name = form.elements.name;
-    var city = form.elements.city;
     var email = form.elements.email;
     var phone = form.elements.phone;
+    var country = form.elements.country;
     var sessionBad = !selectedSession();
-    mark(name, document.getElementById("book-name-error"), !String(name.value || "").trim(), messages.name);
-    mark(sessionField, document.getElementById("book-session-error"), sessionBad, messages.session);
-    mark(city, document.getElementById("book-city-error"), !String(city.value || "").trim(), messages.city);
-    mark(email, document.getElementById("book-email-error"), !String(email.value || "").trim() || email.validity.typeMismatch, messages.email);
-    mark(phone, document.getElementById("book-phone-error"), !String(phone.value || "").trim(), messages.phone);
+    mark(name, document.getElementById("book-name-error"), !String(name.value || "").trim(), msg("name"));
+    mark(sessionField, document.getElementById("book-session-error"), sessionBad, msg("session"));
+    mark(email, document.getElementById("book-email-error"), !String(email.value || "").trim() || email.validity.typeMismatch, msg("email"));
+    mark(phone, document.getElementById("book-phone-error"), !String(phone.value || "").trim(), msg("phone"));
+    mark(country, document.getElementById("book-country-error"), !country || !String(country.value || "").trim(), msg("country"));
     if (!String(name.value || "").trim()) first = name;
     else if (sessionBad) first = form.querySelector('input[name="session"]');
-    else if (!String(city.value || "").trim()) first = city;
     else if (!String(email.value || "").trim() || email.validity.typeMismatch) first = email;
     else if (!String(phone.value || "").trim()) first = phone;
+    else if (!country || !String(country.value || "").trim()) first = country;
     return first;
   }
 
@@ -1055,7 +1174,8 @@ footer a:hover{color:var(--ink)}
     data.set("email", form.elements.email.value);
     data.set("role", "");
     data.set("phone", form.elements.phone.value);
-    data.set("city", form.elements.city.value);
+    data.set("city", form.elements.city ? form.elements.city.value : "");
+    data.set("country", form.elements.country ? form.elements.country.value : "");
     if (src) data.set("src", src);
     return data.toString();
   }
@@ -1090,7 +1210,8 @@ footer a:hover{color:var(--ink)}
       email: form.elements.email.value,
       role: "",
       phone: form.elements.phone.value,
-      city: form.elements.city.value
+      city: form.elements.city ? form.elements.city.value : "",
+      country: form.elements.country ? form.elements.country.value : ""
     };
     if (src) payload.src = src;
     var formBody = netlifyBody(src);

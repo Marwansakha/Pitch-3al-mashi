@@ -134,6 +134,7 @@ export function book(sessions, bookings, entry) {
     role: String(entry.role || "").trim(),
     phone: String(entry.phone || "").trim(),
     city: String(entry.city || "").trim(),
+    country: String(entry.country || "").trim(),
     at: entry.at || new Date().toISOString()
   };
   if (entry.sessionId === "waitlist") {
