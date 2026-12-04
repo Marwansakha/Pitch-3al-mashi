@@ -78,6 +78,26 @@ export function cleanRef(referrer) {
   return out.slice(0, 200);
 }
 
+const VISIT_SOURCES = {
+  tiktok: "tiktok",
+  bio: "instagram-bio",
+  instagram: "instagram-bio",
+  "instagram-bio": "instagram-bio",
+  "direct/original": "direct/original"
+};
+
+export function visitSource(value) {
+  const key = String(value || "").trim().toLowerCase();
+  return VISIT_SOURCES[key] || "";
+}
+
+export function sourceFromSearch(search) {
+  const raw = String(search || "").trim().replace(/^\?/, "");
+  if (!raw) return "";
+  const params = new URLSearchParams(raw);
+  return visitSource(params.get("src")) || visitSource(params.get("utm_source")) || "";
+}
+
 export function areaFromPath(path, host) {
   if (bareHost(host) === "rates.marwandoesai.com") return "rates";
   const clean = (cleanPath(path) || "/").toLowerCase();
@@ -139,6 +159,7 @@ function normalizeEvent(input, ctx) {
   const ref = cleanRef(input.ref);
   if (ref) event.ref = ref;
   if (input.lang === "ar" || input.lang === "en") event.lang = input.lang;
+  if (event.area === "workshop") event.src = visitSource(input.src) || "direct/original";
   if (input.t === "click") {
     const label = clipLabel(input.label);
     if (!label) return null;

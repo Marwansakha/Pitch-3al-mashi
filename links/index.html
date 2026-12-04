@@ -319,7 +319,7 @@ footer a:hover{color:var(--ink)}
         <span class="en">Join the Grok Bot workshop to build your first team of AI agent partners</span>
       </p>
     </div>
-    <a class="btn" href="/grok-workshop/"><span class="ar">سجّل بالورشة</span><span class="en">Register</span></a>
+    <a class="btn" href="/grok-workshop?src=bio"><span class="ar">سجّل بالورشة</span><span class="en">Register</span></a>
   </article>
 
   <form class="search" id="searchForm" role="search">
@@ -431,19 +431,33 @@ footer a:hover{color:var(--ink)}
   }
   function workshopHref(v) {
     var raw = v && v.workshopUrl != null ? String(v.workshopUrl).trim() : "";
-    if (raw.charAt(0) === "/" && raw.indexOf("//") !== 0 && raw.indexOf("\\") === -1 && raw.indexOf(" ") === -1) return raw;
+    if (raw.charAt(0) === "/" && raw.indexOf("//") !== 0 && raw.indexOf("\\") === -1 && raw.indexOf(" ") === -1) return withBioSrc(raw);
     if (raw) {
       var abs = safeHttp(raw);
       if (abs) {
         try {
           var parsed = new URL(abs);
-          if (parsed.origin === location.origin) return parsed.pathname + parsed.search + parsed.hash;
+          if (parsed.origin === location.origin) return withBioSrc(parsed.pathname + parsed.search + parsed.hash);
           return parsed.href;
         } catch (e) {}
       }
     }
-    if (isGrokEntry(v)) return "/grok-workshop";
+    if (isGrokEntry(v)) return withBioSrc("/grok-workshop");
     return "";
+  }
+  function withBioSrc(href) {
+    if (!href || typeof href !== "string") return href || "";
+    var hash = "";
+    var path = href;
+    var hashAt = path.indexOf("#");
+    if (hashAt !== -1) { hash = path.slice(hashAt); path = path.slice(0, hashAt); }
+    var q = path.indexOf("?");
+    var pathname = q === -1 ? path : path.slice(0, q);
+    var search = q === -1 ? "" : path.slice(q + 1);
+    var clean = pathname.length > 1 && pathname.charAt(pathname.length - 1) === "/" ? pathname.slice(0, -1) : pathname;
+    if (clean !== "/grok-workshop" && clean.indexOf("/grok-workshop/") !== 0) return href;
+    if (/(?:^|&)src=/.test(search)) return href;
+    return path + (search ? "&" : "?") + "src=bio" + hash;
   }
   function workshopAnchor(href, className) {
     var a = document.createElement("a");

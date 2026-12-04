@@ -26,6 +26,8 @@ export function buildClick(input, country, now) {
     source: source,
     at: now || new Date().toISOString()
   };
+  const visit = String(input && input.visit || "").trim();
+  if (visit === "tiktok" || visit === "instagram-bio" || visit === "direct/original") row.visit = visit;
   const code = String(country || "").trim();
   if (code) row.country = code.slice(0, 80);
   return { row: row };
