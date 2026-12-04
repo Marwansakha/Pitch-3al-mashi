@@ -55,6 +55,8 @@ assert.equal(areaFromPath("/rates/c7", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/", "rates.marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/mm", "rates.marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/c7", "rates.marwandoesai.com"), "rates");
+assert.equal(areaFromPath("/meet", "marwandoesai.com"), "meet");
+assert.equal(areaFromPath("/meet/", "marwandoesai.com"), "meet");
 assert.equal(areaFromPath("/somewhere", "marwandoesai.com"), "other");
 
 assert.equal(cleanPath("/thanks?email=test@example.com"), "/thanks");
@@ -222,7 +224,8 @@ for (const file of [
   "rates/index.html",
   "rates/mm/index.html",
   "rates/c7/index.html",
-  "rates/build.mjs"
+  "rates/build.mjs",
+  "meet/index.html"
 ]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   assert.equal(html.split(tag).length - 1, 1, file);

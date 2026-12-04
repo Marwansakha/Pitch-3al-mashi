@@ -9,9 +9,9 @@ const WEEK_WINDOWS = {
   Sat: [[12, 0, 18, 0]]
 };
 
-export function riyadhParts(date) {
+export function zoneParts(date, timeZone) {
   const fmt = new Intl.DateTimeFormat("en-US", {
-    timeZone: RIYADH,
+    timeZone: timeZone || RIYADH,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -32,8 +32,19 @@ export function riyadhParts(date) {
   };
 }
 
-export function zonedTimeToUtc(year, month, day, hour, minute) {
-  return new Date(Date.UTC(year, month - 1, day, hour - 3, minute, 0, 0));
+export function riyadhParts(date) {
+  return zoneParts(date, RIYADH);
+}
+
+const OFFSET_HOURS = {
+  "Asia/Riyadh": 3,
+  "Asia/Dubai": 4
+};
+
+export function zonedTimeToUtc(year, month, day, hour, minute, timeZone) {
+  const offset = OFFSET_HOURS[timeZone || RIYADH];
+  if (offset == null) throw new Error("timezone");
+  return new Date(Date.UTC(year, month - 1, day, hour - offset, minute, 0, 0));
 }
 
 export function isoDate(parts) {
@@ -42,32 +53,34 @@ export function isoDate(parts) {
   return parts.year + "-" + month + "-" + day;
 }
 
-function addRiyadhDays(parts, days) {
-  const noon = zonedTimeToUtc(parts.year, parts.month, parts.day, 12, 0);
+function addZoneDays(parts, days, timeZone) {
+  const noon = zonedTimeToUtc(parts.year, parts.month, parts.day, 12, 0, timeZone);
   noon.setUTCDate(noon.getUTCDate() + days);
-  return riyadhParts(noon);
+  return zoneParts(noon, timeZone);
 }
 
-export function slotsForDay(year, month, day, weekday) {
-  const windows = WEEK_WINDOWS[weekday] || [];
+function nextCivilDay(parts) {
+  const utc = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1));
+  return { year: utc.getUTCFullYear(), month: utc.getUTCMonth() + 1, day: utc.getUTCDate() };
+}
+
+export function slotsForDay(year, month, day, weekday, options) {
+  const opts = options || {};
+  const windows = (opts.windows || WEEK_WINDOWS)[weekday] || [];
+  const duration = opts.durationMinutes || 30;
+  const step = opts.stepMinutes || duration;
+  const timeZone = opts.timeZone || RIYADH;
   const slots = [];
   for (const window of windows) {
-    let hour = window[0];
-    let minute = window[1];
-    const endHour = window[2];
-    const endMinute = window[3];
-    while (hour < endHour || (hour === endHour && minute < endMinute)) {
-      const start = zonedTimeToUtc(year, month, day, hour, minute);
-      let nextHour = hour;
-      let nextMinute = minute + 30;
-      if (nextMinute >= 60) {
-        nextHour += 1;
-        nextMinute -= 60;
-      }
-      const end = zonedTimeToUtc(year, month, day, nextHour, nextMinute);
+    const startMin = window[0] * 60 + window[1];
+    const endMin = window[2] * 60 + window[3];
+    for (let cursor = startMin; cursor + duration <= endMin; cursor += step) {
+      const hour = Math.floor(cursor / 60);
+      const minute = cursor % 60;
+      const start = zonedTimeToUtc(year, month, day, hour, minute, timeZone);
+      const endCursor = cursor + duration;
+      const end = zonedTimeToUtc(year, month, day, Math.floor(endCursor / 60), endCursor % 60, timeZone);
       slots.push({ start, end });
-      hour = nextHour;
-      minute = nextMinute;
     }
   }
   return slots;
@@ -86,7 +99,17 @@ export function isFlightText(value) {
   return false;
 }
 
-export function blockForEvent(event) {
+export function blockForEvent(event, timeZone) {
+  const zone = timeZone || RIYADH;
+  if (event && event.allDay && event.date) {
+    const endParts = event.endDate && (event.endDate.year !== event.date.year || event.endDate.month !== event.date.month || event.endDate.day !== event.date.day)
+      ? event.endDate
+      : nextCivilDay(event.date);
+    return {
+      start: zonedTimeToUtc(event.date.year, event.date.month, event.date.day, 0, 0, zone),
+      end: zonedTimeToUtc(endParts.year, endParts.month, endParts.day, 0, 0, zone)
+    };
+  }
   const text = (event.summary || "") + "\n" + (event.description || "");
   const start = new Date(event.start);
   const end = new Date(event.end || event.start);
@@ -132,36 +155,63 @@ export function hiddenStartIsos(dateKey, slots) {
   return chosen.map((index) => slots[index].start.toISOString()).sort();
 }
 
-function clock(date) {
-  const parts = riyadhParts(date);
+function clock(date, timeZone) {
+  const parts = zoneParts(date, timeZone);
   return String(parts.hour).padStart(2, "0") + ":" + String(parts.minute).padStart(2, "0");
 }
 
-function arabicDayLabel(date) {
+function arabicDayLabel(date, timeZone) {
   return new Intl.DateTimeFormat("ar", {
-    timeZone: RIYADH,
+    timeZone: timeZone || RIYADH,
     weekday: "long",
     day: "numeric",
     month: "long"
   }).format(date);
 }
 
-export function buildSchedule({ now, busy = [], bookedStarts = [], dayCount = 14 }) {
+export function buildSchedule({
+  now,
+  busy = [],
+  bookedStarts = [],
+  bookedRanges = [],
+  dayCount = 14,
+  timeZone = RIYADH,
+  windows = WEEK_WINDOWS,
+  durationMinutes = 30,
+  stepMinutes,
+  noticeMs = 0,
+  horizonMs = null,
+  hideRandom = true
+} = {}) {
   const booked = new Set(bookedStarts);
-  const blocks = busy.map(blockForEvent);
-  const origin = riyadhParts(now);
+  const ranges = bookedRanges.map((range) => ({
+    start: new Date(range.start),
+    end: new Date(range.end)
+  }));
+  const blocks = busy.map((event) => blockForEvent(event, timeZone));
+  const origin = zoneParts(now, timeZone);
+  const earliest = now.getTime() + noticeMs;
+  const latest = horizonMs == null ? null : now.getTime() + horizonMs;
   const days = [];
   for (let offset = 0; offset < dayCount; offset++) {
-    const parts = addRiyadhDays(origin, offset);
-    const midday = zonedTimeToUtc(parts.year, parts.month, parts.day, 12, 0);
-    const weekday = riyadhParts(midday).weekday;
-    const base = slotsForDay(parts.year, parts.month, parts.day, weekday);
+    const parts = addZoneDays(origin, offset, timeZone);
+    const midday = zonedTimeToUtc(parts.year, parts.month, parts.day, 12, 0, timeZone);
+    const weekday = zoneParts(midday, timeZone).weekday;
+    const base = slotsForDay(parts.year, parts.month, parts.day, weekday, {
+      windows,
+      durationMinutes,
+      stepMinutes: stepMinutes || durationMinutes,
+      timeZone
+    });
     const dateKey = isoDate(parts);
-    const hidden = new Set(hiddenStartIsos(dateKey, base));
+    const hidden = hideRandom ? new Set(hiddenStartIsos(dateKey, base)) : new Set();
     const open = base.filter((slot) => {
       const startIso = slot.start.toISOString();
-      if (slot.start.getTime() <= now.getTime()) return false;
+      const tooSoon = noticeMs > 0 ? slot.start.getTime() < earliest : slot.start.getTime() <= now.getTime();
+      if (tooSoon) return false;
+      if (latest != null && slot.start.getTime() > latest) return false;
       if (booked.has(startIso)) return false;
+      if (ranges.some((range) => overlaps(slot.start, slot.end, range.start, range.end))) return false;
       if (blocks.some((block) => overlaps(slot.start, slot.end, block.start, block.end))) return false;
       if (hidden.has(startIso)) return false;
       return true;
@@ -169,13 +219,18 @@ export function buildSchedule({ now, busy = [], bookedStarts = [], dayCount = 14
     if (!open.length) continue;
     days.push({
       date: dateKey,
-      label: arabicDayLabel(midday),
-      slots: open.map((slot) => ({
-        start: slot.start.toISOString(),
-        end: slot.end.toISOString(),
-        riyadh: clock(slot.start),
-        riyadhEnd: clock(slot.end)
-      }))
+      label: arabicDayLabel(midday, timeZone),
+      slots: open.map((slot) => {
+        const row = {
+          start: slot.start.toISOString(),
+          end: slot.end.toISOString()
+        };
+        if (timeZone === RIYADH) {
+          row.riyadh = clock(slot.start, timeZone);
+          row.riyadhEnd = clock(slot.end, timeZone);
+        }
+        return row;
+      })
     });
   }
   return days;

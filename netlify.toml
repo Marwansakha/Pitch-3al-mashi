@@ -165,6 +165,14 @@
   status = 200
   force = true
 
+# /meet is a standalone booking link. Force the bare path so it returns
+# the page, same as /meet/. It is not linked from the site nav.
+[[redirects]]
+  from = "/meet"
+  to = "/meet/index.html"
+  status = 200
+  force = true
+
 # The rate-card source is not part of the site. /rates and /rates/* stay
 # noindex, including every private per-brand page.
 [[redirects]]
@@ -261,5 +269,21 @@
 
 [[headers]]
   for = "/grok-private/next/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# /meet is an unlisted booking link. Keep it out of search results.
+[[headers]]
+  for = "/meet"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/meet/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/meet/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
