@@ -130,6 +130,8 @@ expectServe("/grok-workshop/thanks", "grok-workshop/thanks/index.html");
 expectServe("/grok-workshop/thanks/", "grok-workshop/thanks/index.html");
 expectServe("/grok-workshop/register", "grok-workshop/register/index.html");
 expectServe("/grok-workshop/register/", "grok-workshop/register/index.html");
+expectServe("/grok-private", "grok-private/index.html");
+expectServe("/grok-private/", "grok-private/index.html");
 expectServe("/tiktok", "tiktok/index.html");
 expectServe("/tiktok/", "tiktok/index.html");
 expectServe("/tiktok/videos", "tiktok/videos/index.html");

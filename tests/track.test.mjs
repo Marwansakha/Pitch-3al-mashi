@@ -37,6 +37,8 @@ assert.equal(areaFromPath("/links/some-video", "marwandoesai.com"), "bio");
 assert.equal(areaFromPath("/grok-workshop", "marwandoesai.com"), "workshop");
 assert.equal(areaFromPath("/grok-workshop/register", "marwandoesai.com"), "workshop");
 assert.equal(areaFromPath("/grok-workshop/thanks", "marwandoesai.com"), "workshop");
+assert.equal(areaFromPath("/grok-private", "marwandoesai.com"), "grok-private");
+assert.equal(areaFromPath("/grok-private/", "marwandoesai.com"), "grok-private");
 assert.equal(areaFromPath("/mirofish-howto", "marwandoesai.com"), "mirofish");
 assert.equal(areaFromPath("/mirofish-howto/guide.pdf", "marwandoesai.com"), "mirofish");
 assert.equal(areaFromPath("/tiktok", "marwandoesai.com"), "tiktok");
@@ -191,6 +193,7 @@ for (const file of [
   "grok-workshop/index.html",
   "grok-workshop/register/index.html",
   "grok-workshop/thanks/index.html",
+  "grok-private/index.html",
   "mirofish-howto/index.html",
   "rates/index.html",
   "rates/mm/index.html",

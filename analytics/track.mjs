@@ -85,6 +85,7 @@ export function areaFromPath(path, host) {
   if (clean === "/rates" || clean.startsWith("/rates/")) return "rates";
   if (clean === "/bio" || clean.startsWith("/bio/") || clean === "/links" || clean.startsWith("/links/")) return "bio";
   if (clean === "/grok-workshop" || clean.startsWith("/grok-workshop/")) return "workshop";
+  if (clean === "/grok-private" || clean.startsWith("/grok-private/")) return "grok-private";
   if (clean === "/mirofish-howto" || clean.startsWith("/mirofish-howto/")) return "mirofish";
   if (clean === "/tiktok" || clean.startsWith("/tiktok/")) return "tiktok";
   return "other";
