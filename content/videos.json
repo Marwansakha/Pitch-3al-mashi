@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "new-type-of-company",
+      "title": "نوع جديد من الشركات",
+      "titleEn": "A new type of company is emerging",
+      "thumbnail": "/links/thumbs/new-type-of-company.jpg",
+      "date": "2026-12-05",
+      "postedAt": "2026-12-05T19:34:00+03:00",
+      "tags": [
+        "AI",
+        "AI Agents",
+        "Business"
+      ],
+      "description": "نوع جديد من الشركات عم يطلع: B2A، بيع لوكلاء الذكاء الاصطناعي اللي بيتسوقوا عن صاحبهم. مكنزي بتوقع مشتريات الوكلاء توصل 5 تريليون دولار سنة 2030، وحوالي 20% من المتسوقين بلّشوا بالذكاء الاصطناعي.",
+      "descriptionEn": "A new kind of company is emerging: B2A, selling to AI shopping agents. McKinsey expects those purchases to hit $5 trillion by 2030, and about 20% of shoppers now start with AI.",
+      "videoUrl": "https://www.instagram.com/reel/Dgkt6m1qGa_/"
+    },
+    {
       "slug": "ai-usage-arab-countries",
       "title": "أكتر دولة بال AI.. دولة عربية!",
       "titleEn": "The country that uses AI the most in the world is an Arab country",
