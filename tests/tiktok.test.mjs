@@ -44,7 +44,7 @@ assert.match(html, /src="\/links\/grok-bot-mark\.svg"/);
 assert.match(html, /وفر ساعتين من يومك/);
 assert.match(html, /Save 2 hours a day/);
 assert.match(html, /سجّل بالورشة/);
-assert.match(html, /<a class="btn" href="\/grok-workshop\?src=tiktok&amp;utm_source=tiktok&amp;utm_medium=bio">/);
+assert.match(html, /<a class="btn" href="https:\/\/workshop\.marwandoesai\.com\/grok-workshop">/);
 assert.equal(html.includes("/grok-workshop/register"), false);
 
 const choices = [...html.matchAll(/<a class="choice" href="([^"]+)"([^>]*)>/g)].map((match) => ({
