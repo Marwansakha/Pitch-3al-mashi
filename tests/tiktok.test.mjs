@@ -138,8 +138,8 @@ vm.runInContext(
   context
 );
 const sorted = context.sortVideos(data.videos.filter((video) => video && video.slug && video.title));
-assert.equal(sorted[0].slug, "ai-usage-arab-countries");
-assert.equal(sorted[1].slug, "buffett-munger-partner");
+assert.equal(sorted[0].slug, "new-type-of-company");
+assert.equal(sorted[1].slug, "ai-usage-arab-countries");
 assert.ok(context.postedTime(sorted[0]) >= context.postedTime(sorted[1]));
 assert.equal(context.videoHref("invest-or-not-5"), "/bio/invest-or-not-5");
 assert.equal(context.videoHref("a b"), "/bio/a%20b");
