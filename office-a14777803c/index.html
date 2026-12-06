@@ -30,9 +30,8 @@ body.view-3d { color-scheme: light; background: #f4f1ea; color: #1c1917; --ink: 
 .brand span { margin-left: 8px; color: #1c1917; font-weight: 650; }
 .pill { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #e7e1d8; font-size: 13px; font-weight: 650; }
 .pill[hidden] { display: none; }
-.pill.attn { color: #854d0e; }
 .pill.live i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
-.pill.attn { background: #fef3c7; border-color: #f3d48a; }
+.pill.attn { background: #f5c518; border-color: #eab308; color: #3f2d04; }
 .seg { margin-left: auto; display: flex; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid #e7e1d8; }
 .seg button { border: 0; background: transparent; border-radius: 999px; min-height: 32px; padding: 0 12px; font: inherit; font-weight: 650; color: #1c1917; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: #1c1917; color: #f7f4ef; }
@@ -44,11 +43,15 @@ body.view-3d { color-scheme: light; background: #f4f1ea; color: #1c1917; --ink: 
 #office .gl { width: 100%; height: 100%; display: block; }
 #office .labels { position: absolute; inset: 0; pointer-events: none; }
 .hint3d { position: fixed; left: 16px; bottom: 14px; margin: 0; color: #6b635b; font-size: 13px; pointer-events: none; }
-.nametag { position: relative; min-width: 92px; padding: 6px 10px 7px; border-radius: 12px; background: #fff; color: #1c1917; box-shadow: 0 8px 18px rgba(40,30,20,.12); text-align: center; pointer-events: none; }
+.tag-anchor { pointer-events: none; }
+.nametag { position: relative; min-width: 72px; padding: 6px 10px 7px; border-radius: 12px; background: #fff; color: #1c1917; box-shadow: 0 2px 4px rgba(40,30,20,.08), 0 12px 24px rgba(40,30,20,.16); text-align: center; pointer-events: auto; cursor: pointer; }
 @media (max-width: 720px) {
   .bar { flex-wrap: wrap; }
   .seg { width: 100%; margin-left: 0; }
   .seg button { flex: 1; padding: 0 8px; }
+  .nametag { min-width: 0; padding: 4px 7px 5px; }
+  .nametag b { font-size: 12px; }
+  .nametag span { font-size: 10px; }
 }
 .nametag b { display: block; font-size: 13px; }
 .nametag span { display: block; margin-top: 1px; color: #6b635b; font-size: 11px; font-weight: 500; }
