@@ -302,6 +302,32 @@ function simpleMetrics(src) {
   </figure>`;
 }
 
+function productFitBlock(page) {
+  if (!page.productFit) return "";
+  return `\n    <section class="product-fit" aria-labelledby="product-fit-title">
+      <p class="kicker" id="product-fit-title">Why it fits</p>
+      <p class="prose">${esc(page.productFit)}</p>
+    </section>`;
+}
+
+function staticStatsSection(data) {
+  const figures = (data.items || []).map((item) => `<div>
+              <p class="figure">${esc(item.value)}</p>
+              <p class="note">${esc(item.label)}</p>
+            </div>`).join("");
+  const range = data.range || "last 30 days";
+  return `<section class="insights" aria-labelledby="insights-title">
+    <h2 id="insights-title" class="insights-title"><span class="mark">Instagram insights </span><span class="range">· ${esc(range)}</span></h2>
+    <div class="stat-grid">
+      <article class="stat wide">
+        <div class="trio">
+          ${figures}
+        </div>
+      </article>
+    </div>
+  </section>`;
+}
+
 function rateItem(item, currency, bundle) {
   const detail = item.detail ? `<p class="detail">— ${esc(item.detail)}</p>` : "";
   const where = item.channels ? `<span class="where">${esc(item.channels)}</span>` : "";
@@ -323,8 +349,12 @@ function render(page) {
     : "Organic rights on my own channels only. I reshare the content on my stories.";
   const items = page.items.map((item) => rateItem(item, page.currency, false)).join("");
   const bundle = page.bundle ? rateItem(page.bundle, page.currency, true) : "";
-  const metrics = page.insights ? insightsSection(page.insights) : simpleMetrics(page.metricsImage);
-  const insights = page.insights ? `<script src="/rates/insights.js" defer></script>\n` : "";
+  const metrics = page.staticStats
+    ? staticStatsSection(page.staticStats)
+    : page.insights
+      ? insightsSection(page.insights)
+      : simpleMetrics(page.metricsImage);
+  const insights = page.insights && !page.staticStats ? `<script src="/rates/insights.js" defer></script>\n` : "";
   const script = `${insights}<script src="/js/track.js" defer></script>`;
 
   return `<!DOCTYPE html>
@@ -384,7 +414,7 @@ function render(page) {
     <section class="audience" aria-labelledby="audience-title">
       <p class="kicker" id="audience-title">Audience</p>
       ${audienceCopy(page)}
-    </section>
+    </section>${productFitBlock(page)}
     </div>
     <div class="col-b">
     <section class="rates" id="rates" aria-labelledby="rates-title">

@@ -125,6 +125,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .col-a, .col-b { min-width: 0; }
 .portrait { margin: 0; }
 .audience { padding-top: 8px; }
+.product-fit { padding-top: 18px; }
+.product-fit .prose { margin-bottom: 0; }
 .usage { padding-top: 18px; }
 
 .portrait img {
@@ -751,6 +753,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .rates { order: 2; }
   .about { order: 3; }
   .audience { order: 4; }
+  .product-fit { order: 4; }
   .usage { order: 5; }
   .rate-title { font-size: clamp(64px, 18vw, 88px); }
   .gallery figure { flex-basis: 78%; }
