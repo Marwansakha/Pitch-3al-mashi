@@ -93,7 +93,7 @@ assert.equal(mm.includes(">746<"), false);
 assert.match(mm, /<figcaption>Top countries<\/figcaption>/);
 assert.equal(mm.includes("<figcaption>Top cities</figcaption>"), false);
 assert.equal(mm.includes("insight-1.webp"), false);
-assert.match(mm, /<p class="kicker">Top cities<\/p>/);
+assert.equal(mm.includes("<p class=\"kicker\">Top cities</p>"), false);
 assert.equal((mm.match(/<figure id="shot-/g) || []).length, 8);
 assert.equal((c7.match(/<figure id="shot-/g) || []).length, 8);
 assert.equal(c7.includes("Bio link taps"), false);
@@ -105,7 +105,7 @@ assert.match(mm, /aria-label="See screenshot"/);
 assert.match(mm, /69\.9%/);
 assert.match(mm, /30\.1%/);
 assert.match(mm, /28\.5%/);
-assert.match(mm, /21\.7%/);
+assert.equal(mm.includes("21.7%"), false);
 assert.match(mm, /78\.7%/);
 assert.match(mm, /prefers-reduced-motion|insights\.js/);
 assert.match(css, /prefers-reduced-motion:\s*reduce/);
@@ -164,6 +164,12 @@ function section(html, className) {
 assert.equal(section(c7, "about"), section(standard, "about"));
 assert.equal(section(c7, "audience"), section(standard, "audience"));
 assert.equal(section(c7, "usage"), section(standard, "usage"));
+assert.equal(mm.includes("Top cities"), false);
+assert.equal(mm.includes('data-live-key="cities"'), false);
+assert.equal(mm.includes('data-metric-group="cities"'), false);
+assert.equal(c7.includes("Top cities"), false);
+assert.equal(c7.includes('data-live-key="cities"'), false);
+assert.equal(c7.includes('data-metric-group="cities"'), false);
 assert.equal(section(c7, "insights"), section(mm, "insights"));
 assert.match(c7, /Prices are in AED and exclude applicable taxes/);
 assert.match(c7, /Prices in AED, excluding tax/);
@@ -235,5 +241,80 @@ const visibleA8 = a8
   .replace(/\/rates\/a8/g, "");
 assert.equal(/\ba8\b/i.test(visibleA8), false, "slug leaked outside the URL");
 assert.equal(/knorr/i.test(a8), false);
+
+const ratesConfig = JSON.parse(fs.readFileSync(path.join(root, "rates/rates.json"), "utf8"));
+assert.equal(ratesConfig.featured.length, 4);
+const featuredHrefs = ratesConfig.featured.map((item) => item.href);
+const featuredBlocks = [];
+
+function jpegSize(buffer) {
+  let i = 2;
+  while (i < buffer.length - 8) {
+    if (buffer[i] !== 0xff) { i += 1; continue; }
+    const marker = buffer[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc2) {
+      return { height: buffer.readUInt16BE(i + 5), width: buffer.readUInt16BE(i + 7) };
+    }
+    if (marker === 0xd8 || marker === 0xd9) { i += 2; continue; }
+    i += 2 + buffer.readUInt16BE(i + 2);
+  }
+  throw new Error("JPEG size not found");
+}
+
+for (const item of ratesConfig.featured) {
+  assert.match(item.image, /^\/rates\/featured\/[a-z0-9-]+\.jpg$/);
+  assert.match(item.href, /^https:\/\//);
+  assert.ok(item.alt && item.alt.length > 12, item.alt);
+  assert.equal(/knorr/i.test(item.alt + item.label + item.source), false);
+  const file = path.join(root, item.image.slice(1));
+  const bytes = fs.readFileSync(file);
+  const size = bytes.length;
+  assert.ok(size > 1000 && size <= 150 * 1024, item.image + " " + size);
+  const dims = jpegSize(bytes);
+  const longSide = Math.max(dims.width, dims.height);
+  assert.ok(longSide >= 560 && longSide <= 640, item.image + " long side " + longSide);
+  assert.equal(dims.width, item.width);
+  assert.equal(dims.height, item.height);
+}
+
+for (const page of ratesConfig.pages) {
+  const file = page.slug ? path.join(root, "rates", page.slug, "index.html") : path.join(root, "rates/index.html");
+  const html = fs.readFileSync(file, "utf8");
+  const featured = section(html, "featured");
+  featuredBlocks.push(featured);
+  const aboutAt = html.indexOf('class="about"');
+  const featuredAt = html.indexOf('class="featured"');
+  const audienceAt = html.indexOf('class="audience"');
+  assert.ok(aboutAt !== -1 && featuredAt > aboutAt && audienceAt > featuredAt, page.slug || "rates");
+  const links = [...featured.matchAll(/<a class="featured-card" href="([^"]+)" target="_blank" rel="noopener">/g)];
+  assert.equal(links.length, 4, (page.slug || "rates") + " featured links");
+  links.forEach((link, index) => assert.equal(link[1], featuredHrefs[index]));
+  assert.equal((featured.match(/loading="lazy"/g) || []).length, 4);
+  assert.equal(featured.includes("files.catbox.moe"), false);
+  assert.equal(featured.includes("http://"), false);
+  for (const alt of [...featured.matchAll(/alt="([^"]*)"/g)].map((match) => match[1])) {
+    assert.ok(alt.length > 12, alt);
+    assert.equal(/\b(mm|c7|a8)\b/i.test(alt), false, alt);
+  }
+}
+assert.equal(new Set(featuredBlocks).size, 1, "featured section is shared");
+assert.match(featuredBlocks[0], /Interview/);
+assert.match(featuredBlocks[0], /Roya TV \(Caravan\)/);
+assert.match(featuredBlocks[0], /Featured on MAGNiTT/);
+assert.match(featuredBlocks[0], /Kitchefy \$350K pre-seed/);
+assert.equal(featuredBlocks[0].includes("Jordan Create"), false);
+assert.equal(featuredBlocks[0].includes("jordan-create"), false);
+assert.match(featuredBlocks[0], /Jordan Startup Expo/);
+assert.match(featuredBlocks[0], /Podcast host/);
+assert.match(featuredBlocks[0], /Pitch 3al Mashi/);
+assert.match(featuredBlocks[0], /object-position:40% 42%/);
+assert.match(featuredBlocks[0], /object-position:left center/);
+assert.match(css, /\.featured-card img \{[\s\S]*aspect-ratio: 4 \/ 5/);
+assert.match(css, /\.featured-card img \{[\s\S]*object-fit: cover/);
+assert.match(css, /\.featured-card img \{[\s\S]*height: auto/);
+assert.match(css, /\.featured-row \{[\s\S]*overflow-x: auto/);
+assert.match(css, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
+assert.match(css, /scroll-snap-type: x mandatory/);
+assert.match(css, /scrollbar-width: none/);
 
 console.log("rates tests passed");

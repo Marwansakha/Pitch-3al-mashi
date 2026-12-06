@@ -1,5 +1,47 @@
 {
   "effective": "Jan 2026",
+  "featured": [
+    {
+      "label": "Interview",
+      "source": "Roya TV (Caravan)",
+      "href": "https://www.instagram.com/reel/DbkuZXgN2FT/",
+      "image": "/rates/featured/roya.jpg",
+      "width": 336,
+      "height": 600,
+      "alt": "Marwan Abu Sakha seated on a studio sofa during a Roya TV Caravan interview",
+      "position": "center"
+    },
+    {
+      "label": "Featured on MAGNiTT",
+      "source": "Kitchefy $350K pre-seed",
+      "href": "https://magnitt.com/news/kitchefy-350k-pre-seed-53434",
+      "image": "/rates/featured/magnitt.jpg",
+      "width": 600,
+      "height": 333,
+      "alt": "Marwan Abu Sakha standing in the back row, third from the left, in the team photo on the MAGNiTT feature",
+      "position": "40% 42%"
+    },
+    {
+      "label": "Speaker",
+      "source": "Jordan Startup Expo",
+      "href": "https://www.linkedin.com/posts/marwan-abu-sakha-948a12161_startups-foodtech-amman-activity-7104507472580681729-99HS",
+      "image": "/rates/featured/startup-expo.jpg",
+      "width": 480,
+      "height": 600,
+      "alt": "Marwan Abu Sakha seated on stage at Jordan Startup Expo, wearing a black shirt and a lanyard",
+      "position": "center"
+    },
+    {
+      "label": "Podcast host",
+      "source": "Pitch 3al Mashi",
+      "href": "https://www.youtube.com/watch?v=iehVvZoCpIE",
+      "image": "/rates/featured/podcast.jpg",
+      "width": 600,
+      "height": 338,
+      "alt": "Pitch 3al Mashi episode thumbnail, with the person in the car kept on the left side of the frame",
+      "position": "left center"
+    }
+  ],
   "pages": [
     {
       "slug": "",
