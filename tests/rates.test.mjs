@@ -243,7 +243,7 @@ assert.equal(/\ba8\b/i.test(visibleA8), false, "slug leaked outside the URL");
 assert.equal(/knorr/i.test(a8), false);
 
 const ratesConfig = JSON.parse(fs.readFileSync(path.join(root, "rates/rates.json"), "utf8"));
-assert.equal(ratesConfig.featured.length, 5);
+assert.equal(ratesConfig.featured.length, 4);
 const featuredHrefs = ratesConfig.featured.map((item) => item.href);
 const featuredBlocks = [];
 
@@ -287,9 +287,9 @@ for (const page of ratesConfig.pages) {
   const audienceAt = html.indexOf('class="audience"');
   assert.ok(aboutAt !== -1 && featuredAt > aboutAt && audienceAt > featuredAt, page.slug || "rates");
   const links = [...featured.matchAll(/<a class="featured-card" href="([^"]+)" target="_blank" rel="noopener">/g)];
-  assert.equal(links.length, 5, (page.slug || "rates") + " featured links");
+  assert.equal(links.length, 4, (page.slug || "rates") + " featured links");
   links.forEach((link, index) => assert.equal(link[1], featuredHrefs[index]));
-  assert.equal((featured.match(/loading="lazy"/g) || []).length, 5);
+  assert.equal((featured.match(/loading="lazy"/g) || []).length, 4);
   assert.equal(featured.includes("files.catbox.moe"), false);
   assert.equal(featured.includes("http://"), false);
   for (const alt of [...featured.matchAll(/alt="([^"]*)"/g)].map((match) => match[1])) {
@@ -302,7 +302,8 @@ assert.match(featuredBlocks[0], /Interview/);
 assert.match(featuredBlocks[0], /Roya TV \(Caravan\)/);
 assert.match(featuredBlocks[0], /Featured on MAGNiTT/);
 assert.match(featuredBlocks[0], /Kitchefy \$350K pre-seed/);
-assert.match(featuredBlocks[0], /Jordan Create 2026/);
+assert.equal(featuredBlocks[0].includes("Jordan Create"), false);
+assert.equal(featuredBlocks[0].includes("jordan-create"), false);
 assert.match(featuredBlocks[0], /Jordan Startup Expo/);
 assert.match(featuredBlocks[0], /Podcast host/);
 assert.match(featuredBlocks[0], /Pitch 3al Mashi/);
@@ -312,7 +313,7 @@ assert.match(css, /\.featured-card img \{[\s\S]*aspect-ratio: 4 \/ 5/);
 assert.match(css, /\.featured-card img \{[\s\S]*object-fit: cover/);
 assert.match(css, /\.featured-card img \{[\s\S]*height: auto/);
 assert.match(css, /\.featured-row \{[\s\S]*overflow-x: auto/);
-assert.match(css, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+assert.match(css, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
 assert.match(css, /scroll-snap-type: x mandatory/);
 assert.match(css, /scrollbar-width: none/);
 

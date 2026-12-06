@@ -838,7 +838,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .sheet { width: min(1080px, calc(100% - 64px)); padding-top: 32px; }
   .featured-row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     overflow: visible;
     scroll-snap-type: none;
