@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "invest-or-not-6",
+      "title": "بتستثمر ولا ما بتستثمر؟ مع وليد عنتبلي",
+      "titleEn": "Pitch 3al Mashi with Walid Antabli (HalaPop)",
+      "thumbnail": "/links/thumbs/invest-or-not-6.jpg",
+      "date": "2026-12-06",
+      "postedAt": "2026-12-06T19:37:00+03:00",
+      "tags": [
+        "Pitch 3al Mashi",
+        "Startups",
+        "Founders"
+      ],
+      "description": "حلقة ٤٠ من Pitch على الماشي مع وليد عنتبلي، الشريك المؤسس لـ HalaPop.",
+      "descriptionEn": "Pitch 3al Mashi, episode 40, with Walid Antabli (HalaPop).",
+      "videoUrl": "https://www.instagram.com/reel/DgnTE-iqrOb/"
+    },
+    {
       "slug": "new-type-of-company",
       "title": "نوع جديد من الشركات",
       "titleEn": "A new type of company is emerging",
