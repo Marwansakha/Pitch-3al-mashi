@@ -553,10 +553,20 @@ body.is-3d .floor { display: none; }
   box-shadow: 0 2px 0 rgba(42, 24, 10, .18);
   pointer-events: none;
 }
-.tag b { display: block; font-size: 12px; line-height: 1.2; }
-.tag span {
+.tag b {
   display: block;
-  max-width: 140px;
+  max-width: 104px;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tag span { display: none; }
+.tag.is-detail b { max-width: 180px; }
+.tag.is-detail span {
+  display: block;
+  max-width: 168px;
   overflow: hidden;
   font-family: "IBM Plex Mono", ui-monospace, monospace;
   font-size: 10px;
@@ -802,6 +812,7 @@ body.is-3d .floor { display: none; }
       return;
     }
     openId = id;
+    if (office3d && office3d.setActive) office3d.setActive(id);
     lastFocus = grid.querySelector('[data-id="' + id + '"]');
     fillSheet(bot);
     grid.querySelectorAll(".desk").forEach(function (node) {
@@ -913,6 +924,7 @@ body.is-3d .floor { display: none; }
   });
   sheet.addEventListener("close", function () {
     openId = null;
+    if (office3d && office3d.setActive) office3d.setActive(null);
     grid.querySelectorAll(".desk").forEach(function (node) { node.setAttribute("aria-expanded", "false"); });
     if (lastFocus) lastFocus.focus();
   });

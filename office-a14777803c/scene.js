@@ -5,13 +5,13 @@ import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer
 const ZOE_ID = "6d6c1ce3-5f74-49ad-9cb2-9d6758316444";
 
 const LAYOUT = {
-  Leadership: { title: "Leadership", sign: [-12.4, -7.8], color: "#1e3a5f", desks: [[-10.5, -6.5], [-8.2, -6.5]] },
-  Tech: { title: "Tech", sign: [-5.2, -7.8], color: "#1a4034", desks: [[-4.4, -6.5]] },
-  Support: { title: "Support", sign: [8.6, -7.8], color: "#3a4450", desks: [[9.2, -6.5], [11.5, -6.5]] },
-  Content: { title: "Content", sign: [-12.4, -4.4], color: "#6a332c", desks: [[-10.5, -3.2], [-8.2, -3.2], [-5.9, -3.2]] },
-  AI4Executives: { title: "AI4 Executives", sign: [7.2, -4.4], color: "#114e4e", desks: [[8.2, -3.2], [10.6, -3.2]] },
-  Stella: { title: "Stella", sign: [-12.4, -1.0], color: "#6a4a1c", desks: [[-10.5, 0.2], [-8.2, 0.2], [-5.9, 0.2], [-3.6, 0.2]] },
-  Personal: { title: "Personal", sign: [-12.4, 2.6], color: "#4a3c32", desks: [[-10.5, 3.8], [-8.2, 3.8], [-5.9, 3.8]] }
+  Leadership: { title: "Leadership", sign: [-4.2, -8.5], color: "#1e3a5f", desks: [[-1.6, -6.8], [1.2, -6.8]] },
+  Tech: { title: "Tech", sign: [-12.2, -8.5], color: "#1a4034", desks: [[-10.2, -6.6]] },
+  Support: { title: "Support", sign: [9.2, -8.6], color: "#3a4450", desks: [[8.2, -6.7], [11.0, -6.7]] },
+  Content: { title: "Content", sign: [-12.4, -3.8], color: "#6a332c", desks: [[-11.2, -1.9], [-8.4, -1.9], [-5.6, -1.9]] },
+  AI4Executives: { title: "AI4 Executives", sign: [6.0, -3.6], color: "#114e4e", desks: [[8.6, -1.4], [11.4, -1.4]] },
+  Stella: { title: "Stella", sign: [-12.4, 1.6], color: "#6a4a1c", desks: [[-11.2, 3.6], [-8.4, 3.6], [-5.6, 3.6], [-2.8, 3.6]] },
+  Personal: { title: "Personal", sign: [0.4, 1.6], color: "#4a3c32", desks: [[0.6, 3.8], [3.4, 3.8], [6.2, 3.8]] }
 };
 
 const HAIR = ["#2a2118", "#4a3428", "#1b1b1b", "#6b4423", "#3a2a24"];
@@ -315,7 +315,7 @@ export function createOffice(container, hooks) {
 
     const person = new THREE.Group();
     person.position.set(0, 0.52, 0.15);
-    person.scale.setScalar(1.12);
+    person.scale.setScalar(1.55);
     const shirtMap = canvasTexture(128, 128, (g) => {
       g.fillStyle = bot.color || "#57534e";
       g.fillRect(0, 0, 128, 128);
@@ -325,7 +325,12 @@ export function createOffice(container, hooks) {
       g.textBaseline = "middle";
       g.fillText(bot.initials || "", 64, 66);
     });
-    const shirt = std(bot.color || "#57534e", { map: shirtMap, roughness: 0.6 });
+    const shirt = std(bot.color || "#57534e", {
+      map: shirtMap,
+      roughness: 0.5,
+      emissive: bot.color || "#57534e",
+      emissiveIntensity: 0.28
+    });
     const torso = new THREE.Mesh(geo.torso, shirt);
     torso.position.y = 0.26;
     const head = new THREE.Mesh(geo.head, mats.skin);
@@ -345,7 +350,8 @@ export function createOffice(container, hooks) {
     person.add(torso, head, hair, armL, armR);
     person.rotation.y = 0.35;
     group.add(person);
-    const hit = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.7, 1.35), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.9, 1.45), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    hit.layers.set(1);
     hit.position.set(0, 0.9, 0.15);
     hit.userData.botId = bot.id;
     picks.push(hit);
@@ -353,7 +359,7 @@ export function createOffice(container, hooks) {
 
     const tag = tagElement(bot, shortStatus(status));
     const label = new CSS2DObject(tag.wrap);
-    label.position.set((records.size % 2 ? 0.15 : -0.15), 1.42 + (records.size % 3) * 0.28, 0.35);
+    label.position.set(0, 2.05, 0.15);
     group.add(label);
 
     [top, bezel, screen, torso, head].forEach((mesh) => {
@@ -361,7 +367,7 @@ export function createOffice(container, hooks) {
       picks.push(mesh);
     });
 
-    const record = { bot: bot, top: top, screenMat: screenMat, line: tag.line, tag: tag.tag, armL: armL, armR: armR, person: person, phase: records.size * 0.7 };
+    const record = { bot: bot, top: top, screenMat: screenMat, line: tag.line, tag: tag.tag, label: label, armL: armL, armR: armR, person: person, phase: records.size * 0.7 };
     records.set(bot.id, record);
     animated.push(record);
     scene.add(group);
@@ -375,21 +381,22 @@ export function createOffice(container, hooks) {
     scene.add(mesh);
   }
 
-  function brandSign(text, width, height, x, y, z, rotY) {
-    const map = signTexture(text, 1024, 180, "#fff4d8", "#1a120c");
+  function brandSign(text, width, height, x, y, z, rotY, glowAmt) {
+    const glowScale = glowAmt || 1;
+    const map = signTexture(text, 1024, 180, "#fff6e0", "#140e09");
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshStandardMaterial({
       map: map,
-      emissive: new THREE.Color("#ffd89a"),
+      emissive: new THREE.Color("#ffe0a0"),
       emissiveMap: map,
-      emissiveIntensity: 0.9,
-      roughness: 0.35
+      emissiveIntensity: 0.95 * glowScale,
+      roughness: 0.28
     }));
     mesh.position.set(x, y, z);
     mesh.rotation.y = rotY;
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(width * 1.12, height * 1.8), new THREE.MeshBasicMaterial({
-      color: 0xffb25a,
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(width * (1.05 + 0.12 * glowScale), height * (1.5 + 0.55 * glowScale)), new THREE.MeshBasicMaterial({
+      color: 0xffc56a,
       transparent: true,
-      opacity: 0.28,
+      opacity: Math.min(0.55, 0.22 * glowScale),
       blending: THREE.AdditiveBlending,
       depthWrite: false
     }));
@@ -470,7 +477,6 @@ export function createOffice(container, hooks) {
     box(32, 0.16, 0.28, mats.trim, 0, 4.35, -10.7);
     box(0.28, 0.16, 22, mats.trim, -15.7, 4.35, 0);
     box(0.28, 0.16, 22, mats.trim, 15.7, 4.35, 0);
-    box(0.22, 0.16, 22, mats.trim, 0, 4.35, 0);
 
     function windowPane(x, y, z, rotY, w, h) {
       const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.06), mats.trim);
@@ -485,21 +491,21 @@ export function createOffice(container, hooks) {
       mullion.rotation.y = rotY;
       scene.add(frame, pane, mullion);
     }
-    windowPane(-8.2, 2.5, -10.78, 0, 3.4, 1.8);
-    windowPane(8.2, 2.5, -10.78, 0, 3.4, 1.8);
+    windowPane(-11.6, 2.35, -10.78, 0, 2.5, 1.55);
+    windowPane(11.6, 2.35, -10.78, 0, 2.5, 1.55);
     windowPane(-15.78, 2.45, -6.2, Math.PI / 2, 2.8, 1.7);
     windowPane(-15.78, 2.45, 1.2, Math.PI / 2, 2.8, 1.7);
     windowPane(15.78, 2.45, -6.5, -Math.PI / 2, 2.8, 1.7);
     windowPane(15.78, 2.45, 2.4, -Math.PI / 2, 2.6, 1.7);
 
-    brandSign(brand, 8.4, 1.15, 0, 3.35, -10.7, 0);
+    brandSign(brand, 12.8, 1.85, 0, 3.15, -10.68, 0, 1.85);
     brandSign(brand, 3.4, 0.48, 15.7, 3.15, 6.4, -Math.PI / 2);
 
     const meet = new THREE.Group();
-    const gx0 = 3.4;
-    const gx1 = 13.2;
-    const gz0 = -1.15;
-    const gz1 = 3.5;
+    const gx0 = 6.6;
+    const gx1 = 14.5;
+    const gz0 = -4.15;
+    const gz1 = 1.35;
     function glass(w, h, x, y, z, rot) {
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mats.glass);
       mesh.position.set(x, y, z);
@@ -507,9 +513,10 @@ export function createOffice(container, hooks) {
       meet.add(mesh);
     }
     glass(gx1 - gx0, 2.3, (gx0 + gx1) / 2, 1.35, gz0, 0);
-    glass(4.2, 2.3, gx1, 1.35, (gz0 + gz1) / 2, Math.PI / 2);
-    glass(2.2, 2.3, gx0 + 1.2, 1.35, gz1, 0);
-    glass(1.6, 2.3, gx1 - 0.9, 1.35, gz1, 0);
+    glass(gz1 - gz0, 2.3, gx0, 1.35, (gz0 + gz1) / 2, Math.PI / 2);
+    glass(gz1 - gz0, 2.3, gx1, 1.35, (gz0 + gz1) / 2, -Math.PI / 2);
+    glass(2.4, 2.3, gx0 + 1.3, 1.35, gz1, 0);
+    glass(2.2, 2.3, gx1 - 1.2, 1.35, gz1, 0);
     [[gx0, gz0], [gx1, gz0], [gx1, gz1], [gx0, gz1]].forEach((p) => {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.45, 0.08), mats.metal);
       post.position.set(p[0], 1.22, p[1]);
@@ -518,17 +525,14 @@ export function createOffice(container, hooks) {
     const rail = new THREE.Mesh(new THREE.BoxGeometry(gx1 - gx0, 0.06, 0.06), mats.metal);
     rail.position.set((gx0 + gx1) / 2, 2.4, gz0);
     meet.add(rail);
-    const table = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.08, 1.3), mats.desk);
-    table.position.set(8.2, 0.74, 1.1);
-    meet.add(table);
     scene.add(meet);
-    const strip = brandSign(brand, 2.6, 0.36, 8.2, 2.15, 3.42, 0);
+    const strip = brandSign(brand, 3.2, 0.42, 10.4, 2.25, 1.42, 0);
     strip.scale.set(1, 1, 1);
 
-    box(6.4, 1.02, 0.62, mats.dark, 8.6, 0.61, 7.55);
-    box(6.5, 0.08, 0.72, mats.desk, 8.6, 1.14, 7.55);
+    box(5.2, 1.02, 0.62, mats.dark, 11.2, 0.61, 6.9);
+    box(5.3, 0.08, 0.72, mats.desk, 11.2, 1.14, 6.9);
     const machine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.48, 0.4), mats.frame);
-    machine.position.set(6.1, 1.42, 7.55);
+    machine.position.set(9.2, 1.42, 6.9);
     scene.add(machine);
     const menu = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.95), std("#fffaf3", {
       map: canvasTexture(256, 360, (g, w, h) => {
@@ -545,31 +549,31 @@ export function createOffice(container, hooks) {
       }),
       roughness: 0.6
     }));
-    menu.position.set(11.2, 1.7, 7.28);
+    menu.position.set(13.2, 1.7, 6.62);
     scene.add(menu);
-    [-1.6, 0, 1.6].forEach((dx) => {
+    [-1.5, 0, 1.5].forEach((dx) => {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.7, 6), mats.metal);
-      pole.position.set(8.6 + dx, 0.45, 6.55);
+      pole.position.set(11.2 + dx, 0.45, 5.9);
       const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 10), mats.chair);
-      stool.position.set(8.6 + dx, 0.82, 6.55);
+      stool.position.set(11.2 + dx, 0.82, 5.9);
       scene.add(pole, stool);
     });
-    pendant(8.6, 7.2);
-    pendant(10.4, 7.2);
+    pendant(11.2, 6.6);
+    pendant(12.8, 6.6);
 
-    const rug = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.03, 3.3), mats.rug);
-    rug.position.set(-8.2, 0.12, 7.15);
+    const rug = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.03, 2.8), mats.rug);
+    rug.position.set(-9.2, 0.12, 6.8);
     scene.add(rug);
-    beanbag(-9.6, 6.5, "#e07a5f");
-    beanbag(-7.4, 6.35, "#e6b325");
-    beanbag(-9.3, 7.9, "#2f7d6d");
-    beanbag(-6.8, 7.85, "#d4564e");
+    beanbag(-10.6, 6.2, "#e07a5f");
+    beanbag(-8.4, 6.1, "#e6b325");
+    beanbag(-10.3, 7.5, "#2f7d6d");
+    beanbag(-7.8, 7.4, "#d4564e");
     const low = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.08, 12), mats.desk);
-    low.position.set(-8.2, 0.32, 7.2);
+    low.position.set(-9.2, 0.32, 6.8);
     const lowLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.22, 8), mats.trim);
-    lowLeg.position.set(-8.2, 0.2, 7.2);
+    lowLeg.position.set(-9.2, 0.2, 6.8);
     scene.add(low, lowLeg);
-    pendant(-8.2, 7.2);
+    pendant(-9.2, 6.8);
 
     box(0.4, 2.3, 1.5, mats.trim, -15.55, 1.25, -1.6);
     for (let s = 0; s < 4; s++) {
@@ -625,13 +629,13 @@ export function createOffice(container, hooks) {
     board.rotation.y = Math.PI / 2;
     scene.add(board);
 
-    [[-12.8, -5.2, 1], [-2.2, -5.4, 1.15], [4.2, -6.6, 0.9], [13.4, -2.2, 1.2], [-13.6, 4.6, 1.05], [2.2, 4.4, 0.85], [13.6, 5.2, 1.1], [-1.2, 7.6, 0.8]].forEach((p) => plant(p[0], p[1], p[2], false));
-    plant(-6.4, 1.6, 0.55, true);
-    plant(2.4, -2.2, 0.5, true);
-    plant(12.2, 1.2, 0.48, true);
-    planter(-4.6, 2.15, 1.8);
-    planter(4.6, -4.6, 1.5);
-    planter(-1.5, 5.15, 2.1);
+    [[-6.2, -6.6, 0.95], [-3.6, -3.4, 1.05], [3.4, -6.4, 0.9], [14.2, -5.2, 0.85], [-14, 0.6, 1], [4.6, 6.2, 0.9], [-0.4, 6.6, 0.8], [14.2, 4.6, 1]].forEach((p) => plant(p[0], p[1], p[2], false));
+    plant(-4.2, 0.8, 0.5, true);
+    plant(3.2, -3.2, 0.48, true);
+    plant(2.2, 6.2, 0.46, true);
+    planter(-4.2, 1.0, 1.6);
+    planter(4.2, 1.2, 1.5);
+    planter(-0.2, 6.2, 1.8);
   }
 
   buildShell();
@@ -642,17 +646,17 @@ export function createOffice(container, hooks) {
   function home() {
     const aspect = camera.aspect || 1;
     const portrait = aspect < 0.9;
-    camera.fov = portrait ? 78 : 34;
+    camera.fov = portrait ? 78 : 38;
     camera.updateProjectionMatrix();
     if (portrait) {
       return {
-        pos: new THREE.Vector3(1, 40, 11),
-        target: new THREE.Vector3(0, 0, 0.5)
+        pos: new THREE.Vector3(0, 34, 14),
+        target: new THREE.Vector3(0, 0, 0)
       };
     }
     return {
-      pos: new THREE.Vector3(16, 20, 22),
-      target: new THREE.Vector3(0, 0.2, 0.2)
+      pos: new THREE.Vector3(7, 16.6, 22),
+      target: new THREE.Vector3(0, 1.45, -2.4)
     };
   }
 
@@ -692,6 +696,81 @@ export function createOffice(container, hooks) {
   const clock = new THREE.Clock();
   let running = true;
   let hovered = null;
+  let selectedId = null;
+  const occRay = new THREE.Raycaster();
+  const occPoint = new THREE.Vector3();
+  occRay.layers.set(0);
+
+  function layoutLabels() {
+    const w = container.clientWidth || 1;
+    const h = container.clientHeight || 1;
+    const zoomed = camera.position.distanceTo(controls.target) < 15;
+    const items = [];
+    records.forEach((rec) => {
+      rec.label.getWorldPosition(occPoint);
+      const dist = camera.position.distanceTo(occPoint);
+      const detail = zoomed || hovered === rec.bot.id || selectedId === rec.bot.id || dist < 9.5;
+      rec.tag.classList.toggle("is-detail", detail);
+      const scale = THREE.MathUtils.clamp(8 / dist, 0.58, 1.15);
+      const dir = occPoint.clone().sub(camera.position);
+      const len = dir.length();
+      dir.multiplyScalar(1 / len);
+      occRay.set(camera.position, dir);
+      occRay.far = Math.max(0.1, len - 0.4);
+      const own = rec.top.parent;
+      const blocked = occRay.intersectObjects(scene.children, true).some((hit) => {
+        let node = hit.object;
+        while (node) {
+          if (node === own) return false;
+          node = node.parent;
+        }
+        return hit.object.visible && hit.distance < len - 0.55;
+      });
+      const ndc = occPoint.clone().project(camera);
+      const offscreen = ndc.z < -1 || ndc.z > 1;
+      rec.tag.style.opacity = blocked || offscreen ? "0" : "1";
+      items.push({
+        rec: rec,
+        x: (ndc.x * 0.5 + 0.5) * w,
+        y: (-ndc.y * 0.5 + 0.5) * h,
+        ox: 0,
+        oy: 0,
+        scale: scale,
+        hidden: blocked || offscreen,
+        detail: detail
+      });
+    });
+    const visible = items.filter((item) => !item.hidden);
+    for (let pass = 0; pass < 8; pass++) {
+      for (let i = 0; i < visible.length; i++) {
+        for (let j = i + 1; j < visible.length; j++) {
+          const a = visible[i];
+          const b = visible[j];
+          const aw = (a.detail ? 130 : 86) * a.scale;
+          const bw = (b.detail ? 130 : 86) * b.scale;
+          const ah = (a.detail ? 46 : 22) * a.scale;
+          const bh = (b.detail ? 46 : 22) * b.scale;
+          const dx = (b.x + b.ox) - (a.x + a.ox);
+          const dy = (b.y + b.oy) - (a.y + a.oy);
+          const overlapX = (aw + bw) / 2 - Math.abs(dx);
+          const overlapY = (ah + bh) / 2 - Math.abs(dy);
+          if (overlapX <= 0 || overlapY <= 0) continue;
+          if (overlapY <= overlapX) {
+            const push = overlapY / 2 + 1.5;
+            if (dy >= 0) { b.oy += push; a.oy -= push; }
+            else { b.oy -= push; a.oy += push; }
+          } else {
+            const push = overlapX / 2 + 1.5;
+            if (dx >= 0) { b.ox += push; a.ox -= push; }
+            else { b.ox -= push; a.ox += push; }
+          }
+        }
+      }
+    }
+    items.forEach((item) => {
+      item.rec.tag.style.transform = "translate(calc(-50% + " + item.ox.toFixed(1) + "px), calc(-130% + " + item.oy.toFixed(1) + "px)) scale(" + item.scale.toFixed(3) + ")";
+    });
+  }
 
   function tick() {
     if (!running) return;
@@ -717,6 +796,7 @@ export function createOffice(container, hooks) {
       if (k >= 1) fly = null;
     }
     controls.update();
+    if (records.size) layoutLabels();
     renderer.render(scene, camera);
     labels.render(scene, camera);
     requestAnimationFrame(tick);
@@ -729,6 +809,7 @@ export function createOffice(container, hooks) {
       -((event.clientY - rect.top) / rect.height) * 2 + 1
     );
     const ray = new THREE.Raycaster();
+    ray.layers.enable(1);
     ray.setFromCamera(ndc, camera);
     const hits = ray.intersectObjects(picks, false);
     return hits.length ? hits[0].object.userData.botId : null;
@@ -770,6 +851,7 @@ export function createOffice(container, hooks) {
   }
 
   function focusBot(id) {
+    selectedId = id;
     const rec = records.get(id);
     if (!rec) return;
     const desk = rec.top.parent;
@@ -833,6 +915,7 @@ export function createOffice(container, hooks) {
     setBots: setBots,
     resize: resize,
     reset: function () { controls.autoRotate = false; frameHome(false); },
-    focus: focusBot
+    focus: focusBot,
+    setActive: function (id) { selectedId = id || null; }
   };
 }
