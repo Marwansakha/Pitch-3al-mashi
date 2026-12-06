@@ -9,6 +9,7 @@ import thread from "../netlify/functions/office-thread.mjs";
 import gate from "../netlify/edge-functions/office-gate.mjs";
 import { signSession, COOKIE } from "../netlify/lib/office-auth.mjs";
 import { appendThread, botReply } from "../netlify/lib/office-thread.mjs";
+import { buildNameTags } from "../office-a14777803c/scene.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "office-a14777803c/bots.json"), "utf8"));
@@ -75,7 +76,7 @@ assert.match(html, /status: "Private"/);
 assert.match(html, /AI4Executives\.com/);
 assert.match(html, /Open chat in Grok Bot/);
 assert.match(html, /room-2x\.avif 2560w/);
-assert.equal(html.includes("three@"), false);
+assert.match(html, /three@0\.170\.0/);
 assert.equal(html.includes('href="/bio"'), false);
 assert.equal(html.includes('href="/tiktok"'), false);
 assert.equal(html.includes("grok-workshop"), false);
@@ -133,6 +134,10 @@ assert.equal(replied.messages.length, 2);
 assert.equal(replied.messages[1].from, "bot");
 assert.equal(replied.messages[1].replyTo, "m1");
 assert.equal(replied.messages[1].text, "On it");
+globalThis.document = { createElement() { return { className: "", dataset: {}, style: {}, children: [], append() {} }; } };
+const tags = buildNameTags(data.bots);
+assert.equal(tags.length, 17);
+assert.equal(new Set(tags.map((tag) => tag.dataset.id)).size, 17);
 
 const leaked = sanitizeStatus({
   [ZOE_ID]: { status: "Reading a private calendar", state: "working", updatedAt: "2026-12-06T16:00:00.000Z", notes: "secret" },

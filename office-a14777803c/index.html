@@ -14,8 +14,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 <style>
 :root { color-scheme: dark; --ink: #f6f1ea; --muted: #cbbba6; --paper: rgba(18,16,14,.72); }
+body.view-3d { color-scheme: light; background: #f4f1ea; color: #1c1917; --ink: #1c1917; --muted: #6b635b; --paper: #ffffff; }
+.bar { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 14px; background: #f7f4ef; }
+.brand { font-weight: 750; letter-spacing: -.03em; color: #0f766e; }
+.brand span { margin-left: 8px; color: #1c1917; font-weight: 650; }
+.pill { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #e7e1d8; font-size: 13px; font-weight: 650; }
+.pill[hidden] { display: none; }
+.pill.attn { color: #854d0e; }
+.pill.live i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+.pill.attn { background: #fef3c7; border-color: #f3d48a; }
+.seg { margin-left: auto; display: flex; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid #e7e1d8; }
+.seg button { border: 0; background: transparent; border-radius: 999px; min-height: 32px; padding: 0 12px; font: inherit; font-weight: 650; color: #1c1917; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #1c1917; color: #f7f4ef; }
+#boot { position: fixed; inset: 58px 0 0; z-index: 6; display: grid; place-items: center; align-content: center; gap: 14px; background: #f4f1ea; color: #0f766e; }
+#boot[hidden] { display: none; }
+.barline { width: min(280px, 70vw); height: 8px; border-radius: 99px; background: #e7e1d8; overflow: hidden; }
+#bootBar { display: block; height: 100%; width: 0; background: #14b8a6; }
+#office { position: relative; flex: 1; min-height: 0; }
+#office .gl { width: 100%; height: 100%; display: block; }
+#office .labels { position: absolute; inset: 0; pointer-events: none; }
+.hint3d { position: fixed; left: 16px; bottom: 14px; margin: 0; color: #6b635b; font-size: 13px; pointer-events: none; }
+.nametag { position: relative; min-width: 92px; padding: 6px 10px 7px; border-radius: 12px; background: #fff; color: #1c1917; box-shadow: 0 8px 18px rgba(40,30,20,.12); text-align: center; pointer-events: none; }
+@media (max-width: 720px) {
+  .bar { flex-wrap: wrap; }
+  .seg { width: 100%; margin-left: 0; }
+  .seg button { flex: 1; padding: 0 8px; }
+}
+.nametag b { display: block; font-size: 13px; }
+.nametag span { display: block; margin-top: 1px; color: #6b635b; font-size: 11px; font-weight: 500; }
+.nametag .ndot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #a8a29e; }
+.nametag .ndot.working { background: #16a34a; }
+.nametag .ndot.attention { background: #eab308; }
+.nametag::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: #fff; transform: translateX(-50%) rotate(45deg); }
+body.view-3d dialog::backdrop { background: rgba(28, 25, 23, .12); }
+body.view-3d .sheet { background: #fff; color: #1c1917; border: 0; border-radius: 20px; box-shadow: 0 18px 50px rgba(40,30,20,.16); }
+body.view-3d .kicker { color: #0f766e; }
+body.view-3d .close { background: #f4f1ea; color: #1c1917; }
+body.view-3d textarea { background: #fff; color: #1c1917; border-color: #e7e1d8; }
+body.view-3d .bubble { background: #f4f1ea; }
+body.view-3d .chat-link, body.view-3d .send { background: #0f766e; color: #fff; }
+body.view-photo #office, body.view-photo .hint3d, body.view-photo #boot { display: none; }
+body.view-3d .stage, body.view-3d .teams { display: none; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #100e0c; color: var(--ink); font-family: "DM Sans", "Segoe UI", sans-serif; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -123,15 +172,21 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
 }
 </style>
 </head>
-<body>
-<header class="top">
-  <div>
-    <p class="eyebrow">Private floor</p>
-    <h1>Marwan's office</h1>
+<body class="view-3d">
+<header class="bar">
+  <div class="brand">AI4Executives.com <span>Office</span></div>
+  <p class="pill live"><i></i><span id="memberCount">17 team members</span></p>
+  <p class="pill attn" id="attn" hidden><span id="attnCount"></span></p>
+  <div class="seg" role="tablist" aria-label="View">
+    <button type="button" data-mode="office" aria-pressed="true">Whole office</button>
+    <button type="button" data-mode="tour" aria-pressed="false">Tour</button>
+    <button type="button" data-mode="photo" aria-pressed="false">Photo</button>
   </div>
-  <p class="tally" id="tally">Opening the floor…</p>
 </header>
-<div class="stage" id="stage">
+<div id="boot"><strong>AI4Executives.com</strong><div class="barline"><span id="bootBar"></span></div></div>
+<div id="office"></div>
+<p class="hint3d">Drag to rotate. Tap anyone to open their card.</p>
+<div class="stage" id="stage" hidden>
   <div class="frame" id="frame">
     <div class="drift" id="drift">
     <picture>
@@ -215,7 +270,7 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
     return {
       id: bot.id, name: bot.name, role: bot.role, zone: bot.zone, initials: bot.initials, color: bot.color,
       status: status,
-      state: row.state === "working" ? "working" : "idle",
+      state: row.state === "working" || row.state === "needs-you" ? row.state : "idle",
       updatedAt: typeof row.updatedAt === "string" ? row.updatedAt : bot.updatedAt
     };
   }
@@ -250,7 +305,15 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
   function paint(list, mode) {
     bots = list;
     var working = list.filter(function (bot) { return bot.state === "working"; }).length;
-    tally.textContent = working + " working · " + (list.length - working) + " idle · " + (mode === "live" ? "Live" : "On file");
+    if (tally) tally.textContent = working + " working · " + (list.length - working) + " idle · " + (mode === "live" ? "Live" : "On file");
+    var members = document.getElementById("memberCount");
+    if (members) members.textContent = list.length + " team members";
+    var need = list.filter(function (bot) { return bot.state === "needs-you"; }).length;
+    var attn = document.getElementById("attn");
+    if (attn) {
+      attn.hidden = need === 0;
+      document.getElementById("attnCount").textContent = need + " need your attention";
+    }
     renderPins();
     if (openId && sheet.open) {
       var current = byId(openId);
@@ -271,10 +334,10 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
       node.classList.toggle("is-open", node.getAttribute("data-id") === bot.id);
     });
   }
-  function openSheet(id) {
+  function openSheet(id, force) {
     var bot = byId(id);
     if (!bot) return;
-    if (openId === id && sheet.open) { sheet.close(); return; }
+    if (!force && openId === id && sheet.open) { sheet.close(); return; }
     openId = id;
     primed = false;
     fillSheet(bot);
@@ -344,7 +407,7 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
       } catch (error) { live = null; }
       paint((seeds.bots || []).map(function (bot) { return applyLive(bot, live); }), mode);
     } catch (error) {
-      tally.textContent = "Unavailable";
+      if (tally) tally.textContent = "Unavailable";
     } finally {
       busy = false;
     }
@@ -372,7 +435,9 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
   sheet.addEventListener("close", function () {
     openId = null;
     clearInterval(pollTimer);
+    if (office3d) office3d.setSelected(null);
     pinsEl.querySelectorAll(".pin").forEach(function (node) { node.classList.remove("is-open"); });
+    if (viewMode === "tour") setView("office");
   });
   document.getElementById("composer").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -431,11 +496,78 @@ textarea { min-height: 64px; resize: vertical; padding: 10px; border-radius: 12p
   renderTeams();
   var photo = frame.querySelector("img");
   function showSign() { centerOn(30); }
+  var office3d = null;
+  var viewMode = "office";
+  var tourTimer = 0;
+  var tourIndex = 0;
+  function stopTour() { clearInterval(tourTimer); tourTimer = 0; }
+  function leaveTour() {
+    if (viewMode !== "tour") return;
+    stopTour();
+    viewMode = "office";
+    document.querySelectorAll("[data-mode]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-mode") === "office" ? "true" : "false");
+    });
+  }
+  function startTour() {
+    stopTour();
+    if (!office3d || !bots.length) return;
+    function step() {
+      var bot = bots[tourIndex % bots.length];
+      tourIndex += 1;
+      office3d.focus(bot.id);
+      openSheet(bot.id, true);
+    }
+    step();
+    tourTimer = setInterval(step, 4000);
+  }
+  function setView(next) {
+    viewMode = next;
+    document.querySelectorAll("[data-mode]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.getAttribute("data-mode") === next ? "true" : "false");
+    });
+    document.body.classList.toggle("view-3d", next !== "photo");
+    document.body.classList.toggle("view-photo", next === "photo");
+    document.getElementById("office").hidden = next === "photo";
+    document.getElementById("stage").hidden = next !== "photo";
+    document.querySelector(".hint3d").hidden = next === "photo";
+    if (next === "tour") startTour();
+    else stopTour();
+    if (next === "office" && office3d) office3d.home();
+  }
+  document.querySelector(".seg").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-mode]");
+    if (!button) return;
+    setView(button.getAttribute("data-mode"));
+  });
+  function boot3d() {
+    import("./scene.js").then(function (mod) {
+      if (!mod.canWebGL()) { setView("photo"); document.getElementById("boot").hidden = true; return; }
+      return mod.createOffice(document.getElementById("office"), {
+        bots: bots,
+        reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        onProgress: function (n) { document.getElementById("bootBar").style.width = Math.round(n * 100) + "%"; },
+        onSelect: function (id) { leaveTour(); openSheet(id, true); },
+        onInteract: leaveTour
+      });
+    }).then(function (office) {
+      if (!office) return;
+      office3d = office;
+      office.setBots(bots);
+      document.getElementById("boot").hidden = true;
+    }).catch(function (error) {
+      console.error(error && error.stack ? error.stack : error);
+      setView("photo");
+      document.getElementById("boot").hidden = true;
+    });
+  }
   refresh().then(function () {
     if (photo.complete) showSign();
     else photo.addEventListener("load", showSign);
+    boot3d();
   });
   setInterval(refresh, 60000);
+  window.addEventListener("resize", function () { if (office3d) office3d.resize(); });
 })();
 </script>
 </body>

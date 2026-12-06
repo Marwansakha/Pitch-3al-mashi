@@ -1,8 +1,12 @@
 # Bot office
 
+Characters are from the Ultimate Animated Character pack by [Quaternius](https://quaternius.com), CC0 1.0. The files in `models/` are meshopt-compressed. Furniture, plants, and the room are built in this page. The photo view uses a generated office render stored as `room.jpg` with 2× JPEG, WebP, and AVIF copies.
+
+The main view is a light isometric room. **Photo** in the view toggle shows the cutaway. If WebGL is missing, the photo is the view.
+
 Private floor at `/office-a14777803c/`. It is not linked from the rest of the site, not listed in the sitemap, and sends `noindex,nofollow`.
 
-The page is a photoreal cutaway of the office. Each bot is a pin. `bots.json` is the roster and the seed status. `pins.json` is where each pin sits, in percent of the image.
+The default view is the 3D room. **Photo** keeps the cutaway, and each bot is a pin on that image. `bots.json` is the roster and the seed status. `pins.json` is where each pin sits, in percent of the image. A status of `needs-you` counts toward the attention pill.
 
 The page, the images, and every `/api/office-*` route ask for a passcode. Set these environment variables on the site (scope includes Functions and Edge):
 

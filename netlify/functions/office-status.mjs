@@ -21,7 +21,7 @@ export function sanitizeStatus(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) return out;
   for (const [id, entry] of Object.entries(data)) {
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
-    const state = entry.state === "working" ? "working" : "idle";
+    const state = entry.state === "working" || entry.state === "needs-you" ? entry.state : "idle";
     const status = typeof entry.status === "string" ? entry.status.slice(0, 280) : "";
     const updatedAt = typeof entry.updatedAt === "string" && !Number.isNaN(Date.parse(entry.updatedAt))
       ? entry.updatedAt
