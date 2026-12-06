@@ -1,6 +1,6 @@
 # Bot office
 
-Characters are from the Ultimate Animated Character pack by [Quaternius](https://quaternius.com), CC0 1.0. The files in `models/` are meshopt-compressed. Furniture, plants, and the room are built in this page. The photo view uses a generated office render stored as `room.jpg` with 2× JPEG, WebP, and AVIF copies.
+Characters are from the Ultimate Animated Character pack by [Quaternius](https://quaternius.com), CC0 1.0. The character files in `models/` are meshopt-compressed. Desks, chairs, screens, plants, lamps, the bookcase, the coffee machine, and rugs are from the [Furniture Kit](https://kenney.nl/assets/furniture-kit) by Kenney, CC0 1.0. The photo view uses a generated office render stored as `room.jpg` with 2× JPEG, WebP, and AVIF copies.
 
 The main view is a light isometric room. **Photo** in the view toggle shows the cutaway. If WebGL is missing, the photo is the view.
 

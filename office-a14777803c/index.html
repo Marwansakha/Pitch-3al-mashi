@@ -53,8 +53,9 @@ body.view-3d { color-scheme: light; background: #f4f1ea; color: #1c1917; --ink: 
   .nametag b { font-size: 12px; }
   .nametag span { font-size: 10px; }
 }
-.nametag b { display: block; font-size: 13px; }
-.nametag span { display: block; margin-top: 1px; color: #6b635b; font-size: 11px; font-weight: 500; }
+.nametag b { display: block; font-size: 12px; }
+.nametag span { display: none; margin-top: 1px; color: #6b635b; font-size: 11px; font-weight: 500; }
+.nametag:hover span, .nametag.is-open span { display: block; }
 .nametag .ndot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #a8a29e; }
 .nametag .ndot.working { background: #16a34a; }
 .nametag .ndot.attention { background: #eab308; }
