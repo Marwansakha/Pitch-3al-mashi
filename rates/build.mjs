@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(root, "rates.json"), "utf8"));
-const reserved = new Set(["insights", "fonts"]);
+const reserved = new Set(["insights", "fonts", "featured"]);
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -160,7 +160,7 @@ function growthChart(points) {
   </div>`;
 }
 
-function insightsSection(data) {
+function insightsSection(data, options = {}) {
   const non = data.nonFollowerViews;
   const fol = data.followerViews;
   const nonShare = (non / (non + fol)) * 100;
@@ -254,11 +254,11 @@ function insightsSection(data) {
         <article class="stat wide" data-live-key="countries">
           <div class="stat-top"><p class="kicker">Top countries</p>${see("2", [0.02, 0.2, 0.96, 0.3])}</div>
           ${barList(data.countries, "max", "countries")}
-        </article>
+        </article>${options.omitTopCities ? "" : `
         <article class="stat wide" data-live-key="cities">
           <div class="stat-top"><p class="kicker">Top cities</p></div>
           ${barList(data.cities, "max", "cities")}
-        </article>
+        </article>`}
         <article class="stat wide" data-live-key="languages">
           <div class="stat-top"><p class="kicker">Languages</p>${see("2", [0.02, 0.52, 0.96, 0.18])}</div>
           ${barList(data.languages, "percent", "languages")}
@@ -341,6 +341,25 @@ function rateItem(item, currency, bundle) {
   </li>`;
 }
 
+function featuredSection(items) {
+  const list = items || [];
+  if (!list.length) return "";
+  const cards = list.map((item) => {
+    const position = esc(item.position || "center");
+    return `      <a class="featured-card" href="${esc(item.href)}" target="_blank" rel="noopener">
+        <img src="${esc(item.image)}" width="${Number(item.width)}" height="${Number(item.height)}" alt="${esc(item.alt)}" loading="lazy" decoding="async" style="object-position:${position}">
+        <span class="featured-label">${esc(item.label)}</span>
+        <span class="featured-source">${esc(item.source)}</span>
+      </a>`;
+  }).join("\n");
+  return `    <section class="featured" aria-labelledby="featured-title">
+      <p class="kicker" id="featured-title">Featured</p>
+      <div class="featured-row" tabindex="0" aria-label="Featured">
+${cards}
+      </div>
+    </section>`;
+}
+
 function render(page) {
   const url = pageUrl(page.slug);
   const description = `Collaboration rates for Marwan Abu Sakha. Prices in ${page.currency}, excluding tax. Effective January 2026.`;
@@ -352,7 +371,7 @@ function render(page) {
   const metrics = page.staticStats
     ? staticStatsSection(page.staticStats)
     : page.insights
-      ? insightsSection(page.insights)
+      ? insightsSection(page.insights, { omitTopCities: page.omitTopCities })
       : simpleMetrics(page.metricsImage);
   const insights = page.insights && !page.staticStats ? `<script src="/rates/insights.js" defer></script>\n` : "";
   const script = `${insights}<script src="/js/track.js" defer></script>`;
@@ -411,6 +430,7 @@ function render(page) {
       ${page.description ? "" : `<p class="roles">Founder — Creator — Speaker</p>`}
       ${aboutCopy(page)}
     </section>
+${featuredSection(config.featured)}
     <section class="audience" aria-labelledby="audience-title">
       <p class="kicker" id="audience-title">Audience</p>
       ${audienceCopy(page)}
@@ -450,6 +470,21 @@ ${script}
 </body>
 </html>
 `;
+}
+
+for (const item of config.featured || []) {
+  for (const key of ["label", "source", "href", "image", "alt", "width", "height"]) {
+    if (item[key] == null || item[key] === "") throw new Error("Featured item missing " + key);
+  }
+  const width = Number(item.width);
+  const height = Number(item.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height)) {
+    throw new Error("Featured image dimensions must be numbers");
+  }
+  if (!String(item.image).startsWith("/rates/featured/")) {
+    throw new Error("Featured images must be files under /rates/featured/: " + item.image);
+  }
+  if (!/^https:\/\//.test(item.href)) throw new Error("Featured link must be https: " + item.href);
 }
 
 const slugs = new Set();
