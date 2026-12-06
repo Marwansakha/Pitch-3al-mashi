@@ -415,6 +415,7 @@ function render(page) {
     <p class="mast-meta">Rate card · Effective ${esc(config.effective)}</p>
   </header>
   <div class="layout">
+    <div class="hero">
     <div class="col-a">
     <figure class="portrait">
       <img src="/rates/marwan.jpg" width="576" height="634" alt="Marwan Abu Sakha in a light suit, smiling">
@@ -426,11 +427,6 @@ function render(page) {
       ${page.description ? "" : `<p class="roles">Founder — Creator — Speaker</p>`}
       ${aboutCopy(page)}
     </section>
-${featuredSection(config.featured)}
-    <section class="audience" aria-labelledby="audience-title">
-      <p class="kicker" id="audience-title">Audience</p>
-      ${audienceCopy(page)}
-    </section>${productFitBlock(page)}
     </div>
     <div class="col-b">
     <section class="rates" id="rates" aria-labelledby="rates-title">
@@ -448,6 +444,12 @@ ${featuredSection(config.featured)}
       <p class="fine">Repurposing is included for the first month after posting. To keep using the video after that, 30% of the reel’s contract value is charged.</p>
     </section>
     </div>
+    </div>
+${featuredSection(config.featured)}
+    <section class="audience" aria-labelledby="audience-title">
+      <p class="kicker" id="audience-title">Audience</p>
+      ${audienceCopy(page)}
+    </section>${productFitBlock(page)}
   </div>
   ${metrics}
   <section class="fit" aria-labelledby="fit-title">

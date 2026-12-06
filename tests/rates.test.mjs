@@ -312,6 +312,7 @@ assert.match(css, /\.featured-card img \{[\s\S]*aspect-ratio: 4 \/ 5/);
 assert.match(css, /\.featured-card img \{[\s\S]*object-fit: cover/);
 assert.match(css, /\.featured-card img \{[\s\S]*height: auto/);
 assert.match(css, /\.featured-row \{[\s\S]*overflow-x: auto/);
+assert.match(css, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
 assert.match(css, /scroll-snap-type: x mandatory/);
 assert.match(css, /scrollbar-width: none/);
 
