@@ -19,6 +19,8 @@ assert.equal(routeRatesPath("/mm"), "/rates/mm/index.html");
 assert.equal(routeRatesPath("/mm/"), "/rates/mm/index.html");
 assert.equal(routeRatesPath("/c7"), "/rates/c7/index.html");
 assert.equal(routeRatesPath("/c7/"), "/rates/c7/index.html");
+assert.equal(routeRatesPath("/a8"), "/rates/a8/index.html");
+assert.equal(routeRatesPath("/a8/"), "/rates/a8/index.html");
 assert.equal(routeRatesPath("/kk"), "/rates/kk/index.html");
 assert.equal(routeRatesPath("/kk/"), "/rates/kk/index.html");
 assert.equal(routeRatesPath("/bio"), "/rates/bio/index.html");
@@ -39,6 +41,8 @@ assert.equal(routeRatesPath("/rates/mm"), null);
 assert.equal(routeRatesPath("/rates/mm/"), null);
 assert.equal(routeRatesPath("/rates/c7"), null);
 assert.equal(routeRatesPath("/rates/c7/"), null);
+assert.equal(routeRatesPath("/rates/a8"), null);
+assert.equal(routeRatesPath("/rates/a8/"), null);
 assert.equal(routeRatesPath("/rates/insights.js"), null);
 assert.equal(routeRatesPath("/rates/card.css"), null);
 assert.equal(routeRatesPath("/rates/marwan.jpg"), null);
@@ -101,6 +105,16 @@ for (const publicUrl of [
 ]) {
   const resolved = await resolveCard(publicUrl);
   assert.equal(resolved.file.endsWith(`${path.sep}rates${path.sep}c7${path.sep}index.html`), true, publicUrl);
+  assert.match(resolved.html, /<meta name="robots" content="noindex">/, publicUrl);
+  assert.equal(resolved.robots, "noindex", publicUrl + " " + resolved.servedPath);
+}
+
+for (const publicUrl of [
+  "https://marwandoesai.com/rates/a8/",
+  "https://rates.marwandoesai.com/a8/"
+]) {
+  const resolved = await resolveCard(publicUrl);
+  assert.equal(resolved.file.endsWith(`${path.sep}rates${path.sep}a8${path.sep}index.html`), true, publicUrl);
   assert.match(resolved.html, /<meta name="robots" content="noindex">/, publicUrl);
   assert.equal(resolved.robots, "noindex", publicUrl + " " + resolved.servedPath);
 }
