@@ -3,6 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import handler, { sanitizeStatus, ZOE_ID } from "../netlify/functions/office-status.mjs";
+import login from "../netlify/functions/office-login.mjs";
+import message from "../netlify/functions/office-message.mjs";
+import thread from "../netlify/functions/office-thread.mjs";
+import gate from "../netlify/edge-functions/office-gate.mjs";
+import { signSession, COOKIE } from "../netlify/lib/office-auth.mjs";
+import { appendThread, botReply } from "../netlify/lib/office-thread.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "office-a14777803c/bots.json"), "utf8"));
@@ -67,9 +73,9 @@ assert.match(html, /\/api\/office-status/);
 assert.match(html, /Voice calls start from the chat\./);
 assert.match(html, /status: "Private"/);
 assert.match(html, /AI4Executives\.com/);
-assert.match(html, /three@0\.170\.0/);
-const sceneJs = fs.readFileSync(path.join(root, "office-a14777803c/scene.js"), "utf8");
-assert.match(sceneJs, /AI4Executives\.com/);
+assert.match(html, /Open chat in Grok Bot/);
+assert.match(html, /room-2x\.avif 2560w/);
+assert.equal(html.includes("three@"), false);
 assert.equal(html.includes('href="/bio"'), false);
 assert.equal(html.includes('href="/tiktok"'), false);
 assert.equal(html.includes("grok-workshop"), false);
@@ -86,9 +92,47 @@ assert.match(readme, /store/i);
 assert.match(readme, /name: "office"/);
 assert.match(readme, /setJSON\("status"/);
 assert.match(readme, /netlify blobs:set office status/);
+assert.match(readme, /OFFICE_PASSCODE/);
+assert.match(readme, /scripts\/reply\.mjs/);
 assert.equal(fn.includes("setJSON"), false);
 assert.equal(fn.includes(".set("), false);
 assert.match(fn, /path: "\/api\/office-status"/);
+
+const pins = JSON.parse(fs.readFileSync(path.join(root, "office-a14777803c/pins.json"), "utf8"));
+assert.equal(pins.length, 17);
+const pinIds = new Set(pins.map((pin) => pin.id));
+assert.equal(pinIds.size, 17);
+data.bots.forEach((bot) => assert.equal(pinIds.has(bot.id), true, bot.name));
+function pinBoxes(imgW) {
+  const imgH = imgW * 720 / 1280;
+  return pins.map((pin) => {
+    const width = 36 + String(pin.label || "").length * 7.2;
+    const cx = pin.x / 100 * imgW;
+    const cy = pin.y / 100 * imgH;
+    const left = pin.x > 72 ? cx - width + 16 : cx - 16;
+    return { label: pin.label, left, right: left + width, top: cy - 16, bottom: cy + 16 };
+  });
+}
+function assertClear(imgW) {
+  const boxes = pinBoxes(imgW);
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      assert.equal(overlapX > 2 && overlapY > 2, false, a.label + " overlaps " + b.label + " at " + imgW);
+    }
+  }
+}
+assertClear(1280);
+assertClear(900);
+
+const replied = appendThread({ messages: [{ id: "m1", from: "marwan", text: "Hi", at: "2026-12-06T16:00:00.000Z" }] }, botReply("On it", "m1", "2026-12-06T16:01:00.000Z"));
+assert.equal(replied.messages.length, 2);
+assert.equal(replied.messages[1].from, "bot");
+assert.equal(replied.messages[1].replyTo, "m1");
+assert.equal(replied.messages[1].text, "On it");
 
 const leaked = sanitizeStatus({
   [ZOE_ID]: { status: "Reading a private calendar", state: "working", updatedAt: "2026-12-06T16:00:00.000Z", notes: "secret" },
@@ -105,10 +149,55 @@ assert.deepEqual(sanitizeStatus([]), {});
 
 const denied = await handler(new Request("http://local/api/office-status", { method: "POST" }));
 assert.equal(denied.status, 405);
-const missing = await handler(new Request("http://local/api/office-status"));
-assert.equal(missing.status, 500);
-const body = await missing.json();
-assert.equal(body.error, "unavailable");
+const locked = await handler(new Request("http://local/api/office-status"));
+assert.equal(locked.status, 403);
+const lockedBody = await locked.json();
+assert.equal(lockedBody.error, "unavailable");
+
+process.env.OFFICE_PASSCODE = "office-test-pass";
+process.env.OFFICE_COOKIE_SECRET = "office-test-secret";
+const noCookie = await handler(new Request("http://local/api/office-status"));
+assert.equal(noCookie.status, 401);
+const token = await signSession(Date.parse("2026-12-06T16:00:00.000Z"));
+const authed = await handler(new Request("http://local/api/office-status", { headers: { cookie: COOKIE + "=" + token } }));
+assert.equal(authed.status, 500);
+const messageDenied = await message(new Request("http://local/api/office-message", { method: "POST", body: "{}" }));
+delete process.env.OFFICE_PASSCODE;
+const messageLocked = await message(new Request("http://local/api/office-message", {
+  method: "POST",
+  headers: { cookie: COOKIE + "=" + token },
+  body: JSON.stringify({ botId: ZOE_ID, text: "hello" })
+}));
+assert.equal(messageLocked.status, 403);
+process.env.OFFICE_PASSCODE = "office-test-pass";
+const threadDenied = await thread(new Request("http://local/api/office-thread?botId=" + ZOE_ID));
+assert.equal(threadDenied.status, 401);
+const wrong = await login(new Request("http://local/api/office-login", { method: "POST", body: JSON.stringify({ code: "nope" }) }));
+assert.equal(wrong.status, 401);
+const right = await login(new Request("http://local/api/office-login", { method: "POST", body: JSON.stringify({ code: "office-test-pass" }) }));
+assert.equal(right.status, 200);
+assert.match(right.headers.get("set-cookie"), /HttpOnly/);
+assert.match(right.headers.get("set-cookie"), /Secure/);
+assert.match(right.headers.get("set-cookie"), /SameSite=Strict/);
+delete process.env.OFFICE_PASSCODE;
+const unset = await login(new Request("http://local/api/office-login", { method: "POST", body: JSON.stringify({ code: "office-test-pass" }) }));
+assert.equal(unset.status, 403);
+
+const nextCalls = [];
+const opened = await gate(new Request("http://local/office-a14777803c/"), { next: async () => { nextCalls.push(1); return new Response("office"); } });
+assert.equal(nextCalls.length, 0);
+assert.match(await opened.text(), /Office locked/);
+process.env.OFFICE_PASSCODE = "office-test-pass";
+const form = await gate(new Request("http://local/office-a14777803c/"), { next: async () => new Response("office") });
+assert.match(await form.text(), /Passcode/);
+const passed = await gate(new Request("http://local/office-a14777803c/", { headers: { cookie: COOKIE + "=" + token } }), {
+  next: async () => new Response("office-floor", { headers: { "content-type": "text/html" } })
+});
+assert.equal(await passed.text(), "office-floor");
+assert.match(passed.headers.get("cache-control"), /no-store/);
+delete process.env.OFFICE_PASSCODE;
+delete process.env.OFFICE_COOKIE_SECRET;
+assert.equal(messageDenied.status, 401);
 
 function htmlFiles(dir, out) {
   for (const name of fs.readdirSync(dir)) {

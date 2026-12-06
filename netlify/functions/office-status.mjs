@@ -1,4 +1,5 @@
 import { getStore } from "@netlify/blobs";
+import { requireOffice } from "../lib/office-auth.mjs";
 
 export const ZOE_ID = "6d6c1ce3-5f74-49ad-9cb2-9d6758316444";
 const STORE = "office";
@@ -39,6 +40,8 @@ export function sanitizeStatus(data) {
 
 export default async function handler(request) {
   if (!request || request.method !== "GET") return json({ error: "method" }, 405);
+  const denied = await requireOffice(request);
+  if (denied) return denied;
   try {
     const store = getStore({ name: STORE, consistency: "strong" });
     const data = await store.get(KEY, { type: "json" });
