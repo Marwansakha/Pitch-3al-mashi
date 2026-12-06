@@ -93,7 +93,7 @@ assert.equal(mm.includes(">746<"), false);
 assert.match(mm, /<figcaption>Top countries<\/figcaption>/);
 assert.equal(mm.includes("<figcaption>Top cities</figcaption>"), false);
 assert.equal(mm.includes("insight-1.webp"), false);
-assert.match(mm, /<p class="kicker">Top cities<\/p>/);
+assert.equal(mm.includes("<p class=\"kicker\">Top cities</p>"), false);
 assert.equal((mm.match(/<figure id="shot-/g) || []).length, 8);
 assert.equal((c7.match(/<figure id="shot-/g) || []).length, 8);
 assert.equal(c7.includes("Bio link taps"), false);
@@ -105,7 +105,7 @@ assert.match(mm, /aria-label="See screenshot"/);
 assert.match(mm, /69\.9%/);
 assert.match(mm, /30\.1%/);
 assert.match(mm, /28\.5%/);
-assert.match(mm, /21\.7%/);
+assert.equal(mm.includes("21.7%"), false);
 assert.match(mm, /78\.7%/);
 assert.match(mm, /prefers-reduced-motion|insights\.js/);
 assert.match(css, /prefers-reduced-motion:\s*reduce/);
@@ -164,14 +164,13 @@ function section(html, className) {
 assert.equal(section(c7, "about"), section(standard, "about"));
 assert.equal(section(c7, "audience"), section(standard, "audience"));
 assert.equal(section(c7, "usage"), section(standard, "usage"));
-function withoutTopCities(html) {
-  return html.replace(/\s*<article class="stat wide" data-live-key="cities">[\s\S]*?<\/article>/, "");
-}
-assert.match(mm, /<p class="kicker">Top cities<\/p>/);
+assert.equal(mm.includes("Top cities"), false);
+assert.equal(mm.includes('data-live-key="cities"'), false);
+assert.equal(mm.includes('data-metric-group="cities"'), false);
 assert.equal(c7.includes("Top cities"), false);
 assert.equal(c7.includes('data-live-key="cities"'), false);
 assert.equal(c7.includes('data-metric-group="cities"'), false);
-assert.equal(section(c7, "insights"), withoutTopCities(section(mm, "insights")));
+assert.equal(section(c7, "insights"), section(mm, "insights"));
 assert.match(c7, /Prices are in AED and exclude applicable taxes/);
 assert.match(c7, /Prices in AED, excluding tax/);
 assert.match(c7, /10,000<span class="cur">AED<\/span>/);

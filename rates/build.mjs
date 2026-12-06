@@ -160,7 +160,7 @@ function growthChart(points) {
   </div>`;
 }
 
-function insightsSection(data, options = {}) {
+function insightsSection(data) {
   const non = data.nonFollowerViews;
   const fol = data.followerViews;
   const nonShare = (non / (non + fol)) * 100;
@@ -254,11 +254,7 @@ function insightsSection(data, options = {}) {
         <article class="stat wide" data-live-key="countries">
           <div class="stat-top"><p class="kicker">Top countries</p>${see("2", [0.02, 0.2, 0.96, 0.3])}</div>
           ${barList(data.countries, "max", "countries")}
-        </article>${options.omitTopCities ? "" : `
-        <article class="stat wide" data-live-key="cities">
-          <div class="stat-top"><p class="kicker">Top cities</p></div>
-          ${barList(data.cities, "max", "cities")}
-        </article>`}
+        </article>
         <article class="stat wide" data-live-key="languages">
           <div class="stat-top"><p class="kicker">Languages</p>${see("2", [0.02, 0.52, 0.96, 0.18])}</div>
           ${barList(data.languages, "percent", "languages")}
@@ -371,7 +367,7 @@ function render(page) {
   const metrics = page.staticStats
     ? staticStatsSection(page.staticStats)
     : page.insights
-      ? insightsSection(page.insights, { omitTopCities: page.omitTopCities })
+      ? insightsSection(page.insights)
       : simpleMetrics(page.metricsImage);
   const insights = page.insights && !page.staticStats ? `<script src="/rates/insights.js" defer></script>\n` : "";
   const script = `${insights}<script src="/js/track.js" defer></script>`;
