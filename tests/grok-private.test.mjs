@@ -108,6 +108,8 @@ for (const file of [
   "links/index.html",
   "tiktok/index.html",
   "tiktok/videos/index.html",
+  "facebook/index.html",
+  "facebook/videos/index.html",
   "grok-workshop/index.html",
   "grok-workshop/register/index.html",
   "grok-workshop/thanks/index.html",
