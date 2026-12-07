@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "how-ready-is-your-project",
+      "title": "من اسهل الطرق لتشوف كيف جاهزية مشروعك 🫡",
+      "titleEn": "One of the easiest ways to see how ready your project is",
+      "thumbnail": "/links/thumbs/how-ready-is-your-project.jpg",
+      "date": "2026-12-07",
+      "postedAt": "2026-12-07T18:49:50+03:00",
+      "tags": [
+        "AI",
+        "AI Agents",
+        "Business"
+      ],
+      "description": "من أسهل الطرق تشوف كيف جاهزية مشروعك لوكلاء الذكاء الاصطناعي (B2A). 42% من المستهلكين في 2026.",
+      "descriptionEn": "One of the easiest ways to see how ready your business is for AI agents (B2A). 42% of consumers in 2026.",
+      "videoUrl": "https://www.instagram.com/reel/DgpyUZNqPKx/"
+    },
+    {
       "slug": "invest-or-not-7",
       "title": "بتستثمر ولا ما بتستثمر؟ مع وليد عنتبلي — ٢",
       "titleEn": "Pitch 3al Mashi with Walid Antabli (HalaPop), part 2",
