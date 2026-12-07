@@ -134,9 +134,12 @@ assert.match(videosPage, /name="description" content="فيديوهات مروا�
 assert.match(videosPage, /property="og:url" content="https:\/\/marwandoesai\.com\/facebook\/videos"/);
 assert.match(videosPage, /rel="canonical" href="https:\/\/marwandoesai\.com\/facebook\/videos"/);
 assert.match(videosPage, /Video links \| Facebook/);
-assert.match(videosPage, /content\/videos\.json/);
-assert.equal(videosPage.includes("videos.json"), true);
-assert.equal(videosPage.includes('"videos"'), false);
+assert.match(videosPage, /<script src="\/js\/facebook-grid\.js" defer><\/script>/);
+assert.match(html, /<script src="\/js\/facebook-grid\.js" defer><\/script>/);
+assert.match(html, /<section class="reels"/);
+assert.match(html, /id="grid"/);
+assert.match(html, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+assert.match(html, /aspect-ratio:9\/16/);
 assert.match(videosPage, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 assert.match(videosPage, /aspect-ratio:9\/16/);
 assert.match(videosPage, /gap:2px/);
@@ -144,27 +147,80 @@ assert.match(videosPage, /href="\/facebook"/);
 assert.match(videosPage, /<script src="\/js\/track\.js" defer><\/script>/);
 assert.equal(videosPage.includes("/tiktok"), false);
 assert.equal(videosPage.includes('href="/bio"'), false);
+assert.equal(videosPage.includes("facebookUrl"), false);
 assert.equal(bio.includes("facebook/videos"), false);
+assert.equal(bio.includes("facebookUrl"), false);
+assert.match(readme, /Adding `facebookUrl` to a video puts it on `\/facebook`/);
 
-const start = videosPage.indexOf("function postedTime");
-const end = videosPage.indexOf("function safeThumb");
-assert.ok(start > 0 && end > start);
-const context = { Date, String };
-vm.createContext(context);
-vm.runInContext(
-  videosPage.slice(start, end) +
-    "\nthis.postedTime = postedTime; this.sortVideos = sortVideos; this.videoHref = videoHref;",
-  context
-);
-const sorted = context.sortVideos(data.videos.filter((video) => video && video.slug && video.title));
-assert.equal(sorted[0].slug, "how-ready-is-your-project");
-assert.equal(sorted[1].slug, "invest-or-not-7");
-assert.ok(context.postedTime(sorted[0]) >= context.postedTime(sorted[1]));
-assert.equal(context.videoHref("invest-or-not-5"), "/bio/invest-or-not-5");
-assert.equal(context.videoHref("a b"), "/bio/a%20b");
-for (let i = 1; i < sorted.length; i++) {
-  assert.ok(context.postedTime(sorted[i - 1]) >= context.postedTime(sorted[i]));
+const tiktokVideos = fs.readFileSync(path.join(root, "tiktok/videos/index.html"), "utf8");
+assert.equal(tiktokVideos.includes("facebookUrl"), false);
+assert.match(tiktokVideos, /return v && v\.slug && v\.title/);
+const titled = data.videos.filter((video) => video && video.slug && video.title);
+assert.equal(titled.length, 43);
+const facebookEntries = titled.filter((video) => Object.hasOwn(video, "facebookUrl"));
+assert.deepEqual(facebookEntries.map((video) => [video.slug, video.facebookUrl]), [
+  ["new-type-of-company", "https://www.facebook.com/reel/2132912900930311"],
+  ["ai-usage-arab-countries", "https://www.facebook.com/reel/4132131717089494"]
+]);
+
+const gridScript = fs.readFileSync(path.join(root, "js/facebook-grid.js"), "utf8");
+assert.match(gridScript, /content\/videos\.json/);
+assert.match(html, /src=facebook/);
+assert.match(videosPage, /<script src="\/js\/track\.js" defer><\/script>/);
+const sandbox = { URL, Date, String };
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(gridScript, sandbox);
+const api = sandbox.P3MFacebookGrid;
+const picked = api.facebookVideos(data.videos);
+assert.deepEqual(picked.map((video) => video.slug), ["new-type-of-company", "ai-usage-arab-countries"]);
+assert.equal(api.facebookUrl(picked[0]), "https://www.facebook.com/reel/2132912900930311");
+assert.equal(api.facebookUrl(picked[1]), "https://www.facebook.com/reel/4132131717089494");
+assert.equal(api.facebookUrl({ facebookUrl: "javascript:alert(1)" }), "");
+assert.equal(api.facebookUrl({ facebookUrl: "http://www.facebook.com/reel/1" }), "");
+assert.equal(api.facebookUrl({ facebookUrl: "" }), "");
+assert.equal(api.facebookVideos([{ slug: "x", title: "y" }]).length, 0);
+assert.ok(api.postedTime(picked[0]) >= api.postedTime(picked[1]));
+
+function domNode(tag) {
+  return {
+    tag,
+    className: "",
+    attrs: {},
+    children: [],
+    text: "",
+    set textContent(value) {
+      this.text = value;
+      this.children = [];
+    },
+    get textContent() { return this.text; },
+    setAttribute(name, value) { this.attrs[name] = value; },
+    getAttribute(name) { return this.attrs[name]; },
+    appendChild(child) { this.children.push(child); },
+    addEventListener() {},
+    remove() {}
+  };
 }
+const doc = { createElement: domNode };
+const grid = domNode("div");
+api.render(doc, grid, [], "en");
+assert.equal(grid.attrs["aria-busy"], "false");
+assert.equal(grid.children.length, 1);
+assert.equal(grid.children[0].className, "empty");
+assert.equal(grid.children[0].text, "No Facebook videos yet.");
+api.render(doc, grid, picked, "ar");
+assert.equal(grid.children.length, 2);
+assert.deepEqual(grid.children.map((tile) => tile.attrs.href), [
+  "https://www.facebook.com/reel/2132912900930311",
+  "https://www.facebook.com/reel/4132131717089494"
+]);
+for (const tile of grid.children) {
+  assert.equal(tile.className, "tile");
+  assert.equal(tile.attrs.target, "_blank");
+  assert.match(tile.attrs.rel, /noopener/);
+  assert.equal(tile.tag, "a");
+}
+assert.equal(grid.children[0].attrs["aria-label"], "نوع جديد من الشركات");
 
 const copyStart = html.indexOf('var btn = document.getElementById("copyEmail")');
 const copyEnd = html.indexOf("</script>", copyStart);

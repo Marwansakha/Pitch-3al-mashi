@@ -6,6 +6,7 @@ The site is a static page for Pitch على الماشي, plus a link-in-bio page
 - Video links: `/bio` (Instagram or TikTok bio). Exact `/links` redirects to `/bio`.
 - TikTok link-in-bio: `/tiktok`. The portrait video grid is `/tiktok/videos`.
 - Facebook link-in-bio: `/facebook`. The portrait video grid is `/facebook/videos`.
+- Adding `facebookUrl` to a video puts it on `/facebook`.
 - One video: `/bio/video-slug`. An older `/links/video-slug` link still opens that video.
 - Rate card: `/rates`. Private per-brand pages are generated from `rates/rates.json`. See `rates/README.md`. They are not linked from the other pages and they are not in the sitemap.
 
