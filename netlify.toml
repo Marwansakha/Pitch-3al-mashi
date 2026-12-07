@@ -139,6 +139,22 @@
   status = 200
   force = true
 
+# The Facebook link-in-bio is a real file. Force the bare path so
+# /facebook returns 200, same as /facebook/. Listed after /tiktok so
+# it cannot catch that path.
+[[redirects]]
+  from = "/facebook"
+  to = "/facebook/index.html"
+  status = 200
+  force = true
+
+# The portrait video grid. Exact, so it does not catch /facebook itself.
+[[redirects]]
+  from = "/facebook/videos"
+  to = "/facebook/videos/index.html"
+  status = 200
+  force = true
+
 # The investor directory moved to /pef-startups. Old links 301 there.
 # The bare path still serves the page file, same as /pef-startups/.
 [[redirects]]

@@ -208,7 +208,7 @@ footer a{color:var(--muted);text-decoration:none}
       var visit = "direct/original";
       try {
         var stored = sessionStorage.getItem("mda-workshop-src") || "";
-        if (stored === "tiktok" || stored === "instagram-bio") visit = stored;
+        if (stored === "tiktok" || stored === "facebook" || stored === "instagram-bio") visit = stored;
       } catch (err) {}
       var body = JSON.stringify({
         email: String(form.elements.email.value || "").trim(),

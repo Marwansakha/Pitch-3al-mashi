@@ -49,6 +49,12 @@ assert.equal(areaFromPath("/tiktok/extra", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok/videos", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok/videos/", "marwandoesai.com"), "tiktok");
 assert.equal(areaFromPath("/tiktok?src=tiktok", "marwandoesai.com"), "tiktok");
+assert.equal(areaFromPath("/facebook", "marwandoesai.com"), "facebook");
+assert.equal(areaFromPath("/facebook/", "marwandoesai.com"), "facebook");
+assert.equal(areaFromPath("/facebook/extra", "marwandoesai.com"), "facebook");
+assert.equal(areaFromPath("/facebook/videos", "marwandoesai.com"), "facebook");
+assert.equal(areaFromPath("/facebook/videos/", "marwandoesai.com"), "facebook");
+assert.equal(areaFromPath("/facebook?src=facebook", "marwandoesai.com"), "facebook");
 assert.equal(areaFromPath("/rates", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/rates/mm", "marwandoesai.com"), "rates");
 assert.equal(areaFromPath("/rates/c7", "marwandoesai.com"), "rates");
@@ -180,6 +186,7 @@ assert.equal(single[0].area, "mirofish");
 assert.equal(buildEvents({ events: [{ t: "pv", path: "/", vid: "no" }] }, { host: "marwandoesai.com", now: now }).length, 0);
 
 assert.equal(visitSource("tiktok"), "tiktok");
+assert.equal(visitSource("facebook"), "facebook");
 assert.equal(visitSource("bio"), "instagram-bio");
 assert.equal(visitSource("instagram"), "instagram-bio");
 assert.equal(visitSource("instagram-bio"), "instagram-bio");
@@ -187,6 +194,8 @@ assert.equal(visitSource("direct/original"), "direct/original");
 assert.equal(visitSource("other"), "");
 assert.equal(sourceFromSearch("?src=tiktok&utm_medium=bio"), "tiktok");
 assert.equal(sourceFromSearch("utm_source=tiktok&utm_medium=bio"), "tiktok");
+assert.equal(sourceFromSearch("?src=facebook&utm_medium=bio"), "facebook");
+assert.equal(sourceFromSearch("utm_source=facebook&utm_medium=bio"), "facebook");
 assert.equal(sourceFromSearch("?src=bio"), "instagram-bio");
 assert.equal(sourceFromSearch("?utm_source=instagram&utm_medium=bio"), "instagram-bio");
 assert.equal(sourceFromSearch(""), "");
@@ -194,6 +203,10 @@ const tiktokVisit = buildEvents({ t: "pv", path: "/grok-workshop?src=tiktok", vi
 assert.equal(tiktokVisit[0].path, "/grok-workshop");
 assert.equal(tiktokVisit[0].area, "workshop");
 assert.equal(tiktokVisit[0].src, "tiktok");
+const facebookVisit = buildEvents({ t: "pv", path: "/grok-workshop?src=facebook", vid: "abcdefgh", src: "facebook" }, { host: "marwandoesai.com", now: now });
+assert.equal(facebookVisit[0].path, "/grok-workshop");
+assert.equal(facebookVisit[0].area, "workshop");
+assert.equal(facebookVisit[0].src, "facebook");
 const bioVisit = buildEvents({ t: "click", path: "/grok-workshop/register", vid: "abcdefgh", label: "احجز", src: "bio" }, { host: "marwandoesai.com", now: now });
 assert.equal(bioVisit[0].src, "instagram-bio");
 const directVisit = buildEvents({ t: "pv", path: "/grok-workshop", vid: "abcdefgh" }, { host: "marwandoesai.com", now: now });
@@ -212,6 +225,14 @@ assert.equal(capped.length, MAX_DAY_EVENTS);
 assert.equal(capped[0].n, 1);
 assert.equal(capped[capped.length - 1].n, "new");
 assert.equal(appendEvents(null, [{ t: "pv" }]).length, 1);
+
+const clientTrack = fs.readFileSync(path.join(root, "js/track.js"), "utf8");
+assert.match(clientTrack, /if \(key === "tiktok"\) return "tiktok";/);
+assert.match(clientTrack, /if \(key === "facebook"\) return "facebook";/);
+const register = fs.readFileSync(path.join(root, "grok-workshop/register/index.html"), "utf8");
+const thanks = fs.readFileSync(path.join(root, "grok-workshop/thanks/index.html"), "utf8");
+assert.match(register, /stored === "tiktok" \|\| stored === "facebook" \|\| stored === "instagram-bio"/);
+assert.match(thanks, /stored === "tiktok" \|\| stored === "facebook" \|\| stored === "instagram-bio"/);
 
 const tag = '<script src="/js/track.js" defer></script>';
 for (const file of [

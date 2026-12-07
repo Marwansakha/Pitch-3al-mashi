@@ -74,6 +74,7 @@
     function namedSource(value) {
       var key = String(value || "").trim().toLowerCase();
       if (key === "tiktok") return "tiktok";
+      if (key === "facebook") return "facebook";
       if (key === "bio" || key === "instagram" || key === "instagram-bio") return "instagram-bio";
       return "";
     }

@@ -80,6 +80,8 @@ const bioSplat = pathRules.findIndex((rule) => rule.from === "/bio/*" && rule.st
 const linksSplat = pathRules.findIndex((rule) => rule.from === "/links/*" && rule.status === 200 && rule.to === "/links/index.html" && !rule.force);
 const tiktokBare = pathRules.findIndex((rule) => rule.from === "/tiktok" && rule.force && rule.status === 200 && rule.to === "/tiktok/index.html");
 const tiktokVideos = pathRules.findIndex((rule) => rule.from === "/tiktok/videos" && rule.force && rule.status === 200 && rule.to === "/tiktok/videos/index.html");
+const facebookBare = pathRules.findIndex((rule) => rule.from === "/facebook" && rule.force && rule.status === 200 && rule.to === "/facebook/index.html");
+const facebookVideos = pathRules.findIndex((rule) => rule.from === "/facebook/videos" && rule.force && rule.status === 200 && rule.to === "/facebook/videos/index.html");
 
 assert.ok(linksExact >= 0, "exact /links redirects to /bio and is forced");
 assert.ok(linksSlash > linksExact, "/links/ redirects to /bio after the exact rule");
@@ -87,6 +89,8 @@ assert.ok(bio > linksSlash && bioSlash > bio && bioSplat > bioSlash, "/bio rules
 assert.ok(linksSplat > bioSplat, "/links/* follows /bio so it cannot catch /bio or exact /links first");
 assert.ok(tiktokBare > linksSplat, "/tiktok rewrite comes after the /bio and /links rules");
 assert.ok(tiktokVideos > tiktokBare, "/tiktok/videos rewrite comes after the exact /tiktok rule");
+assert.ok(facebookBare > tiktokVideos, "/facebook rewrite comes after the /tiktok rules");
+assert.ok(facebookVideos > facebookBare, "/facebook/videos rewrite comes after the exact /facebook rule");
 
 const videos = JSON.parse(fs.readFileSync(path.join(root, "content/videos.json"), "utf8")).videos;
 const slug = videos.find((video) => video.slug === "google-maps-leads").slug;
@@ -139,6 +143,10 @@ expectServe("/tiktok", "tiktok/index.html");
 expectServe("/tiktok/", "tiktok/index.html");
 expectServe("/tiktok/videos", "tiktok/videos/index.html");
 expectServe("/tiktok/videos/", "tiktok/videos/index.html");
+expectServe("/facebook", "facebook/index.html");
+expectServe("/facebook/", "facebook/index.html");
+expectServe("/facebook/videos", "facebook/videos/index.html");
+expectServe("/facebook/videos/", "facebook/videos/index.html");
 
 const homeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const bioHtml = fs.readFileSync(path.join(root, "links/index.html"), "utf8");
@@ -246,6 +254,26 @@ assert.equal(tiktokVideosPage.status, 200);
 assert.equal(tiktokVideosPage.location, null);
 assert.ok(tiktokVideosPage.text.includes("content/videos.json"));
 assert.ok(tiktokVideosPage.text.includes("aspect-ratio:9/16"));
+
+const facebookPage = await request("/facebook", "manual");
+assert.equal(facebookPage.status, 200);
+assert.equal(facebookPage.location, null);
+assert.ok(facebookPage.text.includes("وفر ساعتين من يومك"));
+assert.ok(facebookPage.text.includes('href="/grok-workshop?src=facebook&amp;utm_source=facebook&amp;utm_medium=bio"'));
+const facebookSlash = await request("/facebook/", "manual");
+assert.equal(facebookSlash.status, 200);
+assert.equal(facebookSlash.location, null);
+assert.ok(facebookSlash.text.includes("روابط الفيديوهات"));
+assert.ok(facebookSlash.text.includes('href="/facebook/videos"'));
+const facebookVideosPage = await request("/facebook/videos", "manual");
+assert.equal(facebookVideosPage.status, 200);
+assert.equal(facebookVideosPage.location, null);
+assert.ok(facebookVideosPage.text.includes("content/videos.json"));
+assert.ok(facebookVideosPage.text.includes("aspect-ratio:9/16"));
+const facebookVideosSlash = await request("/facebook/videos/", "manual");
+assert.equal(facebookVideosSlash.status, 200);
+assert.equal(facebookVideosSlash.location, null);
+assert.ok(facebookVideosSlash.text.includes('href="/facebook"'));
 
 server.close();
 console.log("routing tests passed (" + videos.length + " videos, slug " + slug + ")");

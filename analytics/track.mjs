@@ -80,6 +80,7 @@ export function cleanRef(referrer) {
 
 const VISIT_SOURCES = {
   tiktok: "tiktok",
+  facebook: "facebook",
   bio: "instagram-bio",
   instagram: "instagram-bio",
   "instagram-bio": "instagram-bio",
@@ -108,6 +109,7 @@ export function areaFromPath(path, host) {
   if (clean === "/grok-private" || clean.startsWith("/grok-private/")) return "grok-private";
   if (clean === "/mirofish-howto" || clean.startsWith("/mirofish-howto/")) return "mirofish";
   if (clean === "/tiktok" || clean.startsWith("/tiktok/")) return "tiktok";
+  if (clean === "/facebook" || clean.startsWith("/facebook/")) return "facebook";
   return "other";
 }
 
