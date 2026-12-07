@@ -146,6 +146,7 @@ for (const file of ["index.html", "links/index.html", "grok-workshop/index.html"
   assert.equal(html.includes("/rates/mm"), false, file + " links the private page");
   assert.equal(html.includes("/rates/c7"), false, file + " links the private page");
   assert.equal(html.includes("/rates/a8"), false, file + " links the private page");
+  assert.equal(html.includes("/rates/about"), false, file + " links the media kit");
   assert.equal(html.includes('href="/rates"'), false, file + " links the rate card");
 }
 assert.equal(standard.includes("/rates/mm"), false);
@@ -316,5 +317,163 @@ assert.match(css, /\.featured-row \{[\s\S]*overflow-x: auto/);
 assert.match(css, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
 assert.match(css, /scroll-snap-type: x mandatory/);
 assert.match(css, /scrollbar-width: none/);
+
+const about = fs.readFileSync(path.join(root, "rates/about/index.html"), "utf8");
+const videosDoc = JSON.parse(fs.readFileSync(path.join(root, "content/videos.json"), "utf8"));
+const a8Page = ratesConfig.pages.find((page) => page.slug === "a8");
+
+assert.match(about, /<meta name="robots" content="noindex">/);
+assert.equal(about.match(/<title>([^<]*)<\/title>/)[1], "Marwan Abu Sakha · Media kit");
+assert.match(about, /<link rel="canonical" href="https:\/\/marwandoesai\.com\/rates\/about">/);
+assert.equal(about.includes("og.jpg"), false);
+assert.match(about, /property="og:image" content="https:\/\/marwandoesai\.com\/rates\/marwan\.jpg"/);
+assert.match(about, /property="og:image:alt" content="Marwan Abu Sakha in a light suit, smiling"/);
+assert.match(about, /name="twitter:image:alt" content="Marwan Abu Sakha in a light suit, smiling"/);
+
+const introAt = about.indexOf('id="intro"');
+const makesAt = about.indexOf('id="makes"');
+const metricsAt = about.indexOf('id="metrics"');
+const audienceAt = about.indexOf('class="audience"');
+const featuredAt = about.indexOf('class="featured"');
+assert.ok(introAt !== -1 && makesAt > introAt && metricsAt > makesAt && audienceAt > metricsAt && featuredAt > audienceAt);
+
+assert.match(about, /I make short videos on business and entrepreneurship in Arabic, and I share everyday money and life lessons in Jordanian Arabic\./);
+assert.match(about, /I host Pitch 3al Mashi and a YouTube podcast\./);
+assert.match(about, /href="https:\/\/www\.instagram\.com\/sakhamarwan\/"/);
+assert.match(about, /@sakhamarwan/);
+
+function workCard(html, title) {
+  const cards = html.split('<article class="work">').slice(1).map((part) => {
+    return `<article class="work">${part.split("</article>")[0]}</article>`;
+  });
+  const card = cards.find((item) => item.includes(`<h3>${title}</h3>`));
+  assert.ok(card, title);
+  return card;
+}
+
+const talkingCard = workCard(about, "Talking-head reels");
+const founderCard = workCard(about, "Pitch 3al Mashi founder episodes");
+const podcastCard = workCard(about, "YouTube podcast");
+const tutorialCard = workCard(about, "AI and Grok Bot tutorials");
+const storyCard = workCard(about, "Story features");
+const cardOrder = [talkingCard, founderCard, podcastCard, tutorialCard, storyCard]
+  .map((card) => about.indexOf(card));
+assert.deepEqual(cardOrder, [...cardOrder].sort((a, b) => a - b));
+
+function cardLinks(card) {
+  return [...card.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+}
+
+const byTag = (predicate) => videosDoc.videos.filter((video) => predicate(video) && /instagram\.com\/reel\//.test(video.videoUrl || ""));
+const pitchUrls = new Set(byTag((video) => (video.tags || []).some((tag) => tag.trim().toLowerCase() === "pitch 3al mashi")).map((video) => video.videoUrl));
+const aiUrls = new Set(byTag((video) => (video.tags || []).some((tag) => /\bai\b/i.test(tag) || /grok/i.test(tag))).map((video) => video.videoUrl));
+const otherUrls = new Set(byTag((video) => !pitchUrls.has(video.videoUrl) && !aiUrls.has(video.videoUrl)).map((video) => video.videoUrl));
+
+const talkingLinks = cardLinks(talkingCard);
+const founderLinks = cardLinks(founderCard);
+const tutorialLinks = cardLinks(tutorialCard);
+assert.equal(talkingLinks.length, 2);
+assert.equal(founderLinks.length, 2);
+assert.equal(tutorialLinks.length, 2);
+for (const href of talkingLinks) assert.ok(otherUrls.has(href), href);
+for (const href of founderLinks) assert.ok(pitchUrls.has(href), href);
+for (const href of tutorialLinks) assert.ok(aiUrls.has(href), href);
+assert.deepEqual(founderLinks, [
+  "https://www.instagram.com/reel/DgnUQYXK_vS/",
+  "https://www.instagram.com/reel/DgnTE-iqrOb/"
+]);
+assert.deepEqual(talkingLinks, [
+  "https://www.instagram.com/reel/Dgc-fK3tp7q/",
+  "https://www.instagram.com/reel/DezQWvQssny/"
+]);
+assert.deepEqual(tutorialLinks, [
+  "https://www.instagram.com/reel/DgSoFAONoRH/",
+  "https://www.instagram.com/reel/DgIPod5Nx2S/"
+]);
+assert.match(tutorialCard, /aria-label="Watch a Grok Bot tutorial"/);
+assert.match(tutorialCard, /aria-label="Watch an AI tutorial"/);
+assert.match(podcastCard, /href="https:\/\/www\.youtube\.com\/watch\?v=iehVvZoCpIE"/);
+assert.match(podcastCard, /href="https:\/\/www\.youtube\.com\/@Marwantalksbiz"/);
+assert.match(podcastCard, /src="\/rates\/featured\/podcast\.jpg"/);
+assert.equal(storyCard.includes("<a "), false);
+assert.equal(storyCard.includes("href="), false);
+assert.match(storyCard, /I reshare the content on my stories\./);
+
+for (const item of a8Page.staticStats.items) {
+  assert.ok(about.includes(`>${item.value}<`), item.value);
+  assert.ok(about.includes(item.label), item.label);
+}
+assert.match(about, /Instagram insights/);
+assert.match(about, /· last 30 days/);
+assert.equal(/ads[-\s]?excluded/i.test(about), false);
+assert.equal(/excluding ads/i.test(about), false);
+assert.equal(about.includes("1,820,375"), false);
+assert.equal(about.includes("78,936"), false);
+assert.equal(about.includes("723,107"), false);
+assert.equal(about.includes(a8Page.audience), true);
+assert.match(about, /About 69% are aged 25–44/);
+assert.match(about, /Jordan 28\.5%, Saudi Arabia 15\.8% and the UAE 9\.4%/);
+
+const aboutFeatured = section(about, "featured");
+const featuredLinks = [...aboutFeatured.matchAll(/<a class="featured-card" href="([^"]+)" target="_blank" rel="noopener">/g)];
+assert.equal(featuredLinks.length, 4);
+featuredLinks.forEach((link, index) => assert.equal(link[1], featuredHrefs[index]));
+assert.match(aboutFeatured, /Roya TV \(Caravan\)/);
+assert.match(aboutFeatured, /Featured on MAGNiTT/);
+assert.match(aboutFeatured, /Jordan Startup Expo/);
+assert.match(aboutFeatured, /Podcast host/);
+assert.match(aboutFeatured, /Pitch 3al Mashi/);
+assert.match(aboutFeatured, /Kitchefy pre-seed/);
+assert.equal(aboutFeatured.includes("Jordan Create"), false);
+assert.equal(aboutFeatured.includes("jordan-create"), false);
+assert.equal(aboutFeatured.includes("$"), false);
+assert.equal(about.includes("class=\"sheet kit\""), true);
+for (const pageHtml of [standard, mm, c7, a8]) {
+  assert.equal(pageHtml.includes("Media kit"), false);
+  assert.equal(pageHtml.includes("What he makes"), false);
+  assert.equal(pageHtml.includes("Story features"), false);
+  assert.equal(pageHtml.includes('class="sheet kit"'), false);
+}
+
+for (const src of [...about.matchAll(/<img [^>]*src="([^"]+)"/g)].map((match) => match[1])) {
+  assert.equal(src.startsWith("/"), true, src);
+  assert.ok(fs.existsSync(path.join(root, src.slice(1))), src);
+}
+
+// The page is served from /rates/, so those asset and canonical paths are
+// removed before the scan. Visible copy, titles, textual meta, alt text,
+// and the footer still have to be free of pricing language.
+const kitScan = about
+  .replace(/<script[\s\S]*?<\/script>/gi, "")
+  .replace(/\s(?:href|src|poster)="[^"]*"/gi, "")
+  .replace(/\scontent="https?:\/\/[^"]*"/gi, "")
+  .replace(/https?:\/\/[^"'\s<>]+/g, "")
+  .replace(/\/rates\/[A-Za-z0-9._/-]*/g, "");
+const banned = [
+  /\bAED\b/i,
+  /\bSAR\b/i,
+  /[$€£¥﷼]/,
+  /د\.إ/,
+  /\brates?\b/i,
+  /\bprices?\b/i,
+  /\bpackages?\b/i,
+  /rate card/i,
+  /سعر/,
+  /أسعار/,
+  /اسعار/,
+  /درهم/,
+  /باقة/,
+  /باقات/
+];
+for (const pattern of banned) {
+  assert.equal(pattern.test(kitScan), false, String(pattern));
+}
+assert.equal(kitScan.toLowerCase().includes("rate"), false);
+assert.equal(about.includes("$"), false);
+assert.equal(/price/i.test(about), false);
+assert.equal(/package/i.test(about), false);
+assert.equal(/rate card/i.test(about), false);
+assert.equal(/\bAED\b/.test(about), false);
+assert.equal(/\bSAR\b/.test(about), false);
 
 console.log("rates tests passed");

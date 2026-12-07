@@ -226,10 +226,12 @@ for (const file of [
   "rates/mm/index.html",
   "rates/c7/index.html",
   "rates/a8/index.html",
-  "rates/build.mjs"
+  "rates/about/index.html"
 ]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   assert.equal(html.split(tag).length - 1, 1, file);
 }
+const builder = fs.readFileSync(path.join(root, "rates/build.mjs"), "utf8");
+assert.equal(builder.split(tag).length - 1, 2, "rates/build.mjs");
 
 console.log("track passed");

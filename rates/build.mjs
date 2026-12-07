@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(root, "rates.json"), "utf8"));
-const reserved = new Set(["insights", "fonts", "featured"]);
+const reserved = new Set(["insights", "fonts", "featured", "about"]);
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -470,6 +470,302 @@ ${script}
 `;
 }
 
+function jpegSize(buffer) {
+  let i = 2;
+  while (i < buffer.length - 8) {
+    if (buffer[i] !== 0xff) { i += 1; continue; }
+    const marker = buffer[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc2) {
+      return { height: buffer.readUInt16BE(i + 5), width: buffer.readUInt16BE(i + 7) };
+    }
+    if (marker === 0xd8 || marker === 0xd9) { i += 2; continue; }
+    i += 2 + buffer.readUInt16BE(i + 2);
+  }
+  throw new Error("JPEG size not found");
+}
+
+function repoFile(urlPath) {
+  return path.join(path.dirname(root), String(urlPath).replace(/^\//, ""));
+}
+
+function localJpeg(urlPath, position) {
+  if (!urlPath) return null;
+  const file = repoFile(urlPath);
+  if (!fs.existsSync(file)) return null;
+  const dims = jpegSize(fs.readFileSync(file));
+  return { src: urlPath, width: dims.width, height: dims.height, position: position || "" };
+}
+
+function byNewest(videos) {
+  return [...videos].sort((a, b) => String(b.postedAt || b.date || "").localeCompare(String(a.postedAt || a.date || "")));
+}
+
+function isPitchVideo(video) {
+  return (video.tags || []).some((tag) => tag.trim().toLowerCase() === "pitch 3al mashi");
+}
+
+function isAiOrGrokVideo(video) {
+  return (video.tags || []).some((tag) => /\bai\b/i.test(tag) || /grok/i.test(tag));
+}
+
+function isReel(video) {
+  return typeof video.videoUrl === "string" && /instagram\.com\/reel\//i.test(video.videoUrl);
+}
+
+function isTutorial(video) {
+  const blob = `${video.slug || ""} ${video.title || ""} ${video.titleEn || ""} ${video.description || ""} ${video.descriptionEn || ""}`;
+  return /tutorial|how[- ]to|howto|خطوة|كيف /i.test(blob);
+}
+
+function isStoryFeature(video) {
+  const url = `${video.videoUrl || ""} ${video.url || ""}`;
+  if (/instagram\.com\/stories\//i.test(url)) return true;
+  return (video.tags || []).some((tag) => /^(stories|story|story features)$/i.test(tag.trim()));
+}
+
+function pickTutorials(videos) {
+  const pool = byNewest(videos.filter((video) => isReel(video) && isAiOrGrokVideo(video) && isTutorial(video)));
+  const grok = pool.find((video) => (video.tags || []).some((tag) => /grok/i.test(tag)));
+  const other = pool.find((video) => video !== grok);
+  const picked = byNewest([grok, other].filter(Boolean));
+  return (picked.length ? picked : pool).slice(0, 2);
+}
+
+function stripMoney(value) {
+  return String(value)
+    .replace(/[$€£¥﷼]\s*[\d.,]*\s*[KMB]?/gi, "")
+    .replace(/\b(?:AED|SAR|USD|JOD)\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function exampleAnchor(item) {
+  const image = item.image
+    ? `<img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(item.alt)}" loading="lazy" decoding="async"${item.image.position ? ` style="object-position:${esc(item.image.position)}"` : ""}>`
+    : "";
+  return `<a class="example" href="${esc(item.href)}" target="_blank" rel="noopener" aria-label="${esc(item.aria)}">${image}<span>Watch</span></a>`;
+}
+
+function workArticle(card) {
+  const shots = card.examples.length
+    ? `<div class="examples">${card.examples.map(exampleAnchor).join("")}</div>`
+    : "";
+  return `<article class="work">
+      <h3>${esc(card.title)}</h3>
+      <p class="prose">${esc(card.text)}</p>
+      ${shots}${card.more || ""}
+    </article>`;
+}
+
+function reelExample(video, alt, aria) {
+  return {
+    href: video.videoUrl,
+    image: localJpeg(video.thumbnail || ""),
+    alt,
+    aria
+  };
+}
+
+function renderMediaKit() {
+  const repo = path.dirname(root);
+  const library = JSON.parse(fs.readFileSync(path.join(repo, "content/videos.json"), "utf8"));
+  const videos = library.videos || [];
+  const profile = library.profile || {};
+  if (!profile.handle || !profile.handleUrl) {
+    throw new Error("Media kit needs the profile handle from content/videos.json");
+  }
+
+  const tiktok = fs.readFileSync(path.join(repo, "tiktok/index.html"), "utf8");
+  const channelMatch = tiktok.match(/https:\/\/www\.youtube\.com\/@Marwantalksbiz\/?/);
+  if (!channelMatch) throw new Error("Media kit needs the YouTube podcast link from tiktok/index.html");
+  const channelUrl = channelMatch[0];
+
+  const podcast = (config.featured || []).find((item) => item.label === "Podcast host");
+  if (!podcast) throw new Error("Media kit needs the podcast item from the Featured row");
+
+  const highWater = config.pages.find((page) => page.slug === "a8");
+  if (!highWater?.staticStats?.items?.length || !highWater.audience) {
+    throw new Error("Media kit metrics and audience come from the a8 card");
+  }
+
+  const founders = byNewest(videos.filter((video) => isReel(video) && isPitchVideo(video))).slice(0, 2);
+  const talking = byNewest(videos.filter((video) => isReel(video) && !isPitchVideo(video) && !isAiOrGrokVideo(video))).slice(0, 2);
+  const tutorials = pickTutorials(videos);
+  const stories = byNewest(videos.filter((video) => isStoryFeature(video) && (isReel(video) || /instagram\.com\/stories\//i.test(video.videoUrl || "")))).slice(0, 2);
+  if (founders.length < 1 || talking.length < 1 || tutorials.length < 1) {
+    throw new Error("Media kit is missing a real example reel");
+  }
+
+  const founderExamples = founders.map((video, index) => reelExample(
+    video,
+    index === 0 ? "Pitch 3al Mashi founder episode" : "Another Pitch 3al Mashi founder episode",
+    index === 0 ? "Watch a Pitch 3al Mashi founder episode" : "Watch another Pitch 3al Mashi founder episode"
+  ));
+  const talkingExamples = talking.map((video, index) => reelExample(
+    video,
+    index === 0 ? "Talking-head reel" : "Another talking-head reel",
+    index === 0 ? "Watch a talking-head reel" : "Watch another talking-head reel"
+  ));
+  const tutorialExamples = tutorials.map((video) => {
+    const grok = (video.tags || []).some((tag) => /grok/i.test(tag));
+    return reelExample(
+      video,
+      grok ? "Grok Bot tutorial reel" : "AI tutorial reel",
+      grok ? "Watch a Grok Bot tutorial" : "Watch an AI tutorial"
+    );
+  });
+  const storyExamples = stories.map((video, index) => reelExample(
+    video,
+    index === 0 ? "Story feature" : "Another story feature",
+    index === 0 ? "Watch a story feature" : "Watch another story feature"
+  ));
+
+  const podcastImage = localJpeg(podcast.image, podcast.position);
+  if (!podcastImage) throw new Error("Podcast thumbnail is missing: " + podcast.image);
+  const portrait = localJpeg("/rates/marwan.jpg");
+  if (!portrait) throw new Error("Portrait is missing");
+
+  const cards = [
+    {
+      title: "Talking-head reels",
+      text: "Short videos on business, entrepreneurship, and everyday money.",
+      examples: talkingExamples
+    },
+    {
+      title: "Pitch 3al Mashi founder episodes",
+      text: "A founder or company executive pitches their business in the on-the-move format. Posted on Instagram, TikTok and LinkedIn.",
+      examples: founderExamples
+    },
+    {
+      title: "YouTube podcast",
+      text: "A YouTube podcast.",
+      examples: [{
+        href: podcast.href,
+        image: podcastImage,
+        alt: podcast.alt,
+        aria: "Watch the YouTube podcast episode"
+      }],
+      more: `<p class="channel"><a href="${esc(channelUrl)}" target="_blank" rel="noopener">youtube.com/@Marwantalksbiz</a></p>`
+    },
+    {
+      title: "AI and Grok Bot tutorials",
+      text: "Short tutorials on AI and Grok Bot.",
+      examples: tutorialExamples
+    },
+    {
+      title: "Story features",
+      text: "Stories on Instagram. I reshare the content on my stories.",
+      examples: storyExamples
+    }
+  ];
+
+  const press = (config.featured || []).map((item) => ({
+    ...item,
+    label: stripMoney(item.label),
+    source: stripMoney(item.source),
+    alt: stripMoney(item.alt)
+  }));
+
+  const url = pageUrl("about");
+  const title = "Marwan Abu Sakha · Media kit";
+  const description = "Marwan Abu Sakha makes short videos on business and entrepreneurship in Arabic. He hosts Pitch 3al Mashi and a YouTube podcast.";
+  const metrics = staticStatsSection(highWater.staticStats).replace(
+    '<section class="insights"',
+    '<section class="insights" id="metrics"'
+  );
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="https://marwandoesai.com/rates/marwan.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="${portrait.width}">
+<meta property="og:image:height" content="${portrait.height}">
+<meta property="og:image:alt" content="Marwan Abu Sakha in a light suit, smiling">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="https://marwandoesai.com/rates/marwan.jpg">
+<meta name="twitter:image:alt" content="Marwan Abu Sakha in a light suit, smiling">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/rates/fonts/fraunces-italic-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rates/fonts/fraunces-roman-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/rates/card.css">
+<!-- Boosthis speed and error monitor -->
+<script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
+</head>
+<body>
+<a class="skip" href="#intro">Skip to about</a>
+<article class="sheet kit">
+  <header class="mast">
+    <p class="mast-name">Marwan Abu Sakha</p>
+    <p class="mast-meta">Media kit</p>
+  </header>
+  <div class="layout">
+    <section class="about" id="intro" aria-labelledby="about-title">
+      <div class="kit-intro">
+        <figure class="portrait">
+          <img src="${esc(portrait.src)}" width="${portrait.width}" height="${portrait.height}" alt="Marwan Abu Sakha in a light suit, smiling">
+          <figcaption>Marwan Abu Sakha</figcaption>
+        </figure>
+        <div class="kit-heading">
+          <p class="kicker">About</p>
+          <h1 id="about-title">Business,<br><em>in Arabic.</em></h1>
+          <p class="handle"><a href="${esc(profile.handleUrl)}" target="_blank" rel="noopener">${esc(profile.handle)}</a></p>
+        </div>
+        <div class="kit-copy">
+          <p class="prose">I make short videos on business and entrepreneurship in Arabic, and I share everyday money and life lessons in Jordanian Arabic.</p>
+          <p class="prose">I host Pitch 3al Mashi and a YouTube podcast.</p>
+        </div>
+      </div>
+    </section>
+    <section class="makes" id="makes" aria-labelledby="makes-title">
+      <p class="kicker" id="makes-title">What he makes</p>
+      <div class="work-grid">
+        ${cards.map(workArticle).join("\n")}
+      </div>
+    </section>
+    ${metrics}
+    <section class="audience" aria-labelledby="audience-title">
+      <p class="kicker" id="audience-title">Audience</p>
+      <p class="prose">${esc(highWater.audience)}</p>
+    </section>
+${featuredSection(press)}
+  </div>
+  <footer class="foot">
+    <p class="signoff">Let’s build something worth watching.</p>
+    <div class="contact email"><span class="k">Email</span><a href="mailto:marwandoesai@gmail.com" data-track="Email">marwandoesai@gmail.com</a></div>
+    <div class="contact"><span class="k">UAE</span><a href="tel:+97155916162" data-track="UAE phone">+971 55 916 162</a></div>
+    <div class="contact"><span class="k">KSA</span><a href="tel:+966559812870" data-track="KSA phone">+966 55 981 2870</a></div>
+    <div class="contact"><span class="k">Jordan</span><a href="tel:+962792082000" data-track="Jordan phone">+962 79 208 2000</a></div>
+  </footer>
+</article>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
+`;
+
+  const dir = path.join(root, "about");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+  console.log("wrote /rates/about");
+}
+
 for (const item of config.featured || []) {
   for (const key of ["label", "source", "href", "image", "alt", "width", "height"]) {
     if (item[key] == null || item[key] === "") throw new Error("Featured item missing " + key);
@@ -503,3 +799,5 @@ for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
   const index = path.join(root, entry.name, "index.html");
   if (fs.existsSync(index)) fs.rmSync(path.join(root, entry.name), { recursive: true });
 }
+
+renderMediaKit();

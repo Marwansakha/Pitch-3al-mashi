@@ -895,3 +895,125 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .bar-fill, .split-non, .split-fol { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Media kit at /rates/about. Scoped so the rate cards keep their layout. */
+.sheet.kit .layout { gap: 0; padding-top: 18px; }
+.sheet.kit .about,
+.sheet.kit .makes,
+.sheet.kit .insights,
+.sheet.kit .audience,
+.sheet.kit .featured { order: 0; }
+.sheet.kit .makes,
+.sheet.kit .insights,
+.sheet.kit .audience,
+.sheet.kit .featured {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.sheet.kit .insights { margin-top: 22px; }
+.sheet.kit .kit-intro {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 12px;
+  align-items: start;
+}
+.sheet.kit .kit-intro > * { min-width: 0; }
+.sheet.kit .portrait { grid-column: 1; grid-row: 1; order: 0; margin: 0; min-width: 0; }
+.sheet.kit .kit-heading { grid-column: 2; grid-row: 1; }
+.sheet.kit .kit-copy { grid-column: 1 / -1; grid-row: 2; }
+.sheet.kit .portrait img {
+  width: 92px;
+  max-width: 92px;
+  height: 118px;
+  aspect-ratio: 92 / 118;
+  object-fit: cover;
+  object-position: center 16%;
+}
+.sheet.kit .portrait figcaption { display: none; }
+.sheet.kit .about h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  margin: 0 0 8px;
+  font-size: clamp(34px, 9vw, 52px);
+}
+.sheet.kit .about h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rust);
+}
+.sheet.kit .handle { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.sheet.kit .handle a { color: var(--rust-deep); text-decoration: none; }
+.sheet.kit .about .prose { font-size: 15.5px; margin-bottom: 8px; }
+.sheet.kit .about .prose:last-child { margin-bottom: 0; }
+.sheet.kit .insights-title { font-size: clamp(26px, 7vw, 36px); }
+.sheet.kit .work-grid { display: grid; gap: 10px; }
+.sheet.kit .work {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 12px 14px;
+  min-width: 0;
+}
+.sheet.kit .work h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.sheet.kit .work .prose {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.sheet.kit .examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sheet.kit .examples:has(> .example:only-child) { grid-template-columns: 132px; }
+.sheet.kit .example {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.sheet.kit .example img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 12%;
+  background: #d9d9d6;
+  border: 1px solid var(--line);
+}
+.sheet.kit .example span {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rust-deep);
+}
+.sheet.kit .channel { margin: 10px 0 0; font-size: 14.5px; }
+.sheet.kit .channel a { color: var(--rust-deep); font-weight: 600; text-decoration: none; }
+.sheet.kit .channel a:hover,
+.sheet.kit .handle a:hover,
+.sheet.kit .example:hover span,
+.sheet.kit .example:focus-visible span { color: var(--rust); }
+@media (min-width: 720px) {
+  .sheet.kit .kit-intro { grid-template-columns: 160px minmax(0, 1fr); column-gap: 22px; row-gap: 0; }
+  .sheet.kit .portrait { grid-row: 1 / span 2; }
+  .sheet.kit .kit-heading { grid-column: 2; grid-row: 1; }
+  .sheet.kit .kit-copy { grid-column: 2; grid-row: 2; }
+  .sheet.kit .portrait img { width: 160px; max-width: 160px; height: 206px; aspect-ratio: 160 / 206; }
+  .sheet.kit .portrait figcaption { display: block; }
+  .sheet.kit .work-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sheet.kit .work:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
