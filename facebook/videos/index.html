@@ -70,13 +70,13 @@ html[dir="rtl"] .back svg{transform:scaleX(-1)}
 .lang:hover{border-color:var(--ink2)}
 
 .frame{max-width:480px;margin:0 auto;background:#0D0D0D;min-height:calc(100dvh - 56px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-items:start}
 .tile{position:relative;display:block;aspect-ratio:9/16;background:#1A1A1A;overflow:hidden;color:#fff;text-decoration:none}
 .tile img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .play{position:absolute;inset-inline-end:6px;inset-block-start:6px;width:22px;height:22px;border-radius:50%;background:rgba(13,13,13,.55);color:#fff;display:grid;place-items:center;pointer-events:none}
 .tile:active img{opacity:.86}
 .skel{aspect-ratio:9/16;background:#1A1A1A}
-.err{margin:0;padding:28px 20px;color:#F8F6F1;text-align:center}
+.err,.empty{grid-column:1 / -1;margin:0;padding:28px 20px;color:#F8F6F1;text-align:center}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -99,108 +99,23 @@ html[dir="rtl"] .back svg{transform:scaleX(-1)}
 <div class="frame">
   <div class="grid" id="grid" aria-busy="true">
     <div class="skel"></div><div class="skel"></div><div class="skel"></div>
-    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
   </div>
 </div>
 <script>
 (function () {
-  var DATA_URL = "/content/videos.json";
   var html = document.documentElement;
-  var videos = [];
-
-  function postedTime(v) {
-    var raw = v.postedAt || v.posted_at || "";
-    if (raw) {
-      var full = Date.parse(raw);
-      if (!isNaN(full)) return full;
-    }
-    if (v.date) {
-      var day = Date.parse(String(v.date).slice(0, 10) + "T00:00:00");
-      if (!isNaN(day)) return day;
-    }
-    return 0;
-  }
-  function sortVideos(list) {
-    return list.slice().sort(function (a, b) { return postedTime(b) - postedTime(a); });
-  }
-  function videoHref(slug) {
-    return "/bio/" + encodeURIComponent(String(slug || ""));
-  }
-  function safeThumb(u) {
-    if (!u || typeof u !== "string") return "";
-    u = u.trim();
-    if (u.charAt(0) === "/" && u.indexOf("//") !== 0) return u;
-    try {
-      var parsed = new URL(u, location.origin);
-      if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
-    } catch (e) {}
-    return "";
-  }
-  function titleFor(v) {
-    if (html.lang === "en") return v.titleEn || v.title || "";
-    return v.title || v.titleEn || "";
-  }
   function setLang(l) {
     html.lang = l;
     html.dir = l === "ar" ? "rtl" : "ltr";
     document.title = l === "ar" ? "روابط الفيديوهات | فيسبوك" : "Video links | Facebook";
     try { localStorage.setItem("p3m-lang", l); } catch (e) {}
-    if (videos.length) paint();
   }
-  function paint() {
-    var grid = document.getElementById("grid");
-    grid.textContent = "";
-    grid.setAttribute("aria-busy", "false");
-    videos.forEach(function (v, index) {
-      var a = document.createElement("a");
-      a.className = "tile";
-      a.href = videoHref(v.slug);
-      var name = titleFor(v);
-      a.setAttribute("aria-label", name);
-      var src = safeThumb(v.thumbnail);
-      if (src) {
-        var img = document.createElement("img");
-        img.src = src;
-        img.alt = "";
-        img.loading = index < 9 ? "eager" : "lazy";
-        img.decoding = "async";
-        img.addEventListener("error", function () { img.remove(); });
-        a.appendChild(img);
-      }
-      a.insertAdjacentHTML("beforeend", '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M9 7.5v9l8-4.5-8-4.5z" fill="currentColor"/></svg></span>');
-      grid.appendChild(a);
-    });
-  }
-  function fail() {
-    var grid = document.getElementById("grid");
-    grid.textContent = "";
-    grid.setAttribute("aria-busy", "false");
-    var p = document.createElement("p");
-    p.className = "err";
-    p.style.gridColumn = "1 / -1";
-    p.textContent = html.lang === "en"
-      ? "Couldn't load the videos."
-      : "ما قدرنا نحمّل الفيديوهات.";
-    grid.appendChild(p);
-  }
-
   document.getElementById("langBtn").addEventListener("click", function () {
     setLang(html.lang === "ar" ? "en" : "ar");
   });
-
-  fetch(DATA_URL, { headers: { "Accept": "application/json" } })
-    .then(function (res) {
-      if (!res.ok) throw new Error("bad status");
-      return res.json();
-    })
-    .then(function (data) {
-      var list = Array.isArray(data.videos) ? data.videos : [];
-      videos = sortVideos(list.filter(function (v) { return v && v.slug && v.title; }));
-      paint();
-    })
-    .catch(fail);
 })();
 </script>
+<script src="/js/facebook-grid.js" defer></script>
 <script src="/js/track.js" defer></script>
 </body>
 </html>
