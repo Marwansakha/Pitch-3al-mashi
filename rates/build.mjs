@@ -514,7 +514,7 @@ function isReel(video) {
 
 function isTutorial(video) {
   const blob = `${video.slug || ""} ${video.title || ""} ${video.titleEn || ""} ${video.description || ""} ${video.descriptionEn || ""}`;
-  return /tutorial|how[- ]to|howto|خطوة|كيف /i.test(blob);
+  return /tutorial|how[- ]to|howto|خطوة|كيف ت/i.test(blob);
 }
 
 function isStoryFeature(video) {
