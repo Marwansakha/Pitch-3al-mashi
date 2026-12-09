@@ -156,7 +156,7 @@ const tiktokVideos = fs.readFileSync(path.join(root, "tiktok/videos/index.html")
 assert.equal(tiktokVideos.includes("facebookUrl"), false);
 assert.match(tiktokVideos, /return v && v\.slug && v\.title/);
 const titled = data.videos.filter((video) => video && video.slug && video.title);
-assert.equal(titled.length, 43);
+assert.equal(titled.length, 44);
 const facebookEntries = titled.filter((video) => Object.hasOwn(video, "facebookUrl"));
 assert.deepEqual(facebookEntries.map((video) => [video.slug, video.facebookUrl]), [
   ["new-type-of-company", "https://www.facebook.com/reel/2132912900930311"],
