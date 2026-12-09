@@ -135,8 +135,11 @@ function barList(parts, scale, group, labelKey) {
     const width = (part.value / max) * 100;
     const resolvedKey = labelKey ? labelKey(part.label) : "";
     const keyAttr = resolvedKey ? ` data-i18n="${esc(resolvedKey)}"` : "";
+    const ltr = resolvedKey.indexOf("labelAge") === 0;
+    const ltrAttr = ltr ? ` data-i18n-ltr="1"` : "";
+    const labelHtml = ltr ? `<bdi dir="ltr">${esc(part.label)}</bdi>` : esc(part.label);
     return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${scale}">
-      <span class="bar-label"${keyAttr}>${esc(part.label)}</span>
+      <span class="bar-label"${keyAttr}${ltrAttr}>${labelHtml}</span>
       <span class="bar-track"><span class="bar-fill" style="--w:${width.toFixed(2)}%"></span></span>
       <span class="bar-val">${Number(part.value).toFixed(1)}%</span>
     </div>`;
@@ -945,8 +948,8 @@ function showcaseExamples(examples, copy) {
           <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(q6Text(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
           <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(q6Text(copy, "viewsWord"))}</span></span>
         </span>
-        <span class="reel-title" data-i18n="ex${item.n}Title">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>
-        <span class="reel-sub" data-i18n="ex${item.n}Sub">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>
+        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>
+        <span class="reel-sub" data-i18n="ex${item.n}Sub" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>
       </a>`).join("\n");
     return `${label}\n${tiles}`;
   }).join("\n");
@@ -1055,10 +1058,10 @@ ${featuredSection(config.featured)}
   </section>
   <footer class="foot">
     <p class="signoff" data-i18n="signoff">${esc(q6Text(copy, "signoff"))}</p>
-    <div class="contact email"><span class="k" data-i18n="contactEmail">${esc(q6Text(copy, "contactEmail"))}</span><a href="mailto:marwandoesai@gmail.com" data-track="Email">marwandoesai@gmail.com</a></div>
-    <div class="contact"><span class="k" data-i18n="contactUae">${esc(q6Text(copy, "contactUae"))}</span><a href="tel:+97155916162" data-track="UAE phone">+971 55 916 162</a></div>
-    <div class="contact"><span class="k" data-i18n="contactKsa">${esc(q6Text(copy, "contactKsa"))}</span><a href="tel:+966559812870" data-track="KSA phone">+966 55 981 2870</a></div>
-    <div class="contact"><span class="k" data-i18n="contactJordan">${esc(q6Text(copy, "contactJordan"))}</span><a href="tel:+962792082000" data-track="Jordan phone">+962 79 208 2000</a></div>
+    <div class="contact email"><span class="k" data-i18n="contactEmail">${esc(q6Text(copy, "contactEmail"))}</span><a href="mailto:marwandoesai@gmail.com" dir="ltr" data-track="Email"><bdi>marwandoesai@gmail.com</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactUae">${esc(q6Text(copy, "contactUae"))}</span><a href="tel:+97155916162" dir="ltr" data-track="UAE phone"><bdi>+971 55 916 162</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactKsa">${esc(q6Text(copy, "contactKsa"))}</span><a href="tel:+966559812870" dir="ltr" data-track="KSA phone"><bdi>+966 55 981 2870</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactJordan">${esc(q6Text(copy, "contactJordan"))}</span><a href="tel:+962792082000" dir="ltr" data-track="Jordan phone"><bdi>+962 79 208 2000</bdi></a></div>
   </footer>
 </article>
 ${script}

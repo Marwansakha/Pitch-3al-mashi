@@ -178,7 +178,7 @@
     return null;
   }
 
-  function rangeText(payload) {
+  function rangeParts(payload) {
     var start = pickInstant(payload, ["windowStart", "since", "periodStart"]);
     var end = pickInstant(payload, ["windowEnd", "until", "periodEnd"]);
     var startYmd = start ? ammanYMD(start) : null;
@@ -190,9 +190,20 @@
         startYmd = shiftDays(endYmd, -30);
       }
     }
-    if (!startYmd || !endYmd) return "";
-    var startLabel = formatYMD(startYmd, startYmd.y !== endYmd.y);
-    return "last 30 days (" + startLabel + " – " + formatYMD(endYmd, true) + ")";
+    if (!startYmd || !endYmd) return null;
+    return { startYmd: startYmd, endYmd: endYmd };
+  }
+
+  function ymdIso(ymd) {
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return ymd.y + "-" + pad(ymd.m) + "-" + pad(ymd.d);
+  }
+
+  function rangeText(payload) {
+    var parts = rangeParts(payload);
+    if (!parts) return "";
+    var startLabel = formatYMD(parts.startYmd, parts.startYmd.y !== parts.endYmd.y);
+    return "last 30 days (" + startLabel + " – " + formatYMD(parts.endYmd, true) + ")";
   }
 
   function hideMissing(metrics) {
@@ -243,7 +254,16 @@
     if (!highwater) hideMissing(metrics);
     var range = root.querySelector(".insights-title .range");
     var label = rangeText(payload);
-    if (range && label) range.textContent = "· " + label;
+    if (range && label && !highwater) range.textContent = "· " + label;
+    if (range && highwater) {
+      var parts = rangeParts(payload);
+      if (parts) {
+        range.setAttribute("data-range-start", ymdIso(parts.startYmd));
+        range.setAttribute("data-range-end", ymdIso(parts.endYmd));
+        if (window.RatesQ6 && window.RatesQ6.paintRange) window.RatesQ6.paintRange();
+        else if (label) range.textContent = "· " + label;
+      }
+    }
     var liveWon = false;
     root.querySelectorAll("[data-metric]").forEach(function (el) {
       var key = el.dataset.metric;
@@ -288,6 +308,7 @@
       if (liveWon && stamp) {
         note.hidden = false;
         note.setAttribute("data-note-mode", "live");
+        note.setAttribute("data-live-iso", payload.updatedAt || "");
         note.setAttribute("data-live-stamp", stamp);
       } else if (captured) {
         note.hidden = false;

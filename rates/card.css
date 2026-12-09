@@ -1125,16 +1125,14 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   padding: 2px 5px;
 }
 .sheet.showcase .reel-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
   margin-top: 5px;
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.5;
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .sheet.showcase .reel-sub {
   display: -webkit-box;
@@ -1172,7 +1170,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .sheet.showcase .kit-intro { grid-template-columns: 230px minmax(0, 1fr); column-gap: 32px; }
   .sheet.showcase .portrait figcaption { display: block; }
   .sheet.showcase .about .prose { font-size: 16.5px; }
-  .sheet.showcase .reel-title { font-size: 14px; -webkit-line-clamp: 3; }
+  .sheet.showcase .reel-title { font-size: 14px; }
   .sheet.showcase .reel-sub { font-size: 12px; }
   .sheet.showcase .reel-views { font-size: 12px; inset-inline-start: 8px; bottom: 8px; padding: 3px 7px; }
   .sheet.showcase .reel-grid { gap: 16px 12px; }
@@ -1284,4 +1282,14 @@ html[dir="rtl"] .sheet.showcase .cur {
   font-variant-numeric: lining-nums;
   direction: ltr;
   unicode-bidi: isolate;
+}
+html[dir="rtl"] .sheet.showcase .bar-label[data-i18n-ltr],
+html[dir="rtl"] .sheet.showcase a[href^="tel:"],
+html[dir="rtl"] .sheet.showcase a[href^="mailto:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.sheet.showcase .live-note .tz {
+  unicode-bidi: isolate;
+  white-space: nowrap;
 }

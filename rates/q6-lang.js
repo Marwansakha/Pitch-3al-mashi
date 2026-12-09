@@ -4,9 +4,68 @@
   var strings = JSON.parse(node.textContent);
   var storageKey = "rates-q6-lang";
   var current = "en";
+  var enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var arMonths = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
   function pack() {
     return strings[current] || strings.en;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function isolateLatin(value) {
+    return escapeHtml(value).replace(/[A-Za-z0-9][A-Za-z0-9 .'+-]*/g, function (run) {
+      var trailing = (run.match(/\s+$/) || [""])[0];
+      var core = run.replace(/\s+$/, "");
+      return "<bdi dir=\"ltr\">" + core + "</bdi>" + trailing;
+    });
+  }
+
+  function formatDay(iso, withYear) {
+    var bits = String(iso).split("-");
+    var year = Number(bits[0]);
+    var month = Number(bits[1]);
+    var day = Number(bits[2]);
+    if (!year || !month || !day) return "";
+    var name = current === "ar" ? arMonths[month - 1] : enMonths[month - 1];
+    return day + " " + name + (withYear ? " " + year : "");
+  }
+
+  function formatLiveStamp(iso) {
+    var date = new Date(iso);
+    if (!iso || Number.isNaN(date.getTime())) return "";
+    var formatted = new Intl.DateTimeFormat(current === "ar" ? "ar" : "en-GB", {
+      timeZone: "Asia/Amman",
+      day: "numeric",
+      month: current === "ar" ? "long" : "short",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      numberingSystem: "latn"
+    }).format(date);
+    return formatted;
+  }
+
+  function paintRange() {
+    var range = document.querySelector(".sheet.showcase .insights-title .range");
+    if (!range) return;
+    var start = range.getAttribute("data-range-start");
+    var end = range.getAttribute("data-range-end");
+    var text = pack();
+    if (!start || !end) {
+      if (text.statsRange) range.textContent = text.statsRange;
+      return;
+    }
+    var startYear = Number(start.slice(0, 4));
+    var endYear = Number(end.slice(0, 4));
+    var phrase = current === "ar" ? "آخر 30 يومًا" : "last 30 days";
+    var windowText = "(" + formatDay(start, startYear !== endYear) + " – " + formatDay(end, true) + ")";
+    range.innerHTML = "· " + phrase + " <bdi dir=\"ltr\">" + windowText + "</bdi>";
   }
 
   function paintNote() {
@@ -14,8 +73,11 @@
     if (!note) return;
     var text = pack();
     if (note.getAttribute("data-note-mode") === "live") {
-      var stamp = note.getAttribute("data-live-stamp") || "";
-      if (text.liveNote && stamp) note.textContent = text.liveNote.replace("{time}", stamp);
+      var stamp = formatLiveStamp(note.getAttribute("data-live-iso")) || note.getAttribute("data-live-stamp") || "";
+      if (!text.liveNote || !stamp) return;
+      var html = escapeHtml(text.liveNote).replace("{time}", "<bdi dir=\"ltr\">" + escapeHtml(stamp) + "</bdi>");
+      html = html.replace(/(\([^)]*\))/, "<bdi class=\"tz\">$1</bdi>");
+      note.innerHTML = html;
       return;
     }
     if (text.peakNote) note.textContent = text.peakNote;
@@ -33,6 +95,8 @@
       var key = el.getAttribute("data-i18n");
       if (!Object.prototype.hasOwnProperty.call(text, key)) return;
       if (el.getAttribute("data-i18n-mode") === "html") el.innerHTML = text[key];
+      else if (el.getAttribute("data-i18n-ltr") === "1") el.innerHTML = "<bdi dir=\"ltr\">" + escapeHtml(text[key]) + "</bdi>";
+      else if (el.getAttribute("data-i18n-bidi") === "latin") el.innerHTML = isolateLatin(text[key]);
       else el.textContent = text[key];
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
@@ -53,7 +117,7 @@
         if (text["featuredLabel" + index]) el.textContent = text["featuredLabel" + index];
       });
       featured.querySelectorAll(".featured-source").forEach(function (el, index) {
-        if (text["featuredSource" + index]) el.textContent = text["featuredSource" + index];
+        if (text["featuredSource" + index]) el.innerHTML = isolateLatin(text["featuredSource" + index]);
       });
       featured.querySelectorAll("img").forEach(function (el, index) {
         if (text["featuredAlt" + index]) el.setAttribute("alt", text["featuredAlt" + index]);
@@ -63,6 +127,7 @@
       var on = button.getAttribute("data-set-lang") === current;
       button.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    paintRange();
     paintNote();
     try { localStorage.setItem(storageKey, current); } catch (error) {}
   }
@@ -83,6 +148,6 @@
     });
   });
 
-  window.RatesQ6 = { paintNote: paintNote };
+  window.RatesQ6 = { paintNote: paintNote, paintRange: paintRange };
   apply(initial());
 })();
