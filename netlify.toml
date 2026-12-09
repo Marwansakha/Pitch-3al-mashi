@@ -155,6 +155,15 @@
   status = 200
   force = true
 
+# The brand page is a real file. Force the bare path so /work-with-me
+# returns 200, same as /work-with-me/. It stays outside /rates/, which
+# is noindex.
+[[redirects]]
+  from = "/work-with-me"
+  to = "/work-with-me/index.html"
+  status = 200
+  force = true
+
 # The investor directory moved to /pef-startups. Old links 301 there.
 # The bare path still serves the page file, same as /pef-startups/.
 [[redirects]]
