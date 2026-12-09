@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "organize-phone-contacts-matrix",
+      "title": "كيف ترتب أرقام بتلفونك 🤯",
+      "titleEn": "How to organize the numbers in your phone (The Matrix, with Omar)",
+      "thumbnail": "/links/thumbs/organize-phone-contacts-matrix.jpg",
+      "date": "2026-12-09",
+      "postedAt": "2026-12-09T18:08:00+04:00",
+      "tags": [
+        "AI tools",
+        "Claude Code",
+        "Productivity"
+      ],
+      "description": "عمر بيعرض The Matrix، تطبيق انبنى بـ Claude بيرسم خريطة لأرقام جهات الاتصال بتلفونك. والطريقة بالفيديو الجاي.",
+      "descriptionEn": "Omar demos The Matrix, a Claude-built app that maps your phone contacts. The how-to comes in the next video.",
+      "videoUrl": "https://www.instagram.com/reel/DguweuhKtLw/"
+    },
+    {
       "slug": "how-ready-is-your-project",
       "title": "من اسهل الطرق لتشوف كيف جاهزية مشروعك 🫡",
       "titleEn": "One of the easiest ways to see how ready your project is",

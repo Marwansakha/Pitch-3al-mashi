@@ -513,7 +513,10 @@ function isReel(video) {
 }
 
 function isTutorial(video) {
-  const blob = `${video.slug || ""} ${video.title || ""} ${video.titleEn || ""} ${video.description || ""} ${video.descriptionEn || ""}`;
+  const desc = `${video.description || ""} ${video.descriptionEn || ""}`;
+  // A preview that defers the method to the next video is not the tutorial.
+  if (/how-to comes in the next video|الطريقة بالفيديو الجاي/.test(desc)) return false;
+  const blob = `${video.slug || ""} ${video.title || ""} ${video.titleEn || ""} ${desc}`;
   return /tutorial|how[- ]to|howto|خطوة|كيف ت/i.test(blob);
 }
 
