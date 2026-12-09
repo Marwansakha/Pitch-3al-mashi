@@ -28,8 +28,8 @@ assert.match(q6, /property="og:description" content="Collaboration rates for Mar
 assert.match(q6, /name="description" content="Collaboration rates for Marwan Abu Sakha\. Prices in AED, excluding tax\. Effective January 2026\."/);
 assert.equal(sitemap.includes("/rates/q6"), false);
 assert.equal((q6.match(/<h1\b/g) || []).length, 1);
-assert.match(q6, /<h1 class="rate-title" id="rates-title"><em>Rate<\/em><br>Card<\/h1>/);
-assert.match(q6, /<h2 id="about-title">Business,<br><em>in Arabic\.<\/em><\/h2>/);
+assert.match(q6, /<h1 class="rate-title" id="rates-title"[^>]*><em>Rate<\/em><br>Card<\/h1>/);
+assert.match(q6, /<h2 id="about-title"[^>]*>Business, told by the people who build it\.<\/h2>/);
 assert.match(q6, /href="https:\/\/www\.instagram\.com\/sakhamarwan\/" target="_blank" rel="noopener"/);
 assert.match(q6, />@sakhamarwan</);
 assert.match(q6, /I make short videos on business, entrepreneurship and AI, in Arabic, for an audience across Jordan, Saudi Arabia and the UAE\./);
@@ -116,7 +116,7 @@ function jpegSize(buffer) {
 }
 
 tiles.forEach((tile, index) => {
-  const img = tile[2].match(/<img src="([^"]+)" width="(\d+)" height="(\d+)" alt="[^"]*" loading="lazy" decoding="async">/);
+  const img = tile[2].match(/<img src="([^"]+)" width="(\d+)" height="(\d+)"[^>]*loading="lazy" decoding="async">/);
   assert.ok(img, hrefs[index]);
   assert.equal(img[1], `/rates/examples/ex-${index + 1}.jpg`);
   const bytes = fs.readFileSync(path.join(root, img[1].slice(1)));
@@ -128,12 +128,9 @@ tiles.forEach((tile, index) => {
   assert.ok(dims.height > dims.width, img[1]);
 });
 
-assert.match(q6, /2\.2M views/);
-assert.match(q6, /1\.0M views/);
-assert.match(q6, /776K views/);
-assert.match(q6, /72K views/);
-assert.match(q6, /120K views/);
-assert.match(q6, /38K views/);
+for (const label of ["2.2M", "1.0M", "776K", "72K", "120K", "38K"]) {
+  assert.match(q6, new RegExp(label.replace(".", "\\.") + "(?:</span>)?\\s*(?:<span[^>]*>)?views"));
+}
 assert.match(q6, />Most-watched reels</);
 assert.match(q6, />Pitch 3al Mashi episodes</);
 
@@ -141,7 +138,7 @@ assert.equal((q6.match(/20,000<span class="cur">AED<\/span>/g) || []).length, 1)
 assert.match(q6, /Prices are in AED/);
 const items = q6.match(/<ul class="items">([\s\S]*?)<\/ul>/)[1];
 assert.equal((items.match(/<li class="item/g) || []).length, 1);
-assert.match(items, /<h3>1 reel \+ 2 stories<\/h3>/);
+assert.match(items, /<h3[^>]*>1 reel \+ 2 stories<\/h3>/);
 assert.match(items, /One Instagram reel and two stories, booked together\./);
 assert.equal(items.includes("<h3>Story</h3>"), false);
 assert.equal(items.includes("bundle"), false);
@@ -175,14 +172,10 @@ assert.match(q6, /Podcast host/);
 
 const peaks = [
   ["views", "2,162,155", "2162155"],
-  ["viewers", "838,688", "838688"],
-  ["reelsViews", "1,759,017", "1759017"],
   ["storiesViews", "83,825", "83825"],
   ["reelsInteractions", "153,233", "153233"],
   ["profileVisits", "30,236", "30236"],
-  ["followers", "86,262", "86262"],
-  ["netFollowers", "+12,206", "12206"],
-  ["growthPct", "+16.5%", "16.5"]
+  ["followers", "86,262", "86262"]
 ];
 for (const [key, text, peak] of peaks) {
   const span = q6.match(new RegExp(`<span class="count"[^>]*data-metric="${key}"[^>]*>[^<]*</span>`));
@@ -233,14 +226,40 @@ assert.equal(q6.includes("insight-1.webp"), false);
 assert.equal(q6.includes('class="gallery"'), false);
 assert.equal(q6.includes('class="lightbox"'), false);
 assert.equal(q6.includes('role="tab"'), false);
-assert.equal(q6.includes("Live numbers updated"), false);
-assert.match(q6, /class="live-note" hidden/);
+const liveNote = q6.match(/<p class="live-note"[^>]*>[^<]*/)[0];
+assert.equal(liveNote.includes("Live numbers"), false);
+assert.match(q6, /Peak numbers as of 9 Dec 2026/);
+assert.match(q6, /data-captured="9 Dec 2026"/);
+assert.equal(q6.includes('class="live-note" hidden'), false);
+assert.equal(q6.includes("Net new followers"), false);
+assert.equal(q6.includes('data-metric="viewers"'), false);
+assert.equal(q6.includes('data-metric="reelsViews"'), false);
+assert.equal(q6.includes('data-metric="netFollowers"'), false);
+assert.equal(q6.includes('data-metric="growthPct"'), false);
+assert.equal((q6.match(/data-metric="followers"/g) || []).length, 1);
+assert.equal(page.stats.followers, 86262);
+assert.match(q6, /Who watches/);
+assert.match(q6, /Decision-makers and builders across the UAE, KSA and Jordan\./);
+assert.match(q6, />Investors</);
+assert.match(q6, />Aspiring entrepreneurs</);
+assert.match(q6, /id="content"/);
+assert.match(q6, /data-set-lang="ar"/);
+assert.match(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8"), /localStorage/);
+assert.match(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8"), /lang/);
+const strings = JSON.parse(fs.readFileSync(path.join(root, "rates/i18n/q6.json"), "utf8"));
+assert.equal(strings.en.headline, "Business, told by the people who build it.");
+assert.equal(strings.ar.headline.length > 8, true);
+assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.ar).sort());
+assertClean("strings", JSON.stringify(strings));
+assert.match(q6, /<div class="kit-heading">/);
+assert.match(q6, /<div class="kit-copy">/);
 
 const markers = [
   'src="/rates/marwan.jpg"',
   "Instagram stats",
   "Audience insights",
-  "Examples of my work",
+  "Who watches",
+  'id="content-title"',
   'id="rates"',
   "Usage &amp; rights",
   'class="featured"',
@@ -255,6 +274,10 @@ for (const marker of markers) {
 }
 
 assert.match(css, /\.sheet\.showcase \.reel-grid \{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+assert.match(css, /\.sheet\.showcase \.reel-title \{[^}]*font-size:\s*13px/);
+assert.match(css, /@media \(max-width:\s*639px\)[\s\S]*grid-template-columns:\s*132px/);
+assert.match(css, /max-height:\s*420px/);
+assert.match(css, /\.sheet\.showcase \.kit-copy \{ grid-column: 1 \/ -1; grid-row: 2; \}/);
 assert.match(css, /prefers-reduced-motion:\s*reduce[\s\S]*\.sheet\.showcase \.reel-cover img \{ transition: none; \}/);
 assert.match(readme, /## Showcase layout/);
 assert.match(readme, /data-mode="highwater"/);

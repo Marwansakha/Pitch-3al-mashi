@@ -33,3 +33,4 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root && typeof root === "object") root.RatesHighWater = api;
 })(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this);
+//# sourceMappingURL=highwater.js.map

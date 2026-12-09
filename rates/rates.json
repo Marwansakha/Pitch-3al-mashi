@@ -378,29 +378,17 @@
       "storiesIncluded": true,
       "metricsImage": "",
       "hero": {
-        "kicker": "About",
-        "heading": "Business,",
-        "emphasis": "in Arabic.",
         "handle": "@sakhamarwan",
-        "handleUrl": "https://www.instagram.com/sakhamarwan/",
-        "paragraphs": [
-          "I make short videos on business, entrepreneurship and AI, in Arabic, for an audience across Jordan, Saudi Arabia and the UAE.",
-          "My content is built on real conversations. I sit down with executives, CEOs, founders, investors and board members across the UAE, KSA and Jordan, and ask what the audience wants to know. On Pitch 3al Mashi, a founder pitches their business on the move, in the back seat of a car, in one ride and in Jordanian Arabic.",
-          "Around those episodes I film talking-head reels that turn what I hear into plain, practical takeaways. The result is raw, native-feeling video that reads as a conversation, not an advert."
-        ]
+        "handleUrl": "https://www.instagram.com/sakhamarwan/"
       },
       "stats": {
-        "range": "last 30 days",
+        "asOf": "2026-12-09",
+        "followers": 86262,
         "items": [
-          { "key": "views", "label": "Views in the last 30 days", "value": 2162155 },
-          { "key": "viewers", "label": "Viewers", "value": 838688 },
-          { "key": "reelsViews", "label": "Reel views", "value": 1759017 },
-          { "key": "storiesViews", "label": "Story views", "value": 83825 },
-          { "key": "reelsInteractions", "label": "Reel interactions", "value": 153233 },
-          { "key": "profileVisits", "label": "Profile visits", "value": 30236 },
-          { "key": "followers", "label": "Followers", "value": 86262 },
-          { "key": "netFollowers", "label": "Net new followers (since 25 Oct)", "value": 12206, "prefix": "+" },
-          { "key": "growthPct", "label": "Growth since 25 Oct", "value": 16.5, "prefix": "+", "percent": true }
+          { "key": "views", "value": 2162155 },
+          { "key": "storiesViews", "value": 83825 },
+          { "key": "reelsInteractions", "value": 153233 },
+          { "key": "profileVisits", "value": 30236 }
         ]
       },
       "audience": {
