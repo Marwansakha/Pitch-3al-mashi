@@ -243,7 +243,7 @@ const tiktokPage = await request("/tiktok", "manual");
 assert.equal(tiktokPage.status, 200);
 assert.equal(tiktokPage.location, null);
 assert.ok(tiktokPage.text.includes("وفر ساعتين من يومك"));
-assert.ok(tiktokPage.text.includes('href="/grok-workshop?src=tiktok&amp;utm_source=tiktok&amp;utm_medium=bio"'));
+assert.ok(tiktokPage.text.includes('href="https://workshop.marwandoesai.com/grok-workshop"'));
 const tiktokSlash = await request("/tiktok/", "manual");
 assert.equal(tiktokSlash.status, 200);
 assert.equal(tiktokSlash.location, null);
