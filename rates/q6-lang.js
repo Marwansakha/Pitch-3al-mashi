@@ -17,6 +17,27 @@
     });
   }
 
+  function fixArabicCounts(value) {
+    if (current !== "ar" || !/[\u0600-\u06FF]/.test(value)) return null;
+    if (value.indexOf("+") !== -1) {
+      var parts = value.split("+");
+      return parts.map(function (part, index) {
+        var chunk = "<bdi>" + escapeHtml(part.trim()) + "</bdi>";
+        return index < parts.length - 1 ? chunk + "\u00a0<bdi dir=\"ltr\">+</bdi>\u00a0" : chunk;
+      }).join("");
+    }
+    if (!/و\s*\d/.test(value)) return null;
+    var html = "";
+    var re = /(\d+)\s*([\u0600-\u06FF]+)|([A-Za-z][A-Za-z0-9]*)|([\s\S])/g;
+    var match;
+    while ((match = re.exec(value))) {
+      if (match[1]) html += "<bdi>" + match[1] + " " + match[2] + "</bdi>";
+      else if (match[3]) html += "<bdi dir=\"ltr\">" + escapeHtml(match[3]) + "</bdi>";
+      else html += escapeHtml(match[4]);
+    }
+    return html;
+  }
+
   function isolateLatin(value) {
     return escapeHtml(value).replace(/[A-Za-z0-9][A-Za-z0-9 .'+-]*/g, function (run) {
       var trailing = (run.match(/\s+$/) || [""])[0];
@@ -97,7 +118,11 @@
       if (el.getAttribute("data-i18n-mode") === "html") el.innerHTML = text[key];
       else if (el.getAttribute("data-i18n-ltr") === "1") el.innerHTML = "<bdi dir=\"ltr\">" + escapeHtml(text[key]) + "</bdi>";
       else if (el.getAttribute("data-i18n-bidi") === "latin") el.innerHTML = isolateLatin(text[key]);
-      else el.textContent = text[key];
+      else {
+        var counted = fixArabicCounts(text[key]);
+        if (counted) el.innerHTML = counted;
+        else el.textContent = text[key];
+      }
     });
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-alt");
