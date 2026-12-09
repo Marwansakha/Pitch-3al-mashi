@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(root, "rates.json"), "utf8"));
-const reserved = new Set(["insights", "fonts", "featured", "about"]);
+const reserved = new Set(["insights", "fonts", "featured", "about", "examples"]);
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -85,7 +85,8 @@ function count(value, options = {}) {
     `data-text="${esc(shown)}"`,
     prefix ? `data-prefix="${esc(prefix)}"` : "",
     suffix ? `data-suffix="${esc(suffix)}"` : "",
-    options.metric ? `data-metric="${esc(options.metric)}"` : ""
+    options.metric ? `data-metric="${esc(options.metric)}"` : "",
+    options.peak != null ? `data-peak="${esc(options.peak)}"` : ""
   ].filter(Boolean).join(" ");
   return `<span class="count" ${attrs}>${esc(shown)}</span>`;
 }
@@ -93,9 +94,10 @@ function count(value, options = {}) {
 function exact(raw, options = {}) {
   const prefix = options.prefix || "";
   const metric = options.metric || "";
+  const peak = options.peak;
   if (options.percent) {
     const rounded = Math.round(Number(raw) * 10) / 10;
-    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric });
+    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric, peak });
   }
   if (typeof raw === "string" && /^[+-]?[\d.]+[KMB]$/i.test(raw.trim())) {
     const match = raw.trim().match(/^([+-]?)([\d.]+)([KMB])$/i);
@@ -104,11 +106,11 @@ function exact(raw, options = {}) {
     const decimals = match[2].includes(".") ? 1 : 0;
     const rounded = Number(match[2]);
     const body = rounded.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    return count(rounded, { decimals, prefix: sign, suffix, text: `${sign}${body}${suffix}`, metric });
+    return count(rounded, { decimals, prefix: sign, suffix, text: `${sign}${body}${suffix}`, metric, peak });
   }
   const n = Math.abs(Number(raw));
   const text = `${prefix}${n.toLocaleString("en-US")}`;
-  return count(n, { decimals: 0, prefix, text, metric });
+  return count(n, { decimals: 0, prefix, text, metric, peak });
 }
 
 const seeIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><path d="M4.8 16.2 9 12.6l2.8 2.3 3-2.8 3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -784,6 +786,201 @@ for (const item of config.featured || []) {
   if (!/^https:\/\//.test(item.href)) throw new Error("Featured link must be https: " + item.href);
 }
 
+function showcaseHero(hero, portrait) {
+  const paragraphs = (hero.paragraphs || []).map((paragraph) => `<p class="prose">${esc(paragraph)}</p>`).join("\n          ");
+  return `<section class="about" aria-labelledby="about-title">
+      <div class="kit-intro">
+        <figure class="portrait">
+          <img src="${esc(portrait.src)}" width="${portrait.width}" height="${portrait.height}" alt="Marwan Abu Sakha in a light suit, smiling">
+          <figcaption>Marwan Abu Sakha</figcaption>
+        </figure>
+        <div class="kit-copy">
+          <p class="kicker">${esc(hero.kicker || "About")}</p>
+          <h2 id="about-title">${esc(hero.heading || "Business,")}<br><em>${esc(hero.emphasis || "in Arabic.")}</em></h2>
+          <p class="handle"><a href="${esc(hero.handleUrl)}" target="_blank" rel="noopener" data-track="Instagram">${esc(hero.handle)}</a></p>
+          ${paragraphs}
+        </div>
+      </div>
+    </section>`;
+}
+
+function showcaseStats(stats) {
+  const cards = (stats.items || []).map((item) => {
+    const figure = exact(item.value, {
+      prefix: item.prefix || "",
+      percent: Boolean(item.percent),
+      metric: item.key,
+      peak: item.value
+    });
+    return statCard(figure, item.label, "", false, item.key);
+  }).join("\n");
+  const range = stats.range || "last 30 days";
+  return `<h2 id="insights-title" class="insights-title"><span class="mark">Instagram stats </span><span class="range">· ${esc(range)}</span></h2>
+    <p class="live-note" hidden></p>
+    <div class="stat-grid">
+        ${cards}
+    </div>`;
+}
+
+function showcaseAudience(data) {
+  const men = data.gender.find((part) => part.label === "Men").value;
+  return `<h2 id="audience-insights-title" class="insights-title">Audience insights</h2>
+    <div class="stat-grid">
+      <article class="stat wide" data-live-key="gender">
+        <p class="kicker">Gender</p>
+        <div class="gender-layout">
+          <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-track" cx="60" cy="60" r="46"></circle>
+            <circle class="donut-arc" cx="60" cy="60" r="46" pathLength="100" style="--men:${men}"></circle>
+          </svg>
+          <div class="gender-copy">
+            ${barList(data.gender, "percent", "gender")}
+          </div>
+        </div>
+      </article>
+      <article class="stat wide" data-live-key="age">
+        <p class="kicker">Age</p>
+        ${barList(data.age, "percent", "age")}
+      </article>
+      <article class="stat wide" data-live-key="countries">
+        <p class="kicker">Top countries</p>
+        ${barList(data.countries, "max", "countries")}
+      </article>
+      <article class="stat wide" data-live-key="languages">
+        <p class="kicker">Languages</p>
+        ${barList(data.languages, "percent", "languages")}
+      </article>
+    </div>`;
+}
+
+function showcaseExamples(examples) {
+  const groups = [];
+  for (const item of examples || []) {
+    const image = localJpeg(item.image);
+    if (!image) throw new Error("Cover image is missing: " + (item.image || "(blank)"));
+    const tile = { ...item, image };
+    const last = groups[groups.length - 1];
+    if (last && last.row === item.row) last.items.push(tile);
+    else groups.push({ row: item.row || "", items: [tile] });
+  }
+  const body = groups.map((group) => {
+    const label = group.row ? `<p class="reel-row">${esc(group.row)}</p>` : "";
+    const tiles = group.items.map((item) => `<a class="reel" href="${esc(item.href)}" target="_blank" rel="noopener" data-track="${esc(item.title)}">
+        <span class="reel-cover">
+          <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(item.alt)}" loading="lazy" decoding="async">
+          <span class="reel-views">${esc(item.viewsLabel)} views</span>
+        </span>
+        <span class="reel-title">${esc(item.title)}</span>
+        <span class="reel-sub">${esc(item.sub)}</span>
+      </a>`).join("\n");
+    return `${label}\n${tiles}`;
+  }).join("\n");
+  return `<section class="reels" aria-labelledby="examples-title">
+      <h2 id="examples-title" class="insights-title">Examples of my work</h2>
+      <div class="reel-grid">
+        ${body}
+      </div>
+    </section>`;
+}
+
+function renderShowcase(page) {
+  if (!page.hero || !page.stats || !page.audience || !Array.isArray(page.examples) || !page.examples.length) {
+    throw new Error("Showcase page needs hero, stats, audience, and examples");
+  }
+  const portrait = localJpeg("/rates/marwan.jpg");
+  if (!portrait) throw new Error("Portrait is missing: /rates/marwan.jpg");
+  const url = pageUrl(page.slug);
+  const description = `Collaboration rates for Marwan Abu Sakha. Prices in ${page.currency}, excluding tax. Effective January 2026.`;
+  const usageFirst = page.storiesIncluded
+    ? "Organic rights on my own channels only. Stories are included: I reshare the content on my stories."
+    : "Organic rights on my own channels only. I reshare the content on my stories.";
+  const items = (page.items || []).map((item) => rateItem(item, page.currency, false)).join("");
+  const bundle = page.bundle ? rateItem(page.bundle, page.currency, true) : "";
+  const script = `<script src="/rates/highwater.js" defer></script>\n<script src="/rates/insights.js" defer></script>\n<script src="/js/track.js" defer></script>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Marwan Abu Sakha · Rate Card</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="Marwan Abu Sakha · Rate Card">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="https://marwandoesai.com/rates/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marwan Abu Sakha rate card">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marwan Abu Sakha · Rate Card">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="https://marwandoesai.com/rates/og.jpg">
+<meta name="twitter:image:alt" content="Marwan Abu Sakha rate card">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/rates/fonts/fraunces-italic-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rates/fonts/fraunces-roman-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/rates/card.css">
+<!-- Boosthis speed and error monitor -->
+<script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
+</head>
+<body>
+<a class="skip" href="#rates">Skip to rates</a>
+<article class="sheet showcase">
+  <header class="mast">
+    <p class="mast-name">Marwan Abu Sakha</p>
+    <p class="mast-meta">Rate card · Effective ${esc(config.effective)}</p>
+  </header>
+  <div class="layout">
+    ${showcaseHero(page.hero, portrait)}
+    <section class="insights" data-mode="highwater" aria-labelledby="insights-title">
+    ${showcaseStats(page.stats)}
+    ${showcaseAudience(page.audience)}
+    </section>
+    ${showcaseExamples(page.examples)}
+    <section class="rates" id="rates" aria-labelledby="rates-title">
+      <p class="kicker quiet">Collaboration rates</p>
+      <h1 class="rate-title" id="rates-title"><em>Rate</em><br>Card</h1>
+      <p class="lede">Transparent, flat rates for brand collaborations. Prices are in ${esc(page.currency)} and exclude applicable taxes. Scope confirmed in writing before any work begins.</p>
+      <ul class="items">
+        ${items}
+        ${bundle}
+      </ul>
+    </section>
+    <section class="usage" aria-labelledby="usage-title">
+      <p class="kicker" id="usage-title">Usage &amp; rights</p>
+      <p class="prose">${esc(usageFirst)}</p>
+      <p class="fine">Repurposing is included for the first month after posting. To keep using the video after that, 30% of the reel\u2019s contract value is charged.</p>
+    </section>
+${featuredSection(config.featured)}
+  </div>
+  <section class="fit" aria-labelledby="fit-title">
+    <p class="kicker" id="fit-title">Not a fit</p>
+    <p>I don\u2019t work with <em>bidding platforms, unverified vendors, or anything otherwise sketchy</em>, and I don\u2019t give <em>direct investment advice</em>. Consumer products such as <em>e-commerce</em> and <em>food</em> aren\u2019t the best fit for my audience.</p>
+  </section>
+  <footer class="foot">
+    <p class="signoff">Let\u2019s build something worth watching.</p>
+    <div class="contact email"><span class="k">Email</span><a href="mailto:marwandoesai@gmail.com" data-track="Email">marwandoesai@gmail.com</a></div>
+    <div class="contact"><span class="k">UAE</span><a href="tel:+97155916162" data-track="UAE phone">+971 55 916 162</a></div>
+    <div class="contact"><span class="k">KSA</span><a href="tel:+966559812870" data-track="KSA phone">+966 55 981 2870</a></div>
+    <div class="contact"><span class="k">Jordan</span><a href="tel:+962792082000" data-track="Jordan phone">+962 79 208 2000</a></div>
+  </footer>
+</article>
+${script}
+</body>
+</html>
+`;
+}
+
 const slugs = new Set();
 for (const page of config.pages) {
   if (page.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)) {
@@ -793,7 +990,8 @@ for (const page of config.pages) {
   slugs.add(page.slug);
   const dir = page.slug ? path.join(root, page.slug) : root;
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), render(page));
+  const html = page.layout === "showcase" ? renderShowcase(page) : render(page);
+  fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log("wrote", page.slug ? `/rates/${page.slug}` : "/rates");
 }
 

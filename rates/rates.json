@@ -370,6 +370,134 @@
           { "value": "85K", "label": "Followers" }
         ]
       }
+    },
+    {
+      "slug": "q6",
+      "layout": "showcase",
+      "currency": "AED",
+      "storiesIncluded": true,
+      "metricsImage": "",
+      "hero": {
+        "kicker": "About",
+        "heading": "Business,",
+        "emphasis": "in Arabic.",
+        "handle": "@sakhamarwan",
+        "handleUrl": "https://www.instagram.com/sakhamarwan/",
+        "paragraphs": [
+          "I make short videos on business, entrepreneurship and AI, in Arabic, for an audience across Jordan, Saudi Arabia and the UAE.",
+          "My content is built on real conversations. I sit down with executives, CEOs, founders, investors and board members across the UAE, KSA and Jordan, and ask what the audience wants to know. On Pitch 3al Mashi, a founder pitches their business on the move, in the back seat of a car, in one ride and in Jordanian Arabic.",
+          "Around those episodes I film talking-head reels that turn what I hear into plain, practical takeaways. The result is raw, native-feeling video that reads as a conversation, not an advert."
+        ]
+      },
+      "stats": {
+        "range": "last 30 days",
+        "items": [
+          { "key": "views", "label": "Views in the last 30 days", "value": 2162155 },
+          { "key": "viewers", "label": "Viewers", "value": 838688 },
+          { "key": "reelsViews", "label": "Reel views", "value": 1759017 },
+          { "key": "storiesViews", "label": "Story views", "value": 83825 },
+          { "key": "reelsInteractions", "label": "Reel interactions", "value": 153233 },
+          { "key": "profileVisits", "label": "Profile visits", "value": 30236 },
+          { "key": "followers", "label": "Followers", "value": 86262 },
+          { "key": "netFollowers", "label": "Net new followers (since 25 Oct)", "value": 12206, "prefix": "+" },
+          { "key": "growthPct", "label": "Growth since 25 Oct", "value": 16.5, "prefix": "+", "percent": true }
+        ]
+      },
+      "audience": {
+        "gender": [
+          { "label": "Men", "value": 70.8 },
+          { "label": "Women", "value": 29.2 }
+        ],
+        "age": [
+          { "label": "18–24", "value": 10.5 },
+          { "label": "25–34", "value": 36.2 },
+          { "label": "35–44", "value": 30.7 },
+          { "label": "45–54", "value": 15.0 },
+          { "label": "55–64", "value": 5.1 }
+        ],
+        "countries": [
+          { "label": "Jordan", "value": 28.1 },
+          { "label": "Saudi Arabia", "value": 15.6 },
+          { "label": "UAE", "value": 9.3 },
+          { "label": "Egypt", "value": 4.3 },
+          { "label": "Palestine", "value": 3.8 }
+        ],
+        "languages": [
+          { "label": "Arabic", "value": 78.7 },
+          { "label": "English", "value": 16.1 }
+        ]
+      },
+      "examples": [
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DXgigwWjErH/",
+          "title": "Arabic podcast recommendations",
+          "sub": "Most-watched reel",
+          "views": 2165392,
+          "viewsLabel": "2.2M",
+          "image": "/rates/examples/ex-1.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car, with the text \"more than 150 million views\""
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DV_Go0YjHI8/",
+          "title": "A new iPhone every year vs. investing in Apple stock",
+          "sub": "Second most-watched reel",
+          "views": 1043805,
+          "viewsLabel": "1.0M",
+          "image": "/rates/examples/ex-2.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car"
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DWl-KjjDORf/",
+          "title": "Is Whoop worth it?",
+          "sub": "Third most-watched reel",
+          "views": 776394,
+          "viewsLabel": "776K",
+          "image": "/rates/examples/ex-3.jpg",
+          "alt": "Marwan Abu Sakha holding a Whoop band to the camera, with the text \"Is Whoop worth it?\""
+        },
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
+          "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
+          "sub": "Emirati founder",
+          "views": 72489,
+          "viewsLabel": "72K",
+          "image": "/rates/examples/ex-4.jpg",
+          "alt": "Pitch 3al Mashi episode 32: Marwan in the back seat of a car with Sultan Bin Falah, founder of FundingFactory"
+        },
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DemTQgjMspR/",
+          "title": "Pitch 3al Mashi · Ep. 29 · Rashed Alneyadi, Soga Farms",
+          "sub": "Emirati founder, Al Ain",
+          "views": 119875,
+          "viewsLabel": "120K",
+          "image": "/rates/examples/ex-5.jpg",
+          "alt": "Pitch 3al Mashi episode 29: Marwan in the back seat of a car with Rashed Alneyadi of Soga Farms, Al Ain, UAE"
+        },
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DbffmFfsPBu/",
+          "title": "Pitch 3al Mashi · Ep. 15 · Bana Idris, B Bronze",
+          "sub": "Founder who won on Shark Tank Dubai",
+          "views": 37674,
+          "viewsLabel": "38K",
+          "image": "/rates/examples/ex-6.jpg",
+          "alt": "Pitch 3al Mashi episode 15: Marwan in the back seat of a car with Bana Idris, founder of B Bronze"
+        }
+      ],
+      "items": [
+        {
+          "title": "1 reel + 2 stories",
+          "detail": "Instagram",
+          "description": "One Instagram reel and two stories, booked together.",
+          "price": 20000,
+          "channels": "Instagram"
+        }
+      ]
     }
   ]
 }

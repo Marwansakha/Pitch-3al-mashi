@@ -207,15 +207,30 @@
     });
   }
 
+  function applyHighWater(el, raw) {
+    var peak = el.getAttribute("data-peak");
+    var held = el.dataset.shown || el.getAttribute("data-count");
+    var api = window.RatesHighWater;
+    var next = api && api.highWater ? api.highWater(peak, raw, held) : Number(peak);
+    if (typeof next !== "number" || !Number.isFinite(next)) return;
+    el.dataset.shown = String(next);
+    writeCount(el, Number(next));
+  }
+
   function applyLive(payload) {
     var metrics = payload && payload.metrics;
     if (!metrics || typeof metrics !== "object") return;
-    hideMissing(metrics);
+    var highwater = root.getAttribute("data-mode") === "highwater";
+    if (!highwater) hideMissing(metrics);
     var range = root.querySelector(".insights-title .range");
     var label = rangeText(payload);
     if (range && label) range.textContent = "· " + label;
     root.querySelectorAll("[data-metric]").forEach(function (el) {
       var key = el.dataset.metric;
+      if (highwater) {
+        applyHighWater(el, hasMetric(metrics, key) ? metrics[key] : null);
+        return;
+      }
       if (!hasMetric(metrics, key)) return;
       var box = el.closest("[data-live-key]");
       if (box && box.hidden) return;
@@ -245,10 +260,14 @@
       note.textContent = "Live numbers updated " + stamp + " (Amman time)";
     }
     root.querySelectorAll(".count").forEach(function (el) { delete el.dataset.done; });
-    panels.forEach(function (panel) {
-      if (panel.hidden) return;
-      panel.querySelectorAll(".count").forEach(runCount);
-    });
+    if (panels.length) {
+      panels.forEach(function (panel) {
+        if (panel.hidden) return;
+        panel.querySelectorAll(".count").forEach(runCount);
+      });
+    } else {
+      root.querySelectorAll(".count").forEach(runCount);
+    }
   }
 
   function ammanStamp(iso) {
@@ -286,14 +305,19 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting || seen) return;
         seen = true;
-        var current = panels.filter(function (panel) { return !panel.hidden; })[0];
-        if (current) reveal(current);
+        if (!panels.length) root.querySelectorAll(".count").forEach(runCount);
+        else {
+          var current = panels.filter(function (panel) { return !panel.hidden; })[0];
+          if (current) reveal(current);
+        }
         observer.disconnect();
       });
     }, { threshold: 0.2 });
     observer.observe(root);
-  } else {
+  } else if (panels.length) {
     panels.forEach(reveal);
+  } else {
+    root.querySelectorAll(".count").forEach(runCount);
   }
 
   var gallery = root.querySelector(".gallery");
