@@ -54,7 +54,8 @@ assert.match(html, /Marwan Abu Sakha \| Facebook links/);
 assert.equal(html.includes("src=tiktok"), false);
 assert.equal(html.includes("utm_source=tiktok"), false);
 assert.equal(html.includes("/tiktok"), false);
-assert.match(html, /<a class="btn" href="\/grok-workshop\?src=facebook&amp;utm_source=facebook&amp;utm_medium=bio">/);
+assert.match(html, /<a class="btn" href="https:\/\/workshop\.marwandoesai\.com\/grok-workshop\?src=facebook&amp;utm_source=facebook&amp;utm_medium=bio">/);
+assert.equal(/href="\/grok-workshop/.test(html), false);
 assert.equal(html.includes("/grok-workshop/register"), false);
 
 const choices = [...html.matchAll(/<a class="choice" href="([^"]+)"([^>]*)>/g)].map((match) => ({
