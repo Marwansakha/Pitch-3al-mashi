@@ -319,7 +319,7 @@ footer a:hover{color:var(--ink)}
         <span class="en">Join the Grok Bot workshop to build your first team of AI agent partners</span>
       </p>
     </div>
-    <a class="btn" href="/grok-workshop?src=bio"><span class="ar">سجّل بالورشة</span><span class="en">Register</span></a>
+    <a class="btn" href="https://workshop.marwandoesai.com/grok-workshop?src=bio"><span class="ar">سجّل بالورشة</span><span class="en">Register</span></a>
   </article>
 
   <form class="search" id="searchForm" role="search">
@@ -420,6 +420,7 @@ footer a:hover{color:var(--ink)}
     if (u.charAt(0) === "/" && u.indexOf("//") !== 0) return u;
     return safeHttp(u);
   }
+  var WORKSHOP_ORIGIN = "https://workshop.marwandoesai.com";
   function isGrokEntry(v) {
     if (!v) return false;
     var tags = Array.isArray(v.tags) ? v.tags : [];
@@ -437,7 +438,7 @@ footer a:hover{color:var(--ink)}
       if (abs) {
         try {
           var parsed = new URL(abs);
-          if (parsed.origin === location.origin) return withBioSrc(parsed.pathname + parsed.search + parsed.hash);
+          if (parsed.origin === location.origin || parsed.origin === WORKSHOP_ORIGIN) return withBioSrc(parsed.pathname + parsed.search + parsed.hash);
           return parsed.href;
         } catch (e) {}
       }
@@ -456,16 +457,20 @@ footer a:hover{color:var(--ink)}
     var search = q === -1 ? "" : path.slice(q + 1);
     var clean = pathname.length > 1 && pathname.charAt(pathname.length - 1) === "/" ? pathname.slice(0, -1) : pathname;
     if (clean !== "/grok-workshop" && clean.indexOf("/grok-workshop/") !== 0) return href;
-    if (/(?:^|&)src=/.test(search)) return href;
-    return path + (search ? "&" : "?") + "src=bio" + hash;
+    if (!/(?:^|&)src=/.test(search)) search = (search ? search + "&" : "") + "src=bio";
+    return WORKSHOP_ORIGIN + clean + (search ? "?" + search : "") + hash;
   }
   function workshopAnchor(href, className) {
     var a = document.createElement("a");
     a.className = className;
     a.href = href;
     if (/^https?:/i.test(href)) {
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      var external = true;
+      try { external = new URL(href).origin !== WORKSHOP_ORIGIN; } catch (e) {}
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
     }
     var s = document.createElement("span");
     s.className = "lbl";
