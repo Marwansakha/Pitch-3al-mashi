@@ -383,8 +383,8 @@ assert.deepEqual(founderLinks, [
   "https://www.instagram.com/reel/DgnTE-iqrOb/"
 ]);
 assert.deepEqual(talkingLinks, [
-  "https://www.instagram.com/reel/Dgc-fK3tp7q/",
-  "https://www.instagram.com/reel/DezQWvQssny/"
+  "https://www.instagram.com/reel/DgxZGaRNEBk/",
+  "https://www.instagram.com/reel/Dgc-fK3tp7q/"
 ]);
 assert.deepEqual(tutorialLinks, [
   "https://www.instagram.com/reel/DgSoFAONoRH/",

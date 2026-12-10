@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "remote-surgery-robotic-hand",
+      "title": "من اغرب الاختراعات اللي أشوفها! 🤯",
+      "titleEn": "A robotic hand that lets a surgeon in China operate from afar (GITEX Dubai)",
+      "thumbnail": "/links/thumbs/remote-surgery-robotic-hand.jpg",
+      "date": "2026-12-10",
+      "postedAt": "2026-12-10T18:42:00+04:00",
+      "tags": [
+        "Tech",
+        "GITEX",
+        "Startups"
+      ],
+      "description": "يد روبوتية بتتحكم فيها عن بعد، بتخلي جراح بالصين يعمل عملية من بعيد. شفتها بجيتكس دبي، واللي بدو يتواصل معهم يبعتلي.",
+      "descriptionEn": "A remote-controlled robotic hand that lets a surgeon in China operate from afar, spotted at GITEX Dubai. Message me if you want to connect with them.",
+      "videoUrl": "https://www.instagram.com/reel/DgxZGaRNEBk/"
+    },
+    {
       "slug": "organize-phone-contacts-matrix",
       "title": "كيف ترتب أرقام بتلفونك 🤯",
       "titleEn": "How to organize the numbers in your phone (The Matrix, with Omar)",
