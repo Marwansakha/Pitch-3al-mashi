@@ -32,7 +32,7 @@ assert.match(q6, /<h1 class="rate-title" id="rates-title"[^>]*><em>Rate<\/em><br
 assert.match(q6, /<h2 id="about-title"[^>]*>Business, told by the people who build it\.<\/h2>/);
 assert.match(q6, /href="https:\/\/www\.instagram\.com\/sakhamarwan\/" target="_blank" rel="noopener"/);
 assert.match(q6, />@sakhamarwan</);
-assert.match(q6, /I make short videos on business, entrepreneurship and AI, in Arabic, for an audience across Jordan, Saudi Arabia and the UAE\./);
+assert.match(q6, /I make short videos on business, entrepreneurship and AI, in Arabic, for an audience across the UAE, Saudi Arabia and Jordan\./);
 assert.match(q6, /My content is built on real conversations\./);
 assert.match(q6, /The result is raw, native-feeling video that reads as a conversation, not an advert\./);
 assert.match(q6, /src="\/rates\/marwan\.jpg" width="576" height="634" alt="Marwan Abu Sakha in a light suit, smiling"/);
@@ -88,13 +88,14 @@ assert.deepEqual(exampleNames.slice().sort(), ["ex-1.jpg", "ex-2.jpg", "ex-3.jpg
 for (const name of exampleNames) assertClean(name, name);
 
 const hrefs = [
-  "https://www.instagram.com/reel/DXgigwWjErH/",
-  "https://www.instagram.com/reel/DV_Go0YjHI8/",
-  "https://www.instagram.com/reel/DWl-KjjDORf/",
   "https://www.instagram.com/reel/DfMyUKvRlTu/",
   "https://www.instagram.com/reel/DemTQgjMspR/",
-  "https://www.instagram.com/reel/DbffmFfsPBu/"
+  "https://www.instagram.com/reel/DbffmFfsPBu/",
+  "https://www.instagram.com/reel/DXgigwWjErH/",
+  "https://www.instagram.com/reel/DV_Go0YjHI8/",
+  "https://www.instagram.com/reel/DWl-KjjDORf/"
 ];
+const coverFiles = ["ex-4.jpg", "ex-5.jpg", "ex-6.jpg", "ex-1.jpg", "ex-2.jpg", "ex-3.jpg"];
 const tiles = [...q6.matchAll(/<a class="reel" href="([^"]+)" target="_blank" rel="noopener" data-track="[^"]*">([\s\S]*?)<\/a>/g)];
 assert.equal(tiles.length, 6);
 tiles.forEach((tile, index) => assert.equal(tile[1], hrefs[index]));
@@ -118,7 +119,7 @@ function jpegSize(buffer) {
 tiles.forEach((tile, index) => {
   const img = tile[2].match(/<img src="([^"]+)" width="(\d+)" height="(\d+)"[^>]*loading="lazy" decoding="async">/);
   assert.ok(img, hrefs[index]);
-  assert.equal(img[1], `/rates/examples/ex-${index + 1}.jpg`);
+  assert.equal(img[1], `/rates/examples/${coverFiles[index]}`);
   const bytes = fs.readFileSync(path.join(root, img[1].slice(1)));
   assert.ok(bytes.length > 20 * 1024, img[1]);
   const dims = jpegSize(bytes);
@@ -133,6 +134,12 @@ for (const label of ["2.2M", "1.0M", "776K", "72K", "120K", "38K"]) {
 }
 assert.match(q6, />Most-watched reels</);
 assert.match(q6, />Pitch 3al Mashi episodes</);
+assert.ok(q6.indexOf(">Pitch 3al Mashi episodes<") < q6.indexOf(">Most-watched reels<"));
+const reelSubs = [...q6.matchAll(/<span class="reel-sub"[^>]*>([^<]*)</g)].map((match) => match[1]);
+assert.deepEqual(reelSubs, ["Emirati founder", "Emirati founder, Al Ain", "Founder who won on Shark Tank Dubai"]);
+assert.equal(q6.includes(">Most-watched reel<"), false);
+assert.equal(q6.includes("Second most-watched reel"), false);
+assert.equal(q6.includes("Third most-watched reel"), false);
 
 assert.equal((q6.match(/20,000<span class="cur">AED<\/span>/g) || []).length, 1);
 assert.match(q6, /Prices are in AED/);

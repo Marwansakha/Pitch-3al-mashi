@@ -932,10 +932,11 @@ function showcaseAudience(data, copy) {
 function showcaseExamples(examples, copy) {
   const groups = [];
   (examples || []).forEach((item, index) => {
-    const n = index + 1;
     const image = localJpeg(item.image);
     if (!image) throw new Error("Cover image is missing: " + (item.image || "(blank)"));
-    const rowKey = n <= 3 ? "rowMost" : "rowPitch";
+    const numbered = String(item.image || "").match(/ex-(\d+)\.jpg$/);
+    const n = numbered ? numbered[1] : String(index + 1);
+    const rowKey = /pitch/i.test(item.row || "") ? "rowPitch" : "rowMost";
     const tile = { ...item, image, n };
     const last = groups[groups.length - 1];
     if (last && last.rowKey === rowKey) last.items.push(tile);
@@ -948,8 +949,8 @@ function showcaseExamples(examples, copy) {
           <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(q6Text(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
           <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(q6Text(copy, "viewsWord"))}</span></span>
         </span>
-        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>
-        <span class="reel-sub" data-i18n="ex${item.n}Sub" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>
+        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>${group.rowKey === "rowPitch" ? `
+        <span class="reel-sub" data-i18n="ex${item.n}Sub" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>` : ""}
       </a>`).join("\n");
     return `${label}\n${tiles}`;
   }).join("\n");

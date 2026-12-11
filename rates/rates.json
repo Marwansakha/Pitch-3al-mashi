@@ -417,36 +417,6 @@
       },
       "examples": [
         {
-          "row": "Most-watched reels",
-          "href": "https://www.instagram.com/reel/DXgigwWjErH/",
-          "title": "Arabic podcast recommendations",
-          "sub": "Most-watched reel",
-          "views": 2165392,
-          "viewsLabel": "2.2M",
-          "image": "/rates/examples/ex-1.jpg",
-          "alt": "Marwan Abu Sakha filming a talking-head reel in a car, with the text \"more than 150 million views\""
-        },
-        {
-          "row": "Most-watched reels",
-          "href": "https://www.instagram.com/reel/DV_Go0YjHI8/",
-          "title": "A new iPhone every year vs. investing in Apple stock",
-          "sub": "Second most-watched reel",
-          "views": 1043805,
-          "viewsLabel": "1.0M",
-          "image": "/rates/examples/ex-2.jpg",
-          "alt": "Marwan Abu Sakha filming a talking-head reel in a car"
-        },
-        {
-          "row": "Most-watched reels",
-          "href": "https://www.instagram.com/reel/DWl-KjjDORf/",
-          "title": "Is Whoop worth it?",
-          "sub": "Third most-watched reel",
-          "views": 776394,
-          "viewsLabel": "776K",
-          "image": "/rates/examples/ex-3.jpg",
-          "alt": "Marwan Abu Sakha holding a Whoop band to the camera, with the text \"Is Whoop worth it?\""
-        },
-        {
           "row": "Pitch 3al Mashi episodes",
           "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
           "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
@@ -475,6 +445,33 @@
           "viewsLabel": "38K",
           "image": "/rates/examples/ex-6.jpg",
           "alt": "Pitch 3al Mashi episode 15: Marwan in the back seat of a car with Bana Idris, founder of B Bronze"
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DXgigwWjErH/",
+          "title": "Arabic podcast recommendations",
+          "views": 2165392,
+          "viewsLabel": "2.2M",
+          "image": "/rates/examples/ex-1.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car, with the text \"more than 150 million views\""
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DV_Go0YjHI8/",
+          "title": "A new iPhone every year vs. investing in Apple stock",
+          "views": 1043805,
+          "viewsLabel": "1.0M",
+          "image": "/rates/examples/ex-2.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car"
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DWl-KjjDORf/",
+          "title": "Is Whoop worth it?",
+          "views": 776394,
+          "viewsLabel": "776K",
+          "image": "/rates/examples/ex-3.jpg",
+          "alt": "Marwan Abu Sakha holding a Whoop band to the camera, with the text \"Is Whoop worth it?\""
         }
       ],
       "items": [
