@@ -370,6 +370,119 @@
           { "value": "85K", "label": "Followers" }
         ]
       }
+    },
+    {
+      "slug": "q6",
+      "layout": "showcase",
+      "currency": "AED",
+      "storiesIncluded": true,
+      "metricsImage": "",
+      "hero": {
+        "handle": "@sakhamarwan",
+        "handleUrl": "https://www.instagram.com/sakhamarwan/"
+      },
+      "stats": {
+        "asOf": "2026-12-09",
+        "followers": 86262,
+        "items": [
+          { "key": "views", "value": 2162155 },
+          { "key": "storiesViews", "value": 83825 },
+          { "key": "reelsInteractions", "value": 153233 },
+          { "key": "profileVisits", "value": 30236 }
+        ]
+      },
+      "audience": {
+        "gender": [
+          { "label": "Men", "value": 70.8 },
+          { "label": "Women", "value": 29.2 }
+        ],
+        "age": [
+          { "label": "18–24", "value": 10.5 },
+          { "label": "25–34", "value": 36.2 },
+          { "label": "35–44", "value": 30.7 },
+          { "label": "45–54", "value": 15.0 },
+          { "label": "55–64", "value": 5.1 }
+        ],
+        "countries": [
+          { "label": "Jordan", "value": 28.1 },
+          { "label": "Saudi Arabia", "value": 15.6 },
+          { "label": "UAE", "value": 9.3 },
+          { "label": "Egypt", "value": 4.3 },
+          { "label": "Palestine", "value": 3.8 }
+        ],
+        "languages": [
+          { "label": "Arabic", "value": 78.7 },
+          { "label": "English", "value": 16.1 }
+        ]
+      },
+      "examples": [
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
+          "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
+          "sub": "Emirati founder",
+          "views": 72489,
+          "viewsLabel": "72K",
+          "image": "/rates/examples/ex-4.jpg",
+          "alt": "Pitch 3al Mashi episode 32: Marwan in the back seat of a car with Sultan Bin Falah, founder of FundingFactory"
+        },
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DemTQgjMspR/",
+          "title": "Pitch 3al Mashi · Ep. 29 · Rashed Alneyadi, Soga Farms",
+          "sub": "Emirati founder, Al Ain",
+          "views": 119875,
+          "viewsLabel": "120K",
+          "image": "/rates/examples/ex-5.jpg",
+          "alt": "Pitch 3al Mashi episode 29: Marwan in the back seat of a car with Rashed Alneyadi of Soga Farms, Al Ain, UAE"
+        },
+        {
+          "row": "Pitch 3al Mashi episodes",
+          "href": "https://www.instagram.com/reel/DbffmFfsPBu/",
+          "title": "Pitch 3al Mashi · Ep. 15 · Bana Idris, B Bronze",
+          "sub": "Founder who won on Shark Tank Dubai",
+          "views": 37674,
+          "viewsLabel": "38K",
+          "image": "/rates/examples/ex-6.jpg",
+          "alt": "Pitch 3al Mashi episode 15: Marwan in the back seat of a car with Bana Idris, founder of B Bronze"
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DXgigwWjErH/",
+          "title": "Arabic podcast recommendations",
+          "views": 2165392,
+          "viewsLabel": "2.2M",
+          "image": "/rates/examples/ex-1.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car, with the text \"more than 150 million views\""
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DV_Go0YjHI8/",
+          "title": "A new iPhone every year vs. investing in Apple stock",
+          "views": 1043805,
+          "viewsLabel": "1.0M",
+          "image": "/rates/examples/ex-2.jpg",
+          "alt": "Marwan Abu Sakha filming a talking-head reel in a car"
+        },
+        {
+          "row": "Most-watched reels",
+          "href": "https://www.instagram.com/reel/DWl-KjjDORf/",
+          "title": "Is Whoop worth it?",
+          "views": 776394,
+          "viewsLabel": "776K",
+          "image": "/rates/examples/ex-3.jpg",
+          "alt": "Marwan Abu Sakha holding a Whoop band to the camera, with the text \"Is Whoop worth it?\""
+        }
+      ],
+      "items": [
+        {
+          "title": "1 reel + 2 stories",
+          "detail": "Instagram",
+          "description": "One Instagram reel and two stories, booked together.",
+          "price": 20000,
+          "channels": "Instagram"
+        }
+      ]
     }
   ]
 }

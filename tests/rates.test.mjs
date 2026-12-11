@@ -286,7 +286,12 @@ for (const page of ratesConfig.pages) {
   const aboutAt = html.indexOf('class="about"');
   const featuredAt = html.indexOf('class="featured"');
   const audienceAt = html.indexOf('class="audience"');
-  assert.ok(aboutAt !== -1 && featuredAt > aboutAt && audienceAt > featuredAt, page.slug || "rates");
+  // Showcase pages put audience insights above the rate card. Their order is
+  // checked in tests/rates-showcase.test.mjs. The featured block still has to
+  // match the other cards.
+  if (page.layout !== "showcase") {
+    assert.ok(aboutAt !== -1 && featuredAt > aboutAt && audienceAt > featuredAt, page.slug || "rates");
+  }
   const links = [...featured.matchAll(/<a class="featured-card" href="([^"]+)" target="_blank" rel="noopener">/g)];
   assert.equal(links.length, 4, (page.slug || "rates") + " featured links");
   links.forEach((link, index) => assert.equal(link[1], featuredHrefs[index]));

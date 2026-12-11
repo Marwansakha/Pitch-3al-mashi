@@ -60,7 +60,7 @@
       return;
     }
     var start = performance.now();
-    var duration = 1100;
+    var duration = root.closest(".sheet.showcase") ? 2400 : 1100;
     function frame(now) {
       if (el._token !== token) return;
       var t = Math.min(1, (now - start) / duration);
@@ -178,7 +178,7 @@
     return null;
   }
 
-  function rangeText(payload) {
+  function rangeParts(payload) {
     var start = pickInstant(payload, ["windowStart", "since", "periodStart"]);
     var end = pickInstant(payload, ["windowEnd", "until", "periodEnd"]);
     var startYmd = start ? ammanYMD(start) : null;
@@ -190,9 +190,20 @@
         startYmd = shiftDays(endYmd, -30);
       }
     }
-    if (!startYmd || !endYmd) return "";
-    var startLabel = formatYMD(startYmd, startYmd.y !== endYmd.y);
-    return "last 30 days (" + startLabel + " – " + formatYMD(endYmd, true) + ")";
+    if (!startYmd || !endYmd) return null;
+    return { startYmd: startYmd, endYmd: endYmd };
+  }
+
+  function ymdIso(ymd) {
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    return ymd.y + "-" + pad(ymd.m) + "-" + pad(ymd.d);
+  }
+
+  function rangeText(payload) {
+    var parts = rangeParts(payload);
+    if (!parts) return "";
+    var startLabel = formatYMD(parts.startYmd, parts.startYmd.y !== parts.endYmd.y);
+    return "last 30 days (" + startLabel + " – " + formatYMD(parts.endYmd, true) + ")";
   }
 
   function hideMissing(metrics) {
@@ -207,20 +218,69 @@
     });
   }
 
+  function applyHighWater(el, raw) {
+    var peak = el.getAttribute("data-peak");
+    var held = el.dataset.shown || el.getAttribute("data-count");
+    var api = window.RatesHighWater;
+    var next = api && api.highWater ? api.highWater(peak, raw, held) : Number(peak);
+    if (typeof next !== "number" || !Number.isFinite(next)) return false;
+    el.dataset.shown = String(next);
+    writeCount(el, Number(next));
+    var peakN = api && api.parseCount ? api.parseCount(peak) : Number(peak);
+    return peakN != null && next > peakN + 1e-9;
+  }
+
+  function liveSplitDiffers(group, parts) {
+    if (!Array.isArray(parts)) return false;
+    var differs = false;
+    parts.forEach(function (part) {
+      var row = null;
+      root.querySelectorAll('[data-metric-group="' + group + '"]').forEach(function (candidate) {
+        if (candidate.getAttribute("data-metric-label") === part.label) row = candidate;
+      });
+      if (!row) return;
+      var label = row.querySelector(".bar-val");
+      var shown = label ? parseFloat(label.textContent) : NaN;
+      var next = Number(part.value);
+      if (Number.isFinite(shown) && Number.isFinite(next) && Math.abs(shown - next) > 0.05) differs = true;
+    });
+    return differs;
+  }
+
   function applyLive(payload) {
     var metrics = payload && payload.metrics;
     if (!metrics || typeof metrics !== "object") return;
-    hideMissing(metrics);
+    var highwater = root.getAttribute("data-mode") === "highwater";
+    if (!highwater) hideMissing(metrics);
     var range = root.querySelector(".insights-title .range");
     var label = rangeText(payload);
-    if (range && label) range.textContent = "· " + label;
+    if (range && label && !highwater) range.textContent = "· " + label;
+    if (range && highwater) {
+      var parts = rangeParts(payload);
+      if (parts) {
+        range.setAttribute("data-range-start", ymdIso(parts.startYmd));
+        range.setAttribute("data-range-end", ymdIso(parts.endYmd));
+        if (window.RatesQ6 && window.RatesQ6.paintRange) window.RatesQ6.paintRange();
+        else if (label) range.textContent = "· " + label;
+      }
+    }
+    var liveWon = false;
     root.querySelectorAll("[data-metric]").forEach(function (el) {
       var key = el.dataset.metric;
+      if (highwater) {
+        if (applyHighWater(el, hasMetric(metrics, key) ? metrics[key] : null)) liveWon = true;
+        return;
+      }
       if (!hasMetric(metrics, key)) return;
       var box = el.closest("[data-live-key]");
       if (box && box.hidden) return;
       writeCount(el, metrics[key]);
     });
+    if (highwater) {
+      ["gender", "age", "countries", "cities", "languages"].forEach(function (group) {
+        if (liveSplitDiffers(group, metrics[group])) liveWon = true;
+      });
+    }
     ["gender", "age", "countries", "cities", "languages"].forEach(function (group) {
       updateBars(group, metrics[group]);
     });
@@ -240,15 +300,36 @@
     }
     var note = root.querySelector(".live-note");
     var stamp = ammanStamp(payload.updatedAt);
-    if (note && stamp) {
+    if (note && !highwater && stamp) {
       note.hidden = false;
       note.textContent = "Live numbers updated " + stamp + " (Amman time)";
+    } else if (note && highwater) {
+      var captured = note.getAttribute("data-captured");
+      if (liveWon && stamp) {
+        note.hidden = false;
+        note.setAttribute("data-note-mode", "live");
+        note.setAttribute("data-live-iso", payload.updatedAt || "");
+        note.setAttribute("data-live-stamp", stamp);
+      } else if (captured) {
+        note.hidden = false;
+        note.setAttribute("data-note-mode", "peak");
+      }
+      if (window.RatesQ6 && window.RatesQ6.paintNote) window.RatesQ6.paintNote();
+      else if (note.getAttribute("data-note-mode") === "live" && stamp) {
+        note.textContent = "Live numbers updated " + stamp + " (Amman time)";
+      } else if (captured) {
+        note.textContent = "Peak numbers as of " + captured;
+      }
     }
     root.querySelectorAll(".count").forEach(function (el) { delete el.dataset.done; });
-    panels.forEach(function (panel) {
-      if (panel.hidden) return;
-      panel.querySelectorAll(".count").forEach(runCount);
-    });
+    if (panels.length) {
+      panels.forEach(function (panel) {
+        if (panel.hidden) return;
+        panel.querySelectorAll(".count").forEach(runCount);
+      });
+    } else {
+      root.querySelectorAll(".count").forEach(runCount);
+    }
   }
 
   function ammanStamp(iso) {
@@ -286,14 +367,19 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting || seen) return;
         seen = true;
-        var current = panels.filter(function (panel) { return !panel.hidden; })[0];
-        if (current) reveal(current);
+        if (!panels.length) root.querySelectorAll(".count").forEach(runCount);
+        else {
+          var current = panels.filter(function (panel) { return !panel.hidden; })[0];
+          if (current) reveal(current);
+        }
         observer.disconnect();
       });
     }, { threshold: 0.2 });
     observer.observe(root);
-  } else {
+  } else if (panels.length) {
     panels.forEach(reveal);
+  } else {
+    root.querySelectorAll(".count").forEach(runCount);
   }
 
   var gallery = root.querySelector(".gallery");
