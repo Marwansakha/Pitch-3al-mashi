@@ -3,6 +3,7 @@
 The site is a static page for Pitch على الماشي, plus a link-in-bio page for Marwan's short videos.
 
 - Homepage: `/`
+- For brands: `/work-with-me`.
 - Video links: `/bio` (Instagram or TikTok bio). Exact `/links` redirects to `/bio`.
 - TikTok link-in-bio: `/tiktok`. The portrait video grid is `/tiktok/videos`.
 - Facebook link-in-bio: `/facebook`. The portrait video grid is `/facebook/videos`.
