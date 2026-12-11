@@ -850,7 +850,7 @@ function showcaseHero(hero, portrait, copy) {
         </figure>
         <div class="kit-heading">
           <p class="kicker" data-i18n="aboutKicker">${esc(q6Text(copy, "aboutKicker"))}</p>
-          <h2 id="about-title" data-i18n="headline">${esc(q6Text(copy, "headline"))}</h2>
+          <h2 id="about-title"><span class="headline-lead" data-i18n="headlineLead">${esc(q6Text(copy, "headlineLead"))}</span><span class="headline-rest" data-i18n="headlineRest">${esc(q6Text(copy, "headlineRest"))}</span></h2>
           <p class="handle"><a href="${esc(hero.handleUrl)}" target="_blank" rel="noopener" data-track="Instagram">${esc(hero.handle)}</a></p>
         </div>
         <div class="kit-copy">

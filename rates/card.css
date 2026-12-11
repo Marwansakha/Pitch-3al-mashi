@@ -1053,7 +1053,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 }
 .sheet.showcase .kit-intro > * { min-width: 0; }
 .sheet.showcase .portrait { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
-.sheet.showcase .kit-heading { grid-column: 2; grid-row: 1; }
+.sheet.showcase .kit-heading { grid-column: 2; grid-row: 1; container-type: inline-size; }
 .sheet.showcase .kit-copy { grid-column: 2; grid-row: 2; }
 .sheet.showcase .portrait img {
   width: 100%;
@@ -1065,10 +1065,16 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 }
 .sheet.showcase .portrait figcaption { display: none; }
 .sheet.showcase .about h2 {
-  font-size: clamp(30px, 8vw, 58px);
-  line-height: 0.92;
+  font-size: clamp(24px, 7cqi, 58px);
+  line-height: 1.06;
   margin: 0 0 6px;
 }
+.sheet.showcase .headline-lead,
+.sheet.showcase .headline-rest {
+  display: block;
+}
+.sheet.showcase .headline-rest { text-wrap: balance; }
+.sheet.showcase .headline-lead { color: var(--rust); }
 .sheet.showcase .handle { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
 .sheet.showcase .handle a { color: var(--rust-deep); text-decoration: none; }
 .sheet.showcase .handle a:hover,
@@ -1249,9 +1255,6 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   padding: 8px 12px;
   font-size: 14px;
   font-weight: 600;
-}
-@media (max-width: 639px) {
-  .sheet.showcase .about h2 { font-size: clamp(26px, 7.2vw, 34px); }
 }
 @media (min-width: 1100px) {
   .sheet.showcase .stat-grid.metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }

@@ -60,7 +60,7 @@
       return;
     }
     var start = performance.now();
-    var duration = 1100;
+    var duration = root.closest(".sheet.showcase") ? 2400 : 1100;
     function frame(now) {
       if (el._token !== token) return;
       var t = Math.min(1, (now - start) / duration);
