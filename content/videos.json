@@ -10,6 +10,23 @@
   },
   "videos": [
     {
+      "slug": "build-the-matrix-contacts-galaxy",
+      "title": "برومبت The Matrix لترتيب أرقام تلفونك 🌌",
+      "titleEn": "The Matrix prompt — turn your contacts into a galaxy",
+      "thumbnail": "/links/thumbs/build-the-matrix-contacts-galaxy.jpg",
+      "date": "2026-12-12",
+      "postedAt": "2026-12-12T20:01:00+04:00",
+      "tags": [
+        "AI tools",
+        "Claude Code",
+        "Productivity"
+      ],
+      "description": "البرومبت الكامل لبناء صفحة The Matrix اللي بتحوّل أرقام تلفونك وجهات اتصالك على لينكدإن لمجرّة تفاعلية وخريطة عالم ومواقيت الصلاة — كلها بتشتغل على جهازك بدون رفع أي بيانات.",
+      "descriptionEn": "The full prompt to build The Matrix — a single self-contained HTML page that turns your phone contacts and LinkedIn connections into an interactive galaxy, night-time globe, and prayer orbit, 100% locally in your browser.",
+      "prompt": "Build me \"The Matrix\": a single self-contained HTML page that turns my contacts into a living galaxy. One file, no external libraries, fonts or images, works on iPhone and desktop.\n\nPrivacy first: the page reads my files only inside the browser, through a file picker. Never upload, send or store them. Nothing is kept after I close the page.\n\nFiles I can load (one or both):\n1. My phone contacts as a vCard file (.vcf): name, phone numbers, company, job title, email.\n2. My LinkedIn connections (Connections.csv from LinkedIn's \"Get a copy of your data\"): first and last name, company, position, \"Connected On\". The file starts with a few lines of notes, so find the real header row.\nMatch the same person across both files by name. People who are only on LinkedIn form a separate, fainter layer.\nBefore anything is loaded, show a short panel explaining how to export each file (iPhone, Android or Google, LinkedIn), and a \"Try with sample data\" button that loads 20 invented people with invented phone numbers, spread across the groups below and across the UAE, Saudi Arabia, Jordan, Kuwait, Egypt and the UK.\n\nThe look:\n- Full-screen deep space with a slowly turning spiral galaxy of faint stars, like a real astronomy photo, not a cartoon. No circles or boxes around groups. Thin, elegant type.\n- \"THE MATRIX\" in widely spaced capitals at the top left, with the number of people under it.\n- Every contact is a small glowing star. Zoomed out, groups show as labelled star clusters with counts; zooming in reveals smaller groups, then individual names. Smooth pinch and mouse-wheel zoom, drag to pan.\n- Tapping a star opens a small glass card: name, company, title, phone, with buttons to call, open WhatsApp (https://wa.me/ followed by the number's digits only) and email.\n\nTwo views, switched from a small menu at the top. Both show the same people, with the same zoom, search, cards and presentation mode:\n1. People: group everyone by relationship, guessed from the data: Family (family words, or my own surname), Colleagues (same company as me; ask me my company), Leaders (titles such as CEO, Founder, Chairman, Director, VP, Head, Minister, General Manager), Clients and partners (everyone else with a company), and Others. Let me move a person to another group by hand.\n2. Earth: a dark night-time globe I can turn and zoom, with the continents drawn as glowing dots from a simplified world map built into the page. Each person sits on their country, worked out from their phone number's country code (for example +971 UAE, +966 Saudi Arabia, +962 Jordan, +965 Kuwait, +20 Egypt, +44 UK). Countries glow brighter with more people, and tapping one lists the people there.\n\nPrayer orbit, at the top right in both views: a small sun with five coloured planets for Fajr, Dhuhr, Asr, Maghrib and Isha, each placed on the orbit by its time of day, a marker for now, and the next prayer's name and time underneath. Ask me for my city, calculate the times inside the page with the method used in my country (no internet), and show all five times when I tap the orbit.\n\nSearch: a bar at the bottom where I type a name, company, title or country, in English or Arabic. The galaxy flies to the matching stars and lights them up.\n\nPresentation mode: a switch that turns every name into initials, so I can show my galaxy in public without exposing anyone.\n\nQuality: Arabic and English names display correctly. Draw with canvas and keep it smooth with 5,000 or more contacts on a phone.\n",
+      "videoUrl": "https://www.instagram.com/reel/Dg2rpp2tPqE/"
+    },
+    {
       "slug": "organize-phone-contacts-matrix",
       "title": "كيف ترتب أرقام بتلفونك 🤯",
       "titleEn": "How to organize the numbers in your phone (The Matrix, with Omar)",
