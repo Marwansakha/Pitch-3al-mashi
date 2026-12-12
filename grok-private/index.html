@@ -201,20 +201,76 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .stat small{display:block;color:var(--muted);font-size:13px}
 .about-lines{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .about-lines li{display:flex;gap:8px;align-items:flex-start;color:var(--ink2)}
-.phone{max-width:380px;margin:8px auto 0;background:#fff;border:1px solid var(--line);border-radius:28px;padding:16px 14px 18px}
-.phone-top{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-weight:700}
-.listen{width:10px;height:10px;border-radius:50%;background:var(--amber)}
-.js-anim .viz.play .listen{animation:pulse 1s var(--ease) 2}
-@keyframes pulse{50%{transform:scale(1.6);opacity:.45}}
-.bubbles{display:grid;gap:8px}
-.bubble{margin:0;max-width:92%;border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.6}
+.call{position:relative;width:min(100%,400px);margin:8px auto 0;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.call-head{display:flex;align-items:center;gap:8px;padding:12px 12px 11px;border-bottom:1px solid var(--line)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 0 rgba(184,134,11,.45)}
+.js-anim .call[data-running] .live-dot{animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{to{box-shadow:0 0 0 7px rgba(184,134,11,0)}}
+.call-label{margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.35;white-space:nowrap}
+.call-tools{display:flex;align-items:center;gap:8px;flex:none}
+.wave{display:flex;align-items:center;gap:2px;height:14px;width:18px}
+.wave i{display:block;width:2px;height:3px;border-radius:2px;background:#C4BEB4}
+.wave i:nth-child(1){--h:7px;animation-delay:-.22s}
+.wave i:nth-child(2){--h:12px;animation-delay:-.48s}
+.wave i:nth-child(3){--h:9px;animation-delay:-.08s}
+.wave i:nth-child(4){--h:13px;animation-delay:-.33s}
+.wave i:nth-child(5){--h:6px;animation-delay:-.58s}
+.js-anim .call[data-running][data-speaker="marwan"] .wave i,
+.js-anim .call[data-running][data-speaker="zeena"] .wave i{animation:eq .85s ease-in-out infinite;background:var(--amber)}
+.js-anim .call[data-running][data-speaker="zeena"] .wave i{animation-duration:.62s}
+@keyframes eq{0%,100%{height:3px}50%{height:var(--h)}}
+.call-clock{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink2);white-space:nowrap}
+.call-ctrl{display:none;width:32px;height:32px;place-items:center;padding:0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+.js-anim .call-ctrl{display:grid}
+.call-ctrl:hover{border-color:var(--ink);color:var(--ink)}
+.call-ctrl svg{width:16px;height:16px}
+.call-ctrl .ico-play{display:none}
+.call-ctrl[aria-pressed="true"] .ico-pause{display:none}
+.call-ctrl[aria-pressed="true"] .ico-play{display:block}
+@media (max-width:480px){
+  .call-head{gap:6px;padding:10px}
+  .call-label{font-size:12.5px}
+  .call-tools{gap:6px}
+  .call-ctrl{width:28px;height:28px}
+}
+.call-stage{position:relative;overflow:hidden}
+.call-feed{display:flex;flex-direction:column;gap:8px;padding:12px 14px 16px}
+.call-ghost{position:absolute;visibility:hidden;pointer-events:none;inset-inline:0;top:0;height:auto;animation:none !important}
+.call-ghost .beat{animation:none !important}
+.beat{display:grid;align-items:start}
+.bubble{margin:0;max-width:92%;border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.6;overflow-wrap:break-word}
 .bubble.me{justify-self:start;background:var(--ink);color:var(--on)}
 .bubble.bot{justify-self:end;background:var(--bg);border:1px solid var(--line)}
-.js-anim .viz:not(.play) .bubble{opacity:0;transform:translateY(8px)}
-.js-anim .viz.play .bubble{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.js-anim .viz.play .bubble:nth-child(2){transition-delay:.45s}
-.js-anim .viz.play .bubble:nth-child(3){transition-delay:.95s}
-.js-anim .viz.play .bubble:nth-child(4){transition-delay:1.4s}
+.act{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--bg);color:var(--ink2);font-size:13.5px;line-height:1.45}
+.act-ico{display:grid;width:16px;height:16px}
+.act-ico svg{grid-area:1/1;width:16px;height:16px}
+.act-spin{display:none;color:var(--amber)}
+.act-tick{display:block}
+.act-copy{display:grid;min-width:0}
+.act-copy > span{grid-area:1/1;overflow-wrap:break-word}
+.act-pending{display:none}
+.act-done{visibility:visible}
+.js-anim .call:not(.call-static) .act-copy > span{display:block}
+.js-anim .call:not(.call-static) .beat.on:not(.done) .act-pending{visibility:visible}
+.js-anim .call:not(.call-static) .beat.on:not(.done) .act-done{visibility:hidden}
+.js-anim .call:not(.call-static) .beat.on.done .act-pending{visibility:hidden}
+.js-anim .call:not(.call-static) .beat.on.done .act-done{visibility:visible}
+.js-anim .call:not(.call-static) .beat.on:not(.done) .act-spin{display:block;animation:spin .7s linear infinite}
+.js-anim .call:not(.call-static) .beat.on:not(.done) .act-tick{display:none}
+.js-anim .call:not(.call-static) .beat.done .act-tick{animation:pop .28s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.beat[data-id="z2"]{gap:6px}
+.status-pill{justify-self:end;display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 10px;border-radius:999px;background:rgba(30,122,70,.12);color:#17663C;font-size:12.5px;font-weight:600;line-height:1.4}
+.pip{width:6px;height:6px;border-radius:50%;background:#1E7A46;flex:none}
+.js-anim .call[data-running] .beat.on .pip{animation:pip 1.8s ease-out infinite}
+@keyframes pip{to{box-shadow:0 0 0 5px rgba(30,122,70,0)}}
+.call-scrub{position:absolute;inset-inline:0;bottom:0;height:2px;background:rgba(26,26,26,.08)}
+.call-scrub span{display:block;height:100%;width:100%;background:var(--amber);transform:scaleX(1);transform-origin:left center}
+.js-anim .call:not(.call-static) .call-scrub span{transform:scaleX(var(--p,0))}
+.js-anim .call:not(.call-static) .beat{display:none}
+.js-anim .call:not(.call-static) .beat.on{display:grid;opacity:0;transform:translateY(8px)}
+.js-anim .call:not(.call-static) .beat.on.in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.js-anim .call.call-static .beat{display:grid;opacity:1;transform:none}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq details:first-of-type{border-top:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
@@ -273,7 +329,12 @@ footer a:hover{color:var(--ink)}
   .link{stroke-dashoffset:0}
   .task,.check{display:none}
   .agenda-progress,.card .bar{transform:none}
-  .outcomes li,.reveal,.bubble,.saved{opacity:1;transform:none}
+  .outcomes li,.reveal,.bubble,.saved,.beat{opacity:1;transform:none}
+  .beat{display:grid !important}
+  .call-ctrl,.act-spin{display:none !important}
+  .act-tick{display:block !important}
+  .act-pending{display:none !important}
+  .act-done{visibility:visible !important}
   .slash i,.mark path,.tline{stroke-dashoffset:0;transform:none}
 }
 .daybook .lead{margin:0 0 18px;max-width:36em;color:var(--muted);font-weight:400}
@@ -872,14 +933,85 @@ footer a:hover{color:var(--ink)}
   <section class="band" style="padding-top:0" aria-labelledby="day-title">
     <div class="wrap">
       <h2 id="day-title" class="reveal">مثال حقيقي من يومي</h2>
-      <div class="phone viz" data-viz>
-        <p class="phone-top"><span class="listen" aria-hidden="true"></span>من السيارة</p>
-        <div class="bubbles">
-          <p class="bubble me">زينة، بدي تجهزيلي تقرير المبيعات للسعودية للأسبوع الماضي وتبعتيه لرئيس قسم المبيعات</p>
-          <p class="bubble bot">التقرير خلص</p>
-          <p class="bubble me">زينة، اعملي وكيل اسمه سامر يتابع التقارير ويبعتلي المهم كل يوم الساعة <bdi class="latin" dir="ltr">5</bdi></p>
-          <p class="bubble bot">سامر صار جاهز</p>
+      <div class="call" data-call data-speaker="idle">
+        <div class="call-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <p class="call-label">من السيارة · مكالمة مع زينة</p>
+          <div class="call-tools">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <time class="call-clock latin" dir="ltr" data-clock>00:20</time>
+            <button class="call-ctrl" type="button" data-call-ctrl aria-pressed="false" aria-label="إيقاف مؤقت">
+              <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.25 3.5v9M10.75 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.2 12 8 6 11.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
+        <div class="call-stage" data-stage>
+          <div class="call-feed" data-feed>
+            <div class="beat" data-id="m1">
+              <p class="bubble me">زينة، بدي تجهزيلي تقرير المبيعات للسعودية للأسبوع الماضي وتبعتيه لرئيس قسم المبيعات</p>
+            </div>
+            <div class="beat" data-id="a1">
+              <div class="act">
+                <span class="act-ico" aria-hidden="true">
+                  <svg class="act-spin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M8 2.75a5.25 5.25 0 0 1 5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg class="act-tick" viewBox="0 0 16 16"><path d="M3.5 8.25 6.4 11.1 12.5 4.9" fill="none" stroke="#1E7A46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="act-copy">
+                  <span class="act-pending" aria-hidden="true">جاري سحب بيانات مبيعات السعودية...</span>
+                  <span class="act-done">تم تجهيز تقرير المبيعات</span>
+                </span>
+              </div>
+            </div>
+            <div class="beat" data-id="a2">
+              <div class="act">
+                <span class="act-ico" aria-hidden="true">
+                  <svg class="act-spin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M8 2.75a5.25 5.25 0 0 1 5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg class="act-tick" viewBox="0 0 16 16"><path d="M3.5 8.25 6.4 11.1 12.5 4.9" fill="none" stroke="#1E7A46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="act-copy">
+                  <span class="act-pending" aria-hidden="true">جاري الإرسال لرئيس قسم المبيعات...</span>
+                  <span class="act-done">تم الإرسال لرئيس قسم المبيعات</span>
+                </span>
+              </div>
+            </div>
+            <div class="beat" data-id="z1">
+              <p class="bubble bot">التقرير خلص</p>
+            </div>
+            <div class="beat" data-id="m2">
+              <p class="bubble me">زينة، اعملي وكيل اسمه سامر يتابع التقارير ويبعتلي المهم كل يوم الساعة <bdi class="latin" dir="ltr">5</bdi></p>
+            </div>
+            <div class="beat" data-id="a3">
+              <div class="act">
+                <span class="act-ico" aria-hidden="true">
+                  <svg class="act-spin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M8 2.75a5.25 5.25 0 0 1 5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg class="act-tick" viewBox="0 0 16 16"><path d="M3.5 8.25 6.4 11.1 12.5 4.9" fill="none" stroke="#1E7A46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="act-copy">
+                  <span class="act-pending" aria-hidden="true">جاري إنشاء الوكيل «سامر»...</span>
+                  <span class="act-done">تم إنشاء الوكيل «سامر»</span>
+                </span>
+              </div>
+            </div>
+            <div class="beat" data-id="a4">
+              <div class="act">
+                <span class="act-ico" aria-hidden="true">
+                  <svg class="act-spin" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/><path d="M8 2.75a5.25 5.25 0 0 1 5.25 5.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <svg class="act-tick" viewBox="0 0 16 16"><path d="M3.5 8.25 6.4 11.1 12.5 4.9" fill="none" stroke="#1E7A46" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="act-copy">
+                  <span class="act-pending" aria-hidden="true">جدولة المتابعة اليومية — <bdi class="latin" dir="ltr">5:00</bdi> مساءً...</span>
+                  <span class="act-done">مجدول يومياً الساعة <bdi class="latin" dir="ltr">5:00</bdi> م</span>
+                </span>
+              </div>
+            </div>
+            <div class="beat" data-id="z2">
+              <p class="bubble bot">سامر صار جاهز</p>
+              <p class="status-pill"><span class="pip" aria-hidden="true"></span><span>سامر · نشط يومياً <bdi class="latin" dir="ltr">5:00</bdi> م</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="call-scrub" dir="ltr" aria-hidden="true"><span data-scrub></span></div>
       </div>
     </div>
   </section>
@@ -973,6 +1105,163 @@ footer a:hover{color:var(--ink)}
       nodes[i].style.transform = "none";
       nodes[i].style.animation = "none";
     }
+    var call = document.querySelector("[data-call]");
+    if (call && call.getAttribute("data-call-run") !== "1") call.classList.add("call-static");
+  }
+  function initCall() {
+    var root = document.querySelector("[data-call]");
+    if (!root) return;
+    root.setAttribute("data-call-run", "1");
+    var stage = root.querySelector("[data-stage]");
+    var feed = root.querySelector("[data-feed]");
+    var clock = root.querySelector("[data-clock]");
+    var btn = root.querySelector("[data-call-ctrl]");
+    var CUES = [
+      { t: 400, speaker: "marwan", show: "m1" },
+      { t: 3600, speaker: "idle" },
+      { t: 3900, show: "a1" },
+      { t: 5300, done: "a1" },
+      { t: 5550, show: "a2" },
+      { t: 6950, done: "a2" },
+      { t: 7300, speaker: "zeena", show: "z1" },
+      { t: 8500, speaker: "idle" },
+      { t: 8800, speaker: "marwan", show: "m2" },
+      { t: 12000, speaker: "idle" },
+      { t: 12300, show: "a3" },
+      { t: 13700, done: "a3" },
+      { t: 13950, show: "a4" },
+      { t: 15350, done: "a4" },
+      { t: 15700, speaker: "zeena", show: "z2" },
+      { t: 17000, speaker: "idle" }
+    ];
+    var FADE_AT = 19500;
+    var DURATION = 20500;
+    var cursor = 0;
+    var elapsed = 0;
+    var last = 0;
+    var running = false;
+    var userPaused = false;
+    var inView = false;
+    function beat(id) {
+      return feed.querySelector('[data-id="' + id + '"]');
+    }
+    function showBeat(id) {
+      var el = beat(id);
+      if (!el || el.classList.contains("on")) return;
+      el.classList.add("on");
+      el.removeAttribute("aria-hidden");
+      var pending = el.querySelector(".act-pending");
+      var finished = el.querySelector(".act-done");
+      if (pending) pending.removeAttribute("aria-hidden");
+      if (finished) finished.setAttribute("aria-hidden", "true");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (el.classList.contains("on")) el.classList.add("in");
+        });
+      });
+    }
+    function finishBeat(id) {
+      var el = beat(id);
+      if (!el) return;
+      el.classList.add("done");
+      var pending = el.querySelector(".act-pending");
+      var finished = el.querySelector(".act-done");
+      if (pending) pending.setAttribute("aria-hidden", "true");
+      if (finished) finished.removeAttribute("aria-hidden");
+    }
+    function resetCycle() {
+      cursor = 0;
+      var rows = feed.querySelectorAll(".beat");
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].classList.remove("on", "in", "done");
+        rows[i].setAttribute("aria-hidden", "true");
+      }
+      feed.style.opacity = "";
+      root.setAttribute("data-speaker", "idle");
+      root.style.setProperty("--p", "0");
+      if (clock) clock.textContent = "00:00";
+    }
+    function applyCue(cue) {
+      if (cue.show) showBeat(cue.show);
+      if (cue.done) finishBeat(cue.done);
+    }
+    function paint(ms) {
+      while (cursor < CUES.length && CUES[cursor].t <= ms) {
+        applyCue(CUES[cursor]);
+        cursor += 1;
+      }
+      var speaker = "idle";
+      for (var i = 0; i < cursor; i++) if (CUES[i].speaker) speaker = CUES[i].speaker;
+      if (ms >= FADE_AT) speaker = "idle";
+      root.setAttribute("data-speaker", speaker);
+      var secs = Math.min(20, Math.floor(ms / 1000));
+      var label = "00:" + (secs < 10 ? "0" : "") + String(secs);
+      if (clock && clock.textContent !== label) clock.textContent = label;
+      root.style.setProperty("--p", String(Math.max(0, Math.min(1, ms / DURATION))));
+      if (ms >= FADE_AT) feed.style.opacity = String(1 - Math.min(1, (ms - FADE_AT) / (DURATION - FADE_AT)));
+      else if (feed.style.opacity) feed.style.opacity = "";
+    }
+    function tick(now) {
+      if (!running) return;
+      if (!last) last = now;
+      elapsed += now - last;
+      last = now;
+      if (elapsed >= DURATION) {
+        elapsed = 0;
+        resetCycle();
+        paint(0);
+      } else paint(elapsed);
+      requestAnimationFrame(tick);
+    }
+    function sync() {
+      var live = inView && !userPaused && document.visibilityState !== "hidden";
+      if (live === running) return;
+      running = live;
+      last = 0;
+      if (live) {
+        root.setAttribute("data-running", "");
+        requestAnimationFrame(tick);
+      } else root.removeAttribute("data-running");
+    }
+    function fitStage() {
+      if (!stage || !feed) return;
+      var ghost = feed.cloneNode(true);
+      ghost.classList.add("call-ghost");
+      ghost.setAttribute("aria-hidden", "true");
+      var rows = ghost.querySelectorAll(".beat");
+      for (var i = 0; i < rows.length; i++) rows[i].classList.add("on", "in", "done");
+      stage.appendChild(ghost);
+      var h = ghost.offsetHeight;
+      stage.removeChild(ghost);
+      if (h > 0) stage.style.height = (h + 2) + "px";
+    }
+    resetCycle();
+    fitStage();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStage);
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(fitStage, 120);
+    });
+    if (btn) {
+      btn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        btn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        btn.setAttribute("aria-label", userPaused ? "تشغيل" : "إيقاف مؤقت");
+        sync();
+      });
+    }
+    document.addEventListener("visibilitychange", sync);
+    if ("IntersectionObserver" in window) {
+      var watch = new IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        var shown = entry.isIntersecting && (entry.intersectionRatio >= 0.18 || entry.intersectionRect.height >= 160);
+        if (shown === inView) return;
+        inView = shown;
+        sync();
+      }, { threshold: [0, 0.18, 0.35, 0.6] });
+      watch.observe(root);
+    }
   }
   function playViz(node) {
     if (node.getAttribute("data-played") === "1") return;
@@ -1040,6 +1329,7 @@ footer a:hover{color:var(--ink)}
     }
     if (!reduce && "IntersectionObserver" in window) {
       document.documentElement.classList.add("js-anim");
+      initCall();
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
