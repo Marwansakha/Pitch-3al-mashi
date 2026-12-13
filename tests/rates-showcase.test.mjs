@@ -136,7 +136,7 @@ assert.match(q6, />Most-watched reels</);
 assert.match(q6, />Pitch 3al Mashi episodes</);
 assert.ok(q6.indexOf(">Pitch 3al Mashi episodes<") < q6.indexOf(">Most-watched reels<"));
 const reelSubs = [...q6.matchAll(/<span class="reel-sub"[^>]*>([^<]*)</g)].map((match) => match[1]);
-assert.deepEqual(reelSubs, ["Emirati founder", "Emirati founder, Al Ain", "Founder who won on Shark Tank Dubai"]);
+assert.deepEqual(reelSubs, ["Emirati founder", "Al Ain", "Founder who won on Shark Tank Dubai"]);
 assert.equal(q6.includes(">Most-watched reel<"), false);
 assert.equal(q6.includes("Second most-watched reel"), false);
 assert.equal(q6.includes("Third most-watched reel"), false);
