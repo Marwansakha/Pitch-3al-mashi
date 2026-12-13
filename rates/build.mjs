@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(root, "rates.json"), "utf8"));
-const reserved = new Set(["insights", "fonts", "featured", "about"]);
+const reserved = new Set(["insights", "fonts", "featured", "about", "examples", "i18n"]);
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
@@ -85,7 +85,8 @@ function count(value, options = {}) {
     `data-text="${esc(shown)}"`,
     prefix ? `data-prefix="${esc(prefix)}"` : "",
     suffix ? `data-suffix="${esc(suffix)}"` : "",
-    options.metric ? `data-metric="${esc(options.metric)}"` : ""
+    options.metric ? `data-metric="${esc(options.metric)}"` : "",
+    options.peak != null ? `data-peak="${esc(options.peak)}"` : ""
   ].filter(Boolean).join(" ");
   return `<span class="count" ${attrs}>${esc(shown)}</span>`;
 }
@@ -93,9 +94,10 @@ function count(value, options = {}) {
 function exact(raw, options = {}) {
   const prefix = options.prefix || "";
   const metric = options.metric || "";
+  const peak = options.peak;
   if (options.percent) {
     const rounded = Math.round(Number(raw) * 10) / 10;
-    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric });
+    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric, peak });
   }
   if (typeof raw === "string" && /^[+-]?[\d.]+[KMB]$/i.test(raw.trim())) {
     const match = raw.trim().match(/^([+-]?)([\d.]+)([KMB])$/i);
@@ -104,11 +106,11 @@ function exact(raw, options = {}) {
     const decimals = match[2].includes(".") ? 1 : 0;
     const rounded = Number(match[2]);
     const body = rounded.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    return count(rounded, { decimals, prefix: sign, suffix, text: `${sign}${body}${suffix}`, metric });
+    return count(rounded, { decimals, prefix: sign, suffix, text: `${sign}${body}${suffix}`, metric, peak });
   }
   const n = Math.abs(Number(raw));
   const text = `${prefix}${n.toLocaleString("en-US")}`;
-  return count(n, { decimals: 0, prefix, text, metric });
+  return count(n, { decimals: 0, prefix, text, metric, peak });
 }
 
 const seeIcon = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><path d="M4.8 16.2 9 12.6l2.8 2.3 3-2.8 3.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -117,21 +119,27 @@ function see(shot, box) {
   return `<a class="see" href="#shot-${shot}" data-shot="${shot}" data-track="See screenshot ${esc(shot)}" data-x="${box[0]}" data-y="${box[1]}" data-w="${box[2]}" data-h="${box[3]}" aria-label="See screenshot">${seeIcon}</a>`;
 }
 
-function statCard(figure, label, seeHtml, wide, liveKey) {
+function statCard(figure, label, seeHtml, wide, liveKey, i18nKey) {
   const key = liveKey ? ` data-live-key="${esc(liveKey)}"` : "";
+  const noteAttr = i18nKey ? ` data-i18n="${esc(i18nKey)}"` : "";
   return `<article class="stat${wide ? " wide" : ""}"${key}>
     ${seeHtml || ""}
     <p class="figure">${figure}</p>
-    <p class="note">${esc(label)}</p>
+    <p class="note"${noteAttr}>${esc(label)}</p>
   </article>`;
 }
 
-function barList(parts, scale, group) {
+function barList(parts, scale, group, labelKey) {
   const max = scale === "max" ? Math.max(...parts.map((part) => part.value)) : 100;
   const rows = parts.map((part) => {
     const width = (part.value / max) * 100;
+    const resolvedKey = labelKey ? labelKey(part.label) : "";
+    const keyAttr = resolvedKey ? ` data-i18n="${esc(resolvedKey)}"` : "";
+    const ltr = resolvedKey.indexOf("labelAge") === 0;
+    const ltrAttr = ltr ? ` data-i18n-ltr="1"` : "";
+    const labelHtml = ltr ? `<bdi dir="ltr">${esc(part.label)}</bdi>` : esc(part.label);
     return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${scale}">
-      <span class="bar-label">${esc(part.label)}</span>
+      <span class="bar-label"${keyAttr}${ltrAttr}>${labelHtml}</span>
       <span class="bar-track"><span class="bar-fill" style="--w:${width.toFixed(2)}%"></span></span>
       <span class="bar-val">${Number(part.value).toFixed(1)}%</span>
     </div>`;
@@ -784,6 +792,285 @@ for (const item of config.featured || []) {
   if (!/^https:\/\//.test(item.href)) throw new Error("Featured link must be https: " + item.href);
 }
 
+function peakDateLabel(iso) {
+  if (!iso) return "";
+  const date = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric"
+  }).format(date);
+}
+
+function loadQ6Copy() {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "i18n", "q6.json"), "utf8"));
+  if (!data.en || !data.ar) throw new Error("q6 strings need en and ar");
+  for (const key of Object.keys(data.en)) {
+    if (!Object.prototype.hasOwnProperty.call(data.ar, key)) throw new Error("q6 Arabic missing " + key);
+  }
+  return data;
+}
+
+function q6Text(copy, key) {
+  const value = copy.en[key];
+  if (value == null || value === "") throw new Error("Missing q6 string " + key);
+  return value;
+}
+
+function i18nAttr(key, mode) {
+  return ` data-i18n="${key}"${mode ? ` data-i18n-mode="${mode}"` : ""}`;
+}
+
+const audienceLabelKeys = {
+  "Men": "labelMen",
+  "Women": "labelWomen",
+  "18–24": "labelAge1824",
+  "25–34": "labelAge2534",
+  "35–44": "labelAge3544",
+  "45–54": "labelAge4554",
+  "55–64": "labelAge5564",
+  "Jordan": "labelJordan",
+  "Saudi Arabia": "labelSaudi",
+  "UAE": "labelUae",
+  "Egypt": "labelEgypt",
+  "Palestine": "labelPalestine",
+  "Arabic": "labelArabic",
+  "English": "labelEnglish"
+};
+
+function showcaseHero(hero, portrait, copy) {
+  const paragraphs = ["brief1", "brief2", "brief3"].map((key) => `<p class="prose"${i18nAttr(key)}>${esc(q6Text(copy, key))}</p>`).join("\n          ");
+  return `<section class="about" aria-labelledby="about-title">
+      <div class="kit-intro">
+        <figure class="portrait">
+          <img src="${esc(portrait.src)}" width="${portrait.width}" height="${portrait.height}" alt="${esc(q6Text(copy, "portraitAlt"))}" data-i18n-alt="portraitAlt">
+          <figcaption data-i18n="portraitCaption">${esc(q6Text(copy, "portraitCaption"))}</figcaption>
+        </figure>
+        <div class="kit-heading">
+          <p class="kicker" data-i18n="aboutKicker">${esc(q6Text(copy, "aboutKicker"))}</p>
+          <h2 id="about-title"><span class="headline-lead" data-i18n="headlineLead">${esc(q6Text(copy, "headlineLead"))}</span><span class="headline-rest" data-i18n="headlineRest">${esc(q6Text(copy, "headlineRest"))}</span></h2>
+          <p class="handle"><a href="${esc(hero.handleUrl)}" target="_blank" rel="noopener" data-track="Instagram">${esc(hero.handle)}</a></p>
+        </div>
+        <div class="kit-copy">
+          ${paragraphs}
+        </div>
+      </div>
+    </section>`;
+}
+
+function showcaseStats(stats, copy) {
+  if (stats.followers == null || stats.followers === "") {
+    throw new Error("Set stats.followers to the followers peak");
+  }
+  const order = ["views", "storiesViews", "reelsInteractions", "profileVisits"];
+  const byKey = new Map((stats.items || []).map((item) => [item.key, item]));
+  const cards = order.map((key) => {
+    const item = byKey.get(key);
+    if (!item) throw new Error("Missing showcase stat " + key);
+    const labelKey = "stat_" + key;
+    return statCard(exact(item.value, { metric: key, peak: item.value }), q6Text(copy, labelKey), "", false, key, labelKey);
+  });
+  cards.push(statCard(
+    exact(stats.followers, { metric: "followers", peak: stats.followers }),
+    q6Text(copy, "stat_followers"),
+    "",
+    false,
+    "followers",
+    "stat_followers"
+  ));
+  const captured = peakDateLabel(stats.asOf);
+  const note = captured
+    ? `<p class="live-note" data-captured="${esc(captured)}" data-i18n="peakNote">${esc(q6Text(copy, "peakNote"))}</p>`
+    : `<p class="live-note" hidden></p>`;
+  return `<h2 id="insights-title" class="insights-title"><span class="mark" data-i18n="statsTitle">${esc(q6Text(copy, "statsTitle"))} </span><span class="range" data-i18n="statsRange">${esc(q6Text(copy, "statsRange"))}</span></h2>
+    ${note}
+    <div class="stat-grid metrics">
+        ${cards.join("\n")}
+    </div>`;
+}
+
+function showcaseAudience(data, copy) {
+  const men = data.gender.find((part) => part.label === "Men").value;
+  const labelKey = (label) => audienceLabelKeys[label] || "";
+  const tags = [1, 2, 3, 4, 5, 6].map((n) => `<li data-i18n="who${n}">${esc(q6Text(copy, "who" + n))}</li>`).join("");
+  return `<h2 id="audience-insights-title" class="insights-title" data-i18n="audienceTitle">${esc(q6Text(copy, "audienceTitle"))}</h2>
+    <div class="stat-grid">
+      <article class="stat wide" data-live-key="gender">
+        <p class="kicker" data-i18n="kickerGender">${esc(q6Text(copy, "kickerGender"))}</p>
+        <div class="gender-layout">
+          <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="donut-track" cx="60" cy="60" r="46"></circle>
+            <circle class="donut-arc" cx="60" cy="60" r="46" pathLength="100" style="--men:${men}"></circle>
+          </svg>
+          <div class="gender-copy">
+            ${barList(data.gender, "percent", "gender", labelKey)}
+          </div>
+        </div>
+      </article>
+      <article class="stat wide" data-live-key="age">
+        <p class="kicker" data-i18n="kickerAge">${esc(q6Text(copy, "kickerAge"))}</p>
+        ${barList(data.age, "percent", "age", labelKey)}
+      </article>
+      <article class="stat wide" data-live-key="countries">
+        <p class="kicker" data-i18n="kickerCountries">${esc(q6Text(copy, "kickerCountries"))}</p>
+        ${barList(data.countries, "max", "countries", labelKey)}
+      </article>
+      <article class="stat wide" data-live-key="languages">
+        <p class="kicker" data-i18n="kickerLanguages">${esc(q6Text(copy, "kickerLanguages"))}</p>
+        ${barList(data.languages, "percent", "languages", labelKey)}
+      </article>
+    </div>
+    <div class="watchers">
+      <h3 id="who-title" data-i18n="whoTitle">${esc(q6Text(copy, "whoTitle"))}</h3>
+      <p class="watch-line" data-i18n="whoLine">${esc(q6Text(copy, "whoLine"))}</p>
+      <ul class="watch-tags">${tags}</ul>
+    </div>`;
+}
+
+function showcaseExamples(examples, copy) {
+  const groups = [];
+  (examples || []).forEach((item, index) => {
+    const image = localJpeg(item.image);
+    if (!image) throw new Error("Cover image is missing: " + (item.image || "(blank)"));
+    const numbered = String(item.image || "").match(/ex-(\d+)\.jpg$/);
+    const n = numbered ? numbered[1] : String(index + 1);
+    const rowKey = /pitch/i.test(item.row || "") ? "rowPitch" : "rowMost";
+    const tile = { ...item, image, n };
+    const last = groups[groups.length - 1];
+    if (last && last.rowKey === rowKey) last.items.push(tile);
+    else groups.push({ rowKey, items: [tile] });
+  });
+  const body = groups.map((group) => {
+    const label = `<p class="reel-row" data-i18n="${group.rowKey}">${esc(q6Text(copy, group.rowKey))}</p>`;
+    const tiles = group.items.map((item) => `<a class="reel" href="${esc(item.href)}" target="_blank" rel="noopener" data-track="${esc(item.title)}">
+        <span class="reel-cover">
+          <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(q6Text(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
+          <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(q6Text(copy, "viewsWord"))}</span></span>
+        </span>
+        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>${group.rowKey === "rowPitch" ? `
+        <span class="reel-sub" data-i18n="ex${item.n}Sub" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>` : ""}
+      </a>`).join("\n");
+    return `${label}\n${tiles}`;
+  }).join("\n");
+  return `<section class="reels" id="content" aria-labelledby="content-title">
+      <h2 id="content-title" class="insights-title" data-i18n="contentTitle">${esc(q6Text(copy, "contentTitle"))}</h2>
+      <div class="reel-grid">
+        ${body}
+      </div>
+    </section>`;
+}
+
+function renderShowcase(page) {
+  if (!page.hero || !page.stats || !page.audience || !Array.isArray(page.examples) || !page.examples.length) {
+    throw new Error("Showcase page needs hero, stats, audience, and examples");
+  }
+  const copy = loadQ6Copy();
+  const portrait = localJpeg("/rates/marwan.jpg");
+  if (!portrait) throw new Error("Portrait is missing: /rates/marwan.jpg");
+  const url = pageUrl(page.slug);
+  const description = q6Text(copy, "pageDescription");
+  const price = page.items && page.items[0] ? page.items[0].price : null;
+  if (price == null) throw new Error("Showcase page needs one package price");
+  const i18nJson = JSON.stringify(copy).replace(/</g, "\\u003c");
+  const script = `<script type="application/json" id="q6-i18n">${i18nJson}</script>\n<script src="/rates/q6-lang.js" defer></script>\n<script src="/rates/highwater.js" defer></script>\n<script src="/rates/insights.js" defer></script>\n<script src="/js/track.js" defer></script>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Marwan Abu Sakha · Rate Card</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="Marwan Abu Sakha · Rate Card">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="https://marwandoesai.com/rates/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marwan Abu Sakha rate card">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marwan Abu Sakha · Rate Card">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="https://marwandoesai.com/rates/og.jpg">
+<meta name="twitter:image:alt" content="Marwan Abu Sakha rate card">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/rates/fonts/fraunces-italic-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rates/fonts/fraunces-roman-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/rates/card.css">
+<!-- Boosthis speed and error monitor -->
+<script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
+</head>
+<body>
+<a class="skip" href="#rates" data-i18n="skip">${esc(q6Text(copy, "skip"))}</a>
+<article class="sheet showcase">
+  <div class="lang-bar">
+    <div class="lang-switch" dir="ltr" role="group" data-i18n-aria="langLabel" aria-label="${esc(q6Text(copy, "langLabel"))}">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+  <header class="mast">
+    <p class="mast-name" data-i18n="mastName">${esc(q6Text(copy, "mastName"))}</p>
+    <p class="mast-meta" data-i18n="mastMeta">${esc(q6Text(copy, "mastMeta"))}</p>
+  </header>
+  <div class="layout">
+    ${showcaseHero(page.hero, portrait, copy)}
+    <section class="insights" data-mode="highwater" aria-labelledby="insights-title">
+    ${showcaseStats(page.stats, copy)}
+    ${showcaseAudience(page.audience, copy)}
+    </section>
+    ${showcaseExamples(page.examples, copy)}
+    <section class="rates" id="rates" aria-labelledby="rates-title">
+      <p class="kicker quiet" data-i18n="ratesKicker">${esc(q6Text(copy, "ratesKicker"))}</p>
+      <h1 class="rate-title" id="rates-title" data-i18n="rateTitle" data-i18n-mode="html">${q6Text(copy, "rateTitle")}</h1>
+      <p class="lede" data-i18n="lede">${esc(q6Text(copy, "lede"))}</p>
+      <ul class="items">
+        <li class="item">
+          <div>
+            <h3 data-i18n="packageTitle">${esc(q6Text(copy, "packageTitle"))}</h3>
+            <p class="detail">— <span data-i18n="packageDetail">${esc(q6Text(copy, "packageDetail"))}</span></p>
+            <p class="desc" data-i18n="packageDesc">${esc(q6Text(copy, "packageDesc"))}</p>
+          </div>
+          <p class="price"><span class="price-main">${money(price)}<span class="cur">${esc(page.currency)}</span></span><span class="where" data-i18n="packageChannels">${esc(q6Text(copy, "packageChannels"))}</span></p>
+        </li>
+      </ul>
+    </section>
+    <section class="usage" aria-labelledby="usage-title">
+      <p class="kicker" id="usage-title" data-i18n="usageTitle">${esc(q6Text(copy, "usageTitle"))}</p>
+      <p class="prose" data-i18n="usageBody">${esc(q6Text(copy, "usageBody"))}</p>
+      <p class="fine" data-i18n="usageFine">${esc(q6Text(copy, "usageFine"))}</p>
+    </section>
+${featuredSection(config.featured)}
+  </div>
+  <section class="fit" aria-labelledby="fit-title">
+    <p class="kicker" id="fit-title" data-i18n="notFitKicker">${esc(q6Text(copy, "notFitKicker"))}</p>
+    <p data-i18n="notFit" data-i18n-mode="html">${q6Text(copy, "notFit")}</p>
+  </section>
+  <footer class="foot">
+    <p class="signoff" data-i18n="signoff">${esc(q6Text(copy, "signoff"))}</p>
+    <div class="contact email"><span class="k" data-i18n="contactEmail">${esc(q6Text(copy, "contactEmail"))}</span><a href="mailto:marwandoesai@gmail.com" dir="ltr" data-track="Email"><bdi>marwandoesai@gmail.com</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactUae">${esc(q6Text(copy, "contactUae"))}</span><a href="tel:+97155916162" dir="ltr" data-track="UAE phone"><bdi>+971 55 916 162</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactKsa">${esc(q6Text(copy, "contactKsa"))}</span><a href="tel:+966559812870" dir="ltr" data-track="KSA phone"><bdi>+966 55 981 2870</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactJordan">${esc(q6Text(copy, "contactJordan"))}</span><a href="tel:+962792082000" dir="ltr" data-track="Jordan phone"><bdi>+962 79 208 2000</bdi></a></div>
+  </footer>
+</article>
+${script}
+</body>
+</html>
+`;
+}
+
 const slugs = new Set();
 for (const page of config.pages) {
   if (page.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)) {
@@ -793,7 +1080,8 @@ for (const page of config.pages) {
   slugs.add(page.slug);
   const dir = page.slug ? path.join(root, page.slug) : root;
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), render(page));
+  const html = page.layout === "showcase" ? renderShowcase(page) : render(page);
+  fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log("wrote", page.slug ? `/rates/${page.slug}` : "/rates");
 }
 

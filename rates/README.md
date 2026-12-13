@@ -147,3 +147,19 @@ Write a file in that shape, then update the blob. This is the refresh, meant to 
 ```bash
 node scripts/update-creator-metrics.mjs path/to/metrics.json
 ```
+
+## Showcase layout
+
+A page with `"layout": "showcase"` is a longer card: a short brief beside the portrait, Instagram stats, audience bars, six example reels, then one package. Leave `layout` out and the page stays the standard card. The head, footer, usage text, and Featured row are the same ones `render()` writes for the other cards.
+
+| Field | What it does |
+| --- | --- |
+| `layout` | `"showcase"` selects this renderer. |
+| `hero` | `kicker`, `heading`, `emphasis`, `handle`, `handleUrl`, and `paragraphs`. The portrait is always `/rates/marwan.jpg`. |
+| `stats` | `range` plus `items`. Each item has `key`, `label`, and `value`. `prefix` and `percent` format the growth figures. |
+| `audience` | `gender`, `age`, `countries`, and `languages`. No cities. |
+| `examples` | Reel tiles. `row` prints a small label, `href` opens the reel, `title` and `sub` sit under the cover, `views` is the exact count, `viewsLabel` is the badge (for example `2.2M`), and `image` is a file in `/rates/examples/`. |
+
+The build reads each cover with the JPEG size helper and stops if a file is missing. Cover filenames stay neutral (`ex-1.jpg` through `ex-6.jpg`). `examples` is a reserved folder, like `insights`, `fonts`, `featured`, and `about`, so the cleanup loop does not treat it as a stale brand page.
+
+High-water rule: every count is rendered with `data-peak` set to the embedded value, and the insights root has `data-mode="highwater"`. The number on screen is the higher of that peak and the live `creator-metrics` value. Instagram-style strings such as `84K` and `1.3M` are parsed before the comparison. A missing, stale, or lower live value cannot lower a card, and a later refresh on the same page cannot lower it either. A key the feed does not include stays on the page at its peak. Gender, age, countries, and languages follow the live feed when the feed has them, and stay on the embedded splits when it does not. The comparison lives in `rates/highwater.js`. With JavaScript off, or when the feed is down, the page already shows the embedded peaks. `stats.asOf` is the date those peaks were captured. The note says “Peak numbers as of” that date. It says “Live numbers updated” with the feed’s own timestamp only when a live count beats its peak or a live audience split differs from the embedded one. Followers is the single number `stats.followers`. A lower stale feed does not replace it and does not date that tile. Visible copy for this page lives in `rates/i18n/q6.json` (`en` and `ar`). `?lang=ar` and the EN / عربي toggle set the language, and the choice is kept in localStorage.
