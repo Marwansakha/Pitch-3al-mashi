@@ -198,7 +198,10 @@ assert.match(q6, /28\.1%/);
 assert.match(q6, /78\.7%/);
 assert.match(q6, /16\.1%/);
 assert.match(q6, /data-metric-group="languages"/);
-assert.match(q6, /data-scale="max"/);
+assert.equal(q6.includes('data-scale="max"'), false);
+assert.match(q6, /data-metric-group="countries" data-metric-label="Jordan" data-scale="percent"[\s\S]*?style="--w:28\.10%"/);
+assert.match(q6, /data-metric-group="countries" data-metric-label="Saudi Arabia" data-scale="percent"[\s\S]*?style="--w:15\.60%"/);
+assert.match(q6, /data-metric-group="gender" data-metric-label="Men" data-scale="percent"[\s\S]*?style="--w:70\.80%"/);
 
 assert.equal(parseCount("84K"), 84000);
 assert.equal(parseCount("1.3M"), 1300000);

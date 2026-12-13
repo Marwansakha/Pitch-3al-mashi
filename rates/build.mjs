@@ -130,7 +130,8 @@ function statCard(figure, label, seeHtml, wide, liveKey, i18nKey) {
 }
 
 function barList(parts, scale, group, labelKey) {
-  const max = scale === "max" ? Math.max(...parts.map((part) => part.value)) : 100;
+  const share = group === "countries" ? "percent" : scale;
+  const max = share === "max" ? Math.max(...parts.map((part) => part.value)) : 100;
   const rows = parts.map((part) => {
     const width = (part.value / max) * 100;
     const resolvedKey = labelKey ? labelKey(part.label) : "";
@@ -138,7 +139,7 @@ function barList(parts, scale, group, labelKey) {
     const ltr = resolvedKey.indexOf("labelAge") === 0;
     const ltrAttr = ltr ? ` data-i18n-ltr="1"` : "";
     const labelHtml = ltr ? `<bdi dir="ltr">${esc(part.label)}</bdi>` : esc(part.label);
-    return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${scale}">
+    return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${share}">
       <span class="bar-label"${keyAttr}${ltrAttr}>${labelHtml}</span>
       <span class="bar-track"><span class="bar-fill" style="--w:${width.toFixed(2)}%"></span></span>
       <span class="bar-val">${Number(part.value).toFixed(1)}%</span>
@@ -261,7 +262,7 @@ function insightsSection(data) {
       <div class="stat-grid">
         <article class="stat wide" data-live-key="countries">
           <div class="stat-top"><p class="kicker">Top countries</p>${see("2", [0.02, 0.2, 0.96, 0.3])}</div>
-          ${barList(data.countries, "max", "countries")}
+          ${barList(data.countries, "percent", "countries")}
         </article>
         <article class="stat wide" data-live-key="languages">
           <div class="stat-top"><p class="kicker">Languages</p>${see("2", [0.02, 0.52, 0.96, 0.18])}</div>
@@ -915,7 +916,7 @@ function showcaseAudience(data, copy) {
       </article>
       <article class="stat wide" data-live-key="countries">
         <p class="kicker" data-i18n="kickerCountries">${esc(q6Text(copy, "kickerCountries"))}</p>
-        ${barList(data.countries, "max", "countries", labelKey)}
+        ${barList(data.countries, "percent", "countries", labelKey)}
       </article>
       <article class="stat wide" data-live-key="languages">
         <p class="kicker" data-i18n="kickerLanguages">${esc(q6Text(copy, "kickerLanguages"))}</p>

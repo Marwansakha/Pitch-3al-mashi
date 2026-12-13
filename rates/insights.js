@@ -116,7 +116,7 @@
     if (!Array.isArray(parts)) return;
     var rows = root.querySelectorAll('[data-metric-group="' + group + '"]');
     if (!rows.length) return;
-    var scale = rows[0].getAttribute("data-scale") || "percent";
+    var scale = group === "countries" ? "percent" : (rows[0].getAttribute("data-scale") || "percent");
     var max = 100;
     if (scale === "max") {
       max = 0;
