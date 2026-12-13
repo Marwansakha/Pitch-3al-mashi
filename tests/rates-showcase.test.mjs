@@ -193,7 +193,7 @@ for (const [key, text, peak] of peaks) {
   assert.ok(span[0].includes(`>${text}<`), span[0]);
 }
 assert.match(q6, /<section class="insights" data-mode="highwater"/);
-assert.match(q6, /70\.8%/);
+assert.match(q6, /71\.1%/);
 assert.match(q6, /29\.2%/);
 assert.match(q6, /36\.2%/);
 assert.match(q6, /28\.1%/);
@@ -203,7 +203,7 @@ assert.match(q6, /data-metric-group="languages"/);
 assert.equal(q6.includes('data-scale="max"'), false);
 assert.match(q6, /data-metric-group="countries" data-metric-label="Jordan" data-scale="percent"[\s\S]*?style="--w:28\.10%"/);
 assert.match(q6, /data-metric-group="countries" data-metric-label="Saudi Arabia" data-scale="percent"[\s\S]*?style="--w:15\.60%"/);
-assert.match(q6, /data-metric-group="gender" data-metric-label="Men" data-scale="percent"[\s\S]*?style="--w:70\.80%"/);
+assert.match(q6, /data-metric-group="gender" data-metric-label="Men" data-scale="percent"[\s\S]*?style="--w:71\.10%"/);
 
 assert.equal(parseCount("84K"), 84000);
 assert.equal(parseCount("1.3M"), 1300000);

@@ -111,41 +111,41 @@
       "insights": {
         "screenshotsTaken": "26 Nov 2026",
         "followers": 89542,
-        "growthPct": 12.2,
-        "netFollowers": 7517,
+        "growthPct": 20.6,
+        "netFollowers": 15290,
         "views": 2675557,
-        "viewers": 723107,
+        "viewers": 1094298,
         "nonFollowerViews": 1547301,
         "followerViews": 272124,
-        "reelsViews": "1.3M",
+        "reelsViews": 2356699,
         "storiesViews": "84K",
         "reelsInteractions": 186457,
         "profileVisits": 36322,
         "bioLinkTaps": 746,
         "gender": [
-          { "label": "Men", "value": 69.9 },
+          { "label": "Men", "value": 71.1 },
           { "label": "Women", "value": 30.1 }
         ],
         "age": [
-          { "label": "18–24", "value": 10.4 },
+          { "label": "18–24", "value": 10.5 },
           { "label": "25–34", "value": 37.1 },
-          { "label": "35–44", "value": 30.8 },
-          { "label": "45–54", "value": 14.4 },
-          { "label": "55–64", "value": 4.8 }
+          { "label": "35–44", "value": 30.9 },
+          { "label": "45–54", "value": 15 },
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
           { "label": "Jordan", "value": 28.5 },
           { "label": "Saudi Arabia", "value": 16.1 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.2 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
           { "label": "Palestine", "value": 3.9 }
         ],
         "cities": [
           { "label": "Amman", "value": 21.7 },
           { "label": "Riyadh", "value": 7.6 },
           { "label": "Jeddah", "value": 3.8 },
-          { "label": "Dubai", "value": 3.6 },
-          { "label": "Abu Dhabi", "value": 2.6 }
+          { "label": "Dubai", "value": 3.7 },
+          { "label": "Abu Dhabi", "value": 2.7 }
         ],
         "languages": [
           { "label": "Arabic", "value": 78.7 },
@@ -237,41 +237,41 @@
       "insights": {
         "screenshotsTaken": "26 Nov 2026",
         "followers": 89542,
-        "growthPct": 12.2,
-        "netFollowers": 7517,
+        "growthPct": 20.6,
+        "netFollowers": 15290,
         "views": 2675557,
-        "viewers": 723107,
+        "viewers": 1094298,
         "nonFollowerViews": 1547301,
         "followerViews": 272124,
-        "reelsViews": "1.3M",
+        "reelsViews": 2356699,
         "storiesViews": "84K",
         "reelsInteractions": 186457,
         "profileVisits": 36322,
         "bioLinkTaps": 746,
         "gender": [
-          { "label": "Men", "value": 69.9 },
+          { "label": "Men", "value": 71.1 },
           { "label": "Women", "value": 30.1 }
         ],
         "age": [
-          { "label": "18–24", "value": 10.4 },
+          { "label": "18–24", "value": 10.5 },
           { "label": "25–34", "value": 37.1 },
-          { "label": "35–44", "value": 30.8 },
-          { "label": "45–54", "value": 14.4 },
-          { "label": "55–64", "value": 4.8 }
+          { "label": "35–44", "value": 30.9 },
+          { "label": "45–54", "value": 15 },
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
           { "label": "Jordan", "value": 28.5 },
           { "label": "Saudi Arabia", "value": 16.1 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.2 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
           { "label": "Palestine", "value": 3.9 }
         ],
         "cities": [
           { "label": "Amman", "value": 21.7 },
           { "label": "Riyadh", "value": 7.6 },
           { "label": "Jeddah", "value": 3.8 },
-          { "label": "Dubai", "value": 3.6 },
-          { "label": "Abu Dhabi", "value": 2.6 }
+          { "label": "Dubai", "value": 3.7 },
+          { "label": "Abu Dhabi", "value": 2.7 }
         ],
         "languages": [
           { "label": "Arabic", "value": 78.7 },
@@ -393,21 +393,21 @@
       },
       "audience": {
         "gender": [
-          { "label": "Men", "value": 70.8 },
+          { "label": "Men", "value": 71.1 },
           { "label": "Women", "value": 29.2 }
         ],
         "age": [
           { "label": "18–24", "value": 10.5 },
           { "label": "25–34", "value": 36.2 },
-          { "label": "35–44", "value": 30.7 },
+          { "label": "35–44", "value": 30.9 },
           { "label": "45–54", "value": 15.0 },
           { "label": "55–64", "value": 5.1 }
         ],
         "countries": [
           { "label": "Jordan", "value": 28.1 },
           { "label": "Saudi Arabia", "value": 15.6 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.3 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
           { "label": "Palestine", "value": 3.8 }
         ],
         "languages": [
