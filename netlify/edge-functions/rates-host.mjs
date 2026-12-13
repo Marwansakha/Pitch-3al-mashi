@@ -16,16 +16,17 @@ export function hostIsRates(urlString, hostHeader) {
 // Pretty URLs probe /slug, /slug/, /slug.html, /slug.htm, /slug/index.html,
 // and /slug/index.htm. Treat that whole set as one brand slug. A missing
 // /rates/<slug>/index.html is a 404. Root files with other extensions
-// (favicon.ico, favicon.svg, apple-touch-icon.png) and every /rates/* asset
-// stay on their own paths. /.netlify/* is never rewritten. Any other path
-// is sent to a file that does not exist, so it 404s instead of falling
-// through to /bio, /links, or the workshop.
+// (favicon.ico, favicon.svg, apple-touch-icon.png), /js/track.js, and every
+// /rates/* asset stay on their own paths. /.netlify/* is never rewritten.
+// Any other path is sent to a file that does not exist, so it 404s instead
+// of falling through to /bio, /links, or the workshop.
 const NOT_A_PAGE = "/rates/.not-a-page";
 
 export function routeRatesPath(pathname) {
   const path = pathname || "/";
   if (path === "/.netlify" || path.startsWith("/.netlify/")) return null;
   if (path === "/rates" || path.startsWith("/rates/")) return null;
+  if (path === "/js/track.js") return null;
   if (path === "/" || path === "/index.html" || path === "/index.htm") return "/rates/index.html";
 
   const bare = path.match(/^\/([^/]+)\/?$/);

@@ -382,13 +382,13 @@
         "handleUrl": "https://www.instagram.com/sakhamarwan/"
       },
       "stats": {
-        "asOf": "2026-12-09",
-        "followers": 86262,
+        "asOf": "2026-12-13",
+        "followers": 89542,
         "items": [
-          { "key": "views", "value": 2162155 },
+          { "key": "views", "value": 2675557 },
           { "key": "storiesViews", "value": 83825 },
-          { "key": "reelsInteractions", "value": 153233 },
-          { "key": "profileVisits", "value": 30236 }
+          { "key": "reelsInteractions", "value": 186457 },
+          { "key": "profileVisits", "value": 36322 }
         ]
       },
       "audience": {
@@ -421,8 +421,8 @@
           "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
           "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
           "sub": "Emirati founder",
-          "views": 72489,
-          "viewsLabel": "72K",
+          "views": 73317,
+          "viewsLabel": "73K",
           "image": "/rates/examples/ex-4.jpg",
           "alt": "Pitch 3al Mashi episode 32: Marwan in the back seat of a car with Sultan Bin Falah, founder of FundingFactory"
         },

@@ -129,7 +129,7 @@ tiles.forEach((tile, index) => {
   assert.ok(dims.height > dims.width, img[1]);
 });
 
-for (const label of ["2.2M", "1.0M", "776K", "72K", "120K", "38K"]) {
+for (const label of ["2.2M", "1.0M", "776K", "73K", "120K", "38K"]) {
   assert.match(q6, new RegExp(label.replace(".", "\\.") + "(?:</span>)?\\s*(?:<span[^>]*>)?views"));
 }
 assert.match(q6, />Most-watched reels</);
@@ -178,11 +178,11 @@ assert.match(q6, /Jordan Startup Expo/);
 assert.match(q6, /Podcast host/);
 
 const peaks = [
-  ["views", "2,162,155", "2162155"],
+  ["views", "2,675,557", "2675557"],
   ["storiesViews", "83,825", "83825"],
-  ["reelsInteractions", "153,233", "153233"],
-  ["profileVisits", "30,236", "30236"],
-  ["followers", "86,262", "86262"]
+  ["reelsInteractions", "186,457", "186457"],
+  ["profileVisits", "36,322", "36322"],
+  ["followers", "89,542", "89542"]
 ];
 for (const [key, text, peak] of peaks) {
   const span = q6.match(new RegExp(`<span class="count"[^>]*data-metric="${key}"[^>]*>[^<]*</span>`));
@@ -238,8 +238,11 @@ assert.equal(q6.includes('class="lightbox"'), false);
 assert.equal(q6.includes('role="tab"'), false);
 const liveNote = q6.match(/<p class="live-note"[^>]*>[^<]*/)[0];
 assert.equal(liveNote.includes("Live numbers"), false);
-assert.match(q6, /Peak numbers as of 9 Dec 2026/);
-assert.match(q6, /data-captured="9 Dec 2026"/);
+assert.match(q6, /Peak numbers as of 13 Dec 2026/);
+assert.match(q6, /data-captured="13 Dec 2026"/);
+assert.equal(q6.includes("9 Dec 2026"), false);
+assert.equal(q6.includes("86,262"), false);
+assert.equal(q6.includes(">72K<"), false);
 assert.equal(q6.includes('class="live-note" hidden'), false);
 assert.equal(q6.includes("Net new followers"), false);
 assert.equal(q6.includes('data-metric="viewers"'), false);
@@ -247,7 +250,10 @@ assert.equal(q6.includes('data-metric="reelsViews"'), false);
 assert.equal(q6.includes('data-metric="netFollowers"'), false);
 assert.equal(q6.includes('data-metric="growthPct"'), false);
 assert.equal((q6.match(/data-metric="followers"/g) || []).length, 1);
-assert.equal(page.stats.followers, 86262);
+assert.equal(page.stats.asOf, "2026-12-13");
+assert.equal(page.stats.followers, 89542);
+assert.equal(page.examples[0].views, 73317);
+assert.equal(page.examples[0].viewsLabel, "73K");
 assert.match(q6, /Who watches/);
 assert.match(q6, /Decision-makers and builders across the UAE, KSA and Jordan\./);
 assert.match(q6, />Investors</);
@@ -267,8 +273,12 @@ assert.match(fs.readFileSync(path.join(root, "rates/insights.js"), "utf8"), /clo
 const strings = JSON.parse(fs.readFileSync(path.join(root, "rates/i18n/q6.json"), "utf8"));
 assert.equal(strings.en.headlineLead, "Business,");
 assert.equal(strings.en.headlineRest, "told by the people who build it.");
+assert.equal(strings.en.peakNote, "Peak numbers as of 13 Dec 2026");
 assert.equal(strings.ar.headlineLead, "عالم الأعمال،");
 assert.equal(strings.ar.headlineRest, "بلسان صنّاعه.");
+assert.equal(strings.ar.peakNote, "أعلى الأرقام المسجّلة حتى 13 ديسمبر 2026");
+assert.equal(strings.en.ex5Sub, "Al Ain");
+assert.equal(strings.ar.ex5Sub, "العين");
 assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.ar).sort());
 assertClean("strings", JSON.stringify(strings));
 assert.match(q6, /<div class="kit-heading">/);
