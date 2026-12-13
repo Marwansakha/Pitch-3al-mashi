@@ -698,19 +698,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
-.will-animate .bar-fill,
-.will-animate .split-non,
-.will-animate .split-fol { transition: width 0.9s cubic-bezier(.16, .84, .28, 1); }
-.will-animate .donut-arc { transition: stroke-dasharray 1.1s cubic-bezier(.16, .84, .28, 1); }
-.will-animate .panel:not(.is-in) .bar-fill,
-.will-animate .panel:not(.is-in) .split-non,
-.will-animate .panel:not(.is-in) .split-fol { width: 0; }
-.will-animate .panel:not(.is-in) .donut-arc { stroke-dasharray: 0 100; }
-.bar-row:nth-child(2) .bar-fill { transition-delay: 0.05s; }
-.bar-row:nth-child(3) .bar-fill { transition-delay: 0.1s; }
-.bar-row:nth-child(4) .bar-fill { transition-delay: 0.15s; }
-.bar-row:nth-child(5) .bar-fill { transition-delay: 0.2s; }
-
 .gallery-head {
   display: flex;
   justify-content: space-between;

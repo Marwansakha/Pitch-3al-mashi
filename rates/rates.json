@@ -365,9 +365,9 @@
       "staticStats": {
         "range": "last 30 days",
         "items": [
-          { "value": "2.1M", "label": "Views in the last 30 days" },
+          { "value": "2.7M", "label": "Views in the last 30 days" },
           { "value": "823K", "label": "Accounts reached in the last 30 days" },
-          { "value": "85K", "label": "Followers" }
+          { "value": "89.5K", "label": "Followers" }
         ]
       }
     },
@@ -420,7 +420,6 @@
           "row": "Pitch 3al Mashi episodes",
           "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
           "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
-          "sub": "Emirati founder",
           "views": 73317,
           "viewsLabel": "73K",
           "image": "/rates/examples/ex-4.jpg",
