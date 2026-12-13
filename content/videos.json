@@ -10,6 +10,21 @@
   },
   "videos": [
     {
+      "slug": "dubai-rent-three-things",
+      "title": "3 أشياء بتهمك إذا ساكن بدبي 🇦🇪",
+      "titleEn": "3 things that matter if you live in Dubai",
+      "thumbnail": "/links/thumbs/dubai-rent-three-things.jpg",
+      "date": "2026-12-13",
+      "postedAt": "2026-12-13T17:27:43+04:00",
+      "tags": [
+        "AI",
+        "Business"
+      ],
+      "description": "ثلاث إعلانات من دائرة الأراضي والأملاك في دبي من GITEX: تدفع الإيجار شهري من تطبيق Dubai REST، ووكيل ذكاء اصطناعي بيعطيك متوسط الإيجارات حسب المنطقة، ورمز «مضمون» QR لتتأكد إن الإعلان مسجّل.",
+      "descriptionEn": "Three Dubai Land Department announcements from GITEX: pay rent monthly through the Dubai REST app, an AI agent for average rents by area, and the «مضمون» QR code to check that a listing is registered.",
+      "videoUrl": "https://www.instagram.com/reel/Dg4-5lrhmWC/"
+    },
+    {
       "slug": "build-the-matrix-contacts-galaxy",
       "title": "برومبت The Matrix لترتيب أرقام تلفونك 🌌",
       "titleEn": "The Matrix prompt — turn your contacts into a galaxy",
