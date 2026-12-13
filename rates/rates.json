@@ -124,26 +124,26 @@
         "bioLinkTaps": 746,
         "gender": [
           { "label": "Men", "value": 71.1 },
-          { "label": "Women", "value": 30.1 }
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
           { "label": "18–24", "value": 10.5 },
-          { "label": "25–34", "value": 37.1 },
+          { "label": "25–34", "value": 36.1 },
           { "label": "35–44", "value": 30.9 },
           { "label": "45–54", "value": 15 },
           { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.5 },
-          { "label": "Saudi Arabia", "value": 16.1 },
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
           { "label": "UAE", "value": 9.5 },
           { "label": "Egypt", "value": 4.4 },
-          { "label": "Palestine", "value": 3.9 }
+          { "label": "Palestine", "value": 3.8 }
         ],
         "cities": [
-          { "label": "Amman", "value": 21.7 },
-          { "label": "Riyadh", "value": 7.6 },
-          { "label": "Jeddah", "value": 3.8 },
+          { "label": "Amman", "value": 21 },
+          { "label": "Riyadh", "value": 7.2 },
+          { "label": "Jeddah", "value": 3.6 },
           { "label": "Dubai", "value": 3.7 },
           { "label": "Abu Dhabi", "value": 2.7 }
         ],
@@ -250,26 +250,26 @@
         "bioLinkTaps": 746,
         "gender": [
           { "label": "Men", "value": 71.1 },
-          { "label": "Women", "value": 30.1 }
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
           { "label": "18–24", "value": 10.5 },
-          { "label": "25–34", "value": 37.1 },
+          { "label": "25–34", "value": 36.1 },
           { "label": "35–44", "value": 30.9 },
           { "label": "45–54", "value": 15 },
           { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.5 },
-          { "label": "Saudi Arabia", "value": 16.1 },
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
           { "label": "UAE", "value": 9.5 },
           { "label": "Egypt", "value": 4.4 },
-          { "label": "Palestine", "value": 3.9 }
+          { "label": "Palestine", "value": 3.8 }
         ],
         "cities": [
-          { "label": "Amman", "value": 21.7 },
-          { "label": "Riyadh", "value": 7.6 },
-          { "label": "Jeddah", "value": 3.8 },
+          { "label": "Amman", "value": 21 },
+          { "label": "Riyadh", "value": 7.2 },
+          { "label": "Jeddah", "value": 3.6 },
           { "label": "Dubai", "value": 3.7 },
           { "label": "Abu Dhabi", "value": 2.7 }
         ],
@@ -394,18 +394,18 @@
       "audience": {
         "gender": [
           { "label": "Men", "value": 71.1 },
-          { "label": "Women", "value": 29.2 }
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
           { "label": "18–24", "value": 10.5 },
-          { "label": "25–34", "value": 36.2 },
+          { "label": "25–34", "value": 36.1 },
           { "label": "35–44", "value": 30.9 },
           { "label": "45–54", "value": 15.0 },
-          { "label": "55–64", "value": 5.1 }
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.1 },
-          { "label": "Saudi Arabia", "value": 15.6 },
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
           { "label": "UAE", "value": 9.5 },
           { "label": "Egypt", "value": 4.4 },
           { "label": "Palestine", "value": 3.8 }

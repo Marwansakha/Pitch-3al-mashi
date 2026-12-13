@@ -75,12 +75,12 @@
   }
 
   function updateBars(group, parts) {
-    if (!Array.isArray(parts)) return false;
+    if (!Array.isArray(parts) || !parts.length) return false;
     var rows = root.querySelectorAll('[data-metric-group="' + group + '"]');
     if (!rows.length) return false;
     var scale = group === "countries" ? "percent" : (rows[0].getAttribute("data-scale") || "percent");
-    var raised = false;
     var kept = [];
+    var changed = false;
     parts.forEach(function (part) {
       var row = null;
       rows.forEach(function (candidate) {
@@ -91,10 +91,8 @@
       if (!Number.isFinite(value)) return;
       var label = row.querySelector(".bar-val");
       var shown = label ? parseFloat(label.textContent) : NaN;
-      var next = value;
-      if (Number.isFinite(shown) && value <= shown + 0.05) next = shown;
-      else if (Number.isFinite(shown)) raised = true;
-      kept.push({ row: row, value: next, label: label, rose: Number.isFinite(shown) && value > shown + 0.05 });
+      if (!Number.isFinite(shown) || Math.abs(shown - value) > 0.05) changed = true;
+      kept.push({ row: row, value: value, label: label });
     });
     var max = 100;
     if (scale === "max") {
@@ -104,9 +102,9 @@
     kept.forEach(function (item) {
       var fill = item.row.querySelector(".bar-fill");
       if (fill && max) fill.style.setProperty("--w", ((item.value / max) * 100).toFixed(2) + "%");
-      if (item.label && item.rose) item.label.textContent = item.value.toFixed(1) + "%";
+      if (item.label) item.label.textContent = item.value.toFixed(1) + "%";
     });
-    return raised;
+    return changed;
   }
 
   function hasMetric(metrics, key) {
@@ -250,8 +248,8 @@
           var match = (arc.getAttribute("style") || "").match(/--men:\s*([0-9.]+)/);
           current = match ? parseFloat(match[1]) : NaN;
         }
-        if (!Number.isFinite(current) || men.value > current + 0.05) {
-          if (Number.isFinite(current) && men.value > current + 0.05) liveWon = true;
+        if (!Number.isFinite(current) || Math.abs(men.value - current) > 0.05) {
+          liveWon = true;
           arc.style.setProperty("--men", String(men.value));
         }
       }
