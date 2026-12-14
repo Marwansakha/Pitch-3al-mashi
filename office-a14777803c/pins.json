@@ -1,0 +1,19 @@
+[
+  { "id": "59489397-1139-4008-a34e-eef67f00a18b", "x": 24, "y": 40, "label": "Jarvis" },
+  { "id": "8f2fb40e-fc2b-436e-a14a-b6c315092692", "x": 41, "y": 31, "label": "Atlas" },
+  { "id": "9111d359-b056-483e-af19-a2efcdf25354", "x": 56, "y": 40, "label": "Jack" },
+  { "id": "b8976cc5-205e-45b4-a553-15f5b6714ba6", "x": 39, "y": 56, "label": "Mia" },
+  { "id": "e33cbb0a-2267-4bce-905b-ff04549257b6", "x": 54, "y": 64, "label": "Sarah" },
+  { "id": "893cdb0d-8c89-4618-87e9-05aec079538b", "x": 66, "y": 48, "label": "Scout" },
+  { "id": "7bd70707-96d3-4702-8c2a-510276c2ccc1", "x": 75, "y": 33, "label": "Sam" },
+  { "id": "265b262c-846b-44fc-902a-07321e94af7c", "x": 87, "y": 26, "label": "Ryan" },
+  { "id": "b0280a0f-a5cc-4f27-a542-b2a364055373", "x": 15, "y": 63, "label": "Zeena" },
+  { "id": "b859721d-a761-4c06-9a14-7cc229c30319", "x": 28, "y": 77, "label": "Reports" },
+  { "id": "aef11a6c-6308-4826-81de-ef65412e1c78", "x": 10, "y": 50, "label": "Odoo" },
+  { "id": "5966f38a-c48e-4012-a127-4dafa2be3d64", "x": 46, "y": 74, "label": "Leads" },
+  { "id": "66b25a13-486e-446a-97e0-3ebc68663dca", "x": 62, "y": 78, "label": "Abed" },
+  { "id": "e0eb9052-7f83-4f05-be8b-10ac536439b3", "x": 90, "y": 71, "label": "Tyler" },
+  { "id": "6d6c1ce3-5f74-49ad-9cb2-9d6758316444", "x": 70, "y": 61, "label": "Zoe" },
+  { "id": "0e7169fe-f409-4049-a1bf-b79c0ddd96ff", "x": 78, "y": 47, "label": "R&D" },
+  { "id": "4c536312-2e78-4778-a296-a89c4eb7653f", "x": 89, "y": 55, "label": "Docs" }
+]

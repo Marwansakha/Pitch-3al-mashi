@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /office-a14777803c
 
 Sitemap: https://marwandoesai.com/sitemap.xml

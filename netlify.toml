@@ -279,3 +279,27 @@
   for = "/grok-private/next/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# The bot office is a real file. Force the bare path so
+# /office-a14777803c returns 200, same as /office-a14777803c/.
+[[redirects]]
+  from = "/office-a14777803c"
+  to = "/office-a14777803c/index.html"
+  status = 200
+  force = true
+
+# Private floor. noindex covers the page, the slash path, and every file under it.
+[[headers]]
+  for = "/office-a14777803c"
+  [headers.values]
+    X-Robots-Tag = "noindex,nofollow"
+
+[[headers]]
+  for = "/office-a14777803c/"
+  [headers.values]
+    X-Robots-Tag = "noindex,nofollow"
+
+[[headers]]
+  for = "/office-a14777803c/*"
+  [headers.values]
+    X-Robots-Tag = "noindex,nofollow"
