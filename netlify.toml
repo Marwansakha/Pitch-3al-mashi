@@ -189,6 +189,32 @@
   status = 200
   force = true
 
+# The proposal pages are real files. Force the bare path so
+# /proposals/m1 returns 200, same as /proposals/m1/.
+[[redirects]]
+  from = "/proposals/m1"
+  to = "/proposals/m1/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/proposals/m1/ar"
+  to = "/proposals/m1/ar/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/proposals/r1"
+  to = "/proposals/r1/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/proposals/r1/ar"
+  to = "/proposals/r1/ar/index.html"
+  status = 200
+  force = true
+
 # The rate-card source is not part of the site. /rates and /rates/* stay
 # noindex, including every private per-brand page.
 [[redirects]]
@@ -302,5 +328,22 @@
 
 [[headers]]
   for = "/pitch-3al-mashi/e1/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# The proposal pages are unlisted. noindex covers the bare path, the
+# slash path, and every file under them.
+[[headers]]
+  for = "/proposals"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/proposals/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/proposals/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
