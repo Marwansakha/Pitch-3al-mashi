@@ -411,8 +411,8 @@ for (const href of talkingLinks) assert.ok(otherUrls.has(href), href);
 for (const href of founderLinks) assert.ok(pitchUrls.has(href), href);
 for (const href of tutorialLinks) assert.ok(aiUrls.has(href), href);
 assert.deepEqual(founderLinks, [
-  "https://www.instagram.com/reel/DgnUQYXK_vS/",
-  "https://www.instagram.com/reel/DgnTE-iqrOb/"
+  "https://www.instagram.com/reel/Dg7wzJDtCFC/",
+  "https://www.instagram.com/reel/DgnUQYXK_vS/"
 ]);
 assert.deepEqual(talkingLinks, [
   "https://www.instagram.com/reel/Dgc-fK3tp7q/",

@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "invest-or-not-8",
+      "title": "بتستثمر ولا ما بتستثمر؟ مع حمدي أبو زهرة",
+      "titleEn": "Pitch 3al Mashi with Hamdi Abu Zahra (Softina)",
+      "thumbnail": "/links/thumbs/invest-or-not-8.jpg",
+      "date": "2026-12-14",
+      "postedAt": "2026-12-14T19:23:08+04:00",
+      "tags": [
+        "Pitch 3al Mashi",
+        "Startups",
+        "Founders"
+      ],
+      "description": "حلقة ٤١ من Pitch على الماشي مع حمدي أبو زهرة، مؤسس Softina.",
+      "descriptionEn": "Pitch 3al Mashi, episode 41, with Hamdi Abu Zahra (Softina).",
+      "videoUrl": "https://www.instagram.com/reel/Dg7wzJDtCFC/"
+    },
+    {
       "slug": "dubai-rent-three-things",
       "title": "3 أشياء بتهمك إذا ساكن بدبي 🇦🇪",
       "titleEn": "3 things that matter if you live in Dubai",
