@@ -129,14 +129,16 @@ tiles.forEach((tile, index) => {
   assert.ok(dims.height > dims.width, img[1]);
 });
 
-for (const label of ["2.2M", "1.0M", "776K", "72K", "120K", "38K"]) {
+for (const label of ["2.2M", "1.0M", "776K", "73K", "120K", "38K"]) {
   assert.match(q6, new RegExp(label.replace(".", "\\.") + "(?:</span>)?\\s*(?:<span[^>]*>)?views"));
 }
 assert.match(q6, />Most-watched reels</);
 assert.match(q6, />Pitch 3al Mashi episodes</);
 assert.ok(q6.indexOf(">Pitch 3al Mashi episodes<") < q6.indexOf(">Most-watched reels<"));
 const reelSubs = [...q6.matchAll(/<span class="reel-sub"[^>]*>([^<]*)</g)].map((match) => match[1]);
-assert.deepEqual(reelSubs, ["Emirati founder", "Emirati founder, Al Ain", "Founder who won on Shark Tank Dubai"]);
+assert.deepEqual(reelSubs, ["Al Ain", "Founder who won on Shark Tank Dubai"]);
+assert.equal(q6.includes("Emirati founder"), false);
+assert.equal(q6.includes("مؤسس إماراتي"), false);
 assert.equal(q6.includes(">Most-watched reel<"), false);
 assert.equal(q6.includes("Second most-watched reel"), false);
 assert.equal(q6.includes("Third most-watched reel"), false);
@@ -178,11 +180,11 @@ assert.match(q6, /Jordan Startup Expo/);
 assert.match(q6, /Podcast host/);
 
 const peaks = [
-  ["views", "2,162,155", "2162155"],
+  ["views", "2,675,557", "2675557"],
   ["storiesViews", "83,825", "83825"],
-  ["reelsInteractions", "153,233", "153233"],
-  ["profileVisits", "30,236", "30236"],
-  ["followers", "86,262", "86262"]
+  ["reelsInteractions", "186,457", "186457"],
+  ["profileVisits", "36,322", "36322"],
+  ["followers", "89,542", "89542"]
 ];
 for (const [key, text, peak] of peaks) {
   const span = q6.match(new RegExp(`<span class="count"[^>]*data-metric="${key}"[^>]*>[^<]*</span>`));
@@ -191,14 +193,17 @@ for (const [key, text, peak] of peaks) {
   assert.ok(span[0].includes(`>${text}<`), span[0]);
 }
 assert.match(q6, /<section class="insights" data-mode="highwater"/);
-assert.match(q6, /70\.8%/);
-assert.match(q6, /29\.2%/);
-assert.match(q6, /36\.2%/);
-assert.match(q6, /28\.1%/);
+assert.match(q6, /71\.1%/);
+assert.match(q6, /28\.9%/);
+assert.match(q6, /36\.1%/);
+assert.match(q6, /27\.6%/);
 assert.match(q6, /78\.7%/);
 assert.match(q6, /16\.1%/);
 assert.match(q6, /data-metric-group="languages"/);
-assert.match(q6, /data-scale="max"/);
+assert.equal(q6.includes('data-scale="max"'), false);
+assert.match(q6, /data-metric-group="countries" data-metric-label="Jordan" data-scale="percent"[\s\S]*?style="--w:27\.60%"/);
+assert.match(q6, /data-metric-group="countries" data-metric-label="Saudi Arabia" data-scale="percent"[\s\S]*?style="--w:15\.40%"/);
+assert.match(q6, /data-metric-group="gender" data-metric-label="Men" data-scale="percent"[\s\S]*?style="--w:71\.10%"/);
 
 assert.equal(parseCount("84K"), 84000);
 assert.equal(parseCount("1.3M"), 1300000);
@@ -235,8 +240,11 @@ assert.equal(q6.includes('class="lightbox"'), false);
 assert.equal(q6.includes('role="tab"'), false);
 const liveNote = q6.match(/<p class="live-note"[^>]*>[^<]*/)[0];
 assert.equal(liveNote.includes("Live numbers"), false);
-assert.match(q6, /Peak numbers as of 9 Dec 2026/);
-assert.match(q6, /data-captured="9 Dec 2026"/);
+assert.match(q6, /Peak numbers as of 13 Dec 2026/);
+assert.match(q6, /data-captured="13 Dec 2026"/);
+assert.equal(q6.includes("9 Dec 2026"), false);
+assert.equal(q6.includes("86,262"), false);
+assert.equal(q6.includes(">72K<"), false);
 assert.equal(q6.includes('class="live-note" hidden'), false);
 assert.equal(q6.includes("Net new followers"), false);
 assert.equal(q6.includes('data-metric="viewers"'), false);
@@ -244,14 +252,19 @@ assert.equal(q6.includes('data-metric="reelsViews"'), false);
 assert.equal(q6.includes('data-metric="netFollowers"'), false);
 assert.equal(q6.includes('data-metric="growthPct"'), false);
 assert.equal((q6.match(/data-metric="followers"/g) || []).length, 1);
-assert.equal(page.stats.followers, 86262);
+assert.equal(page.stats.asOf, "2026-12-13");
+assert.equal(page.stats.followers, 89542);
+assert.equal(page.examples[0].views, 73317);
+assert.equal(page.examples[0].viewsLabel, "73K");
 assert.match(q6, /Who watches/);
 assert.match(q6, /Decision-makers and builders across the UAE, KSA and Jordan\./);
 assert.match(q6, />Investors</);
 assert.match(q6, />Aspiring entrepreneurs</);
 assert.match(q6, /id="content"/);
 assert.match(q6, /data-set-lang="ar"/);
-assert.match(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8"), /localStorage/);
+const langJs = fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8");
+assert.equal(langJs.includes("localStorage"), false);
+assert.match(langJs, /return query === "ar" \? "ar" : "en"/);
 assert.match(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8"), /paintRange/);
 assert.equal(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8").includes("sourceMappingURL"), false);
 assert.equal(fs.existsSync(path.join(root, "rates/q6-lang.js.map")), true);
@@ -260,12 +273,33 @@ assert.match(q6, /<bdi dir="ltr">18–24<\/bdi>/);
 assert.match(q6, /href="tel:\+97155916162" dir="ltr"/);
 assert.match(q6, /href="mailto:marwandoesai@gmail.com" dir="ltr"/);
 assert.match(fs.readFileSync(path.join(root, "rates/q6-lang.js"), "utf8"), /lang/);
-assert.match(fs.readFileSync(path.join(root, "rates/insights.js"), "utf8"), /closest\("\.sheet\.showcase"\) \? 2400 : 1100/);
+const insightsJs = fs.readFileSync(path.join(root, "rates/insights.js"), "utf8");
+assert.equal(insightsJs.includes("will-animate"), false);
+assert.equal(insightsJs.includes("runCount"), false);
+assert.equal(css.includes("will-animate"), false);
 const strings = JSON.parse(fs.readFileSync(path.join(root, "rates/i18n/q6.json"), "utf8"));
 assert.equal(strings.en.headlineLead, "Business,");
 assert.equal(strings.en.headlineRest, "told by the people who build it.");
+assert.equal(strings.en.peakNote, "Peak numbers as of 13 Dec 2026");
 assert.equal(strings.ar.headlineLead, "عالم الأعمال،");
 assert.equal(strings.ar.headlineRest, "بلسان صنّاعه.");
+assert.equal(strings.ar.peakNote, "أعلى الأرقام المسجّلة حتى 13 ديسمبر 2026");
+assert.equal(strings.en.ex5Sub, "Al Ain");
+assert.equal(strings.ar.ex5Sub, "العين");
+assert.equal(Object.prototype.hasOwnProperty.call(strings.en, "ex4Sub"), false);
+assert.equal(Object.prototype.hasOwnProperty.call(strings.ar, "ex4Sub"), false);
+function scanRates(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) scanRates(full);
+    else if (/\.(html|js|mjs|json|css|md)$/i.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      assert.equal(text.includes("Emirati founder"), false, full);
+      assert.equal(text.includes("مؤسس إماراتي"), false, full);
+    }
+  }
+}
+scanRates(path.join(root, "rates"));
 assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.ar).sort());
 assertClean("strings", JSON.stringify(strings));
 assert.match(q6, /<div class="kit-heading">/);

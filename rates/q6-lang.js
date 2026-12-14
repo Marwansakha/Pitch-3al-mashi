@@ -2,7 +2,6 @@
   var node = document.getElementById("q6-i18n");
   if (!node) return;
   var strings = JSON.parse(node.textContent);
-  var storageKey = "rates-q6-lang";
   var current = "en";
   var enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var arMonths = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -154,17 +153,11 @@
     });
     paintRange();
     paintNote();
-    try { localStorage.setItem(storageKey, current); } catch (error) {}
   }
 
   function initial() {
     var query = new URLSearchParams(window.location.search).get("lang");
-    if (query === "ar" || query === "en") return query;
-    try {
-      var saved = localStorage.getItem(storageKey);
-      if (saved === "ar" || saved === "en") return saved;
-    } catch (error) {}
-    return "en";
+    return query === "ar" ? "ar" : "en";
   }
 
   document.querySelectorAll("[data-set-lang]").forEach(function (button) {

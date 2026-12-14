@@ -91,13 +91,28 @@ function count(value, options = {}) {
   return `<span class="count" ${attrs}>${esc(shown)}</span>`;
 }
 
+function expandedPeak(raw) {
+  if (typeof raw === "number" && Number.isFinite(raw)) return Math.abs(raw);
+  if (typeof raw === "string" && /^[+-]?[\d.]+[KMB]$/i.test(raw.trim())) {
+    const match = raw.trim().match(/^([+-]?)([\d.]+)([KMB])$/i);
+    let n = Number(match[2]);
+    const unit = match[3].toUpperCase();
+    if (unit === "K") n *= 1e3;
+    else if (unit === "M") n *= 1e6;
+    else if (unit === "B") n *= 1e9;
+    return n;
+  }
+  const n = Math.abs(Number(raw));
+  return Number.isFinite(n) ? n : null;
+}
+
 function exact(raw, options = {}) {
   const prefix = options.prefix || "";
   const metric = options.metric || "";
-  const peak = options.peak;
+  const peak = options.peak != null ? options.peak : expandedPeak(raw);
   if (options.percent) {
     const rounded = Math.round(Number(raw) * 10) / 10;
-    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric, peak });
+    return count(rounded, { decimals: 1, prefix, suffix: "%", text: `${prefix}${rounded.toFixed(1)}%`, metric, peak: options.peak != null ? options.peak : rounded });
   }
   if (typeof raw === "string" && /^[+-]?[\d.]+[KMB]$/i.test(raw.trim())) {
     const match = raw.trim().match(/^([+-]?)([\d.]+)([KMB])$/i);
@@ -130,7 +145,8 @@ function statCard(figure, label, seeHtml, wide, liveKey, i18nKey) {
 }
 
 function barList(parts, scale, group, labelKey) {
-  const max = scale === "max" ? Math.max(...parts.map((part) => part.value)) : 100;
+  const share = group === "countries" ? "percent" : scale;
+  const max = share === "max" ? Math.max(...parts.map((part) => part.value)) : 100;
   const rows = parts.map((part) => {
     const width = (part.value / max) * 100;
     const resolvedKey = labelKey ? labelKey(part.label) : "";
@@ -138,7 +154,7 @@ function barList(parts, scale, group, labelKey) {
     const ltr = resolvedKey.indexOf("labelAge") === 0;
     const ltrAttr = ltr ? ` data-i18n-ltr="1"` : "";
     const labelHtml = ltr ? `<bdi dir="ltr">${esc(part.label)}</bdi>` : esc(part.label);
-    return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${scale}">
+    return `<div class="bar-row" data-metric-group="${esc(group)}" data-metric-label="${esc(part.label)}" data-scale="${share}">
       <span class="bar-label"${keyAttr}${ltrAttr}>${labelHtml}</span>
       <span class="bar-track"><span class="bar-fill" style="--w:${width.toFixed(2)}%"></span></span>
       <span class="bar-val">${Number(part.value).toFixed(1)}%</span>
@@ -261,7 +277,7 @@ function insightsSection(data) {
       <div class="stat-grid">
         <article class="stat wide" data-live-key="countries">
           <div class="stat-top"><p class="kicker">Top countries</p>${see("2", [0.02, 0.2, 0.96, 0.3])}</div>
-          ${barList(data.countries, "max", "countries")}
+          ${barList(data.countries, "percent", "countries")}
         </article>
         <article class="stat wide" data-live-key="languages">
           <div class="stat-top"><p class="kicker">Languages</p>${see("2", [0.02, 0.52, 0.96, 0.18])}</div>
@@ -377,7 +393,7 @@ function render(page) {
     : page.insights
       ? insightsSection(page.insights)
       : simpleMetrics(page.metricsImage);
-  const insights = page.insights && !page.staticStats ? `<script src="/rates/insights.js" defer></script>\n` : "";
+  const insights = page.insights && !page.staticStats ? `<script src="/rates/highwater.js" defer></script>\n<script src="/rates/insights.js" defer></script>\n` : "";
   const script = `${insights}<script src="/js/track.js" defer></script>`;
 
   return `<!DOCTYPE html>
@@ -819,6 +835,14 @@ function q6Text(copy, key) {
   return value;
 }
 
+function reelSub(copy, rowKey, n) {
+  if (rowKey !== "rowPitch") return "";
+  const key = "ex" + n + "Sub";
+  const value = copy.en[key];
+  if (value == null || value === "") return "";
+  return `\n        <span class="reel-sub" data-i18n="${key}" data-i18n-bidi="latin">${esc(value)}</span>`;
+}
+
 function i18nAttr(key, mode) {
   return ` data-i18n="${key}"${mode ? ` data-i18n-mode="${mode}"` : ""}`;
 }
@@ -915,7 +939,7 @@ function showcaseAudience(data, copy) {
       </article>
       <article class="stat wide" data-live-key="countries">
         <p class="kicker" data-i18n="kickerCountries">${esc(q6Text(copy, "kickerCountries"))}</p>
-        ${barList(data.countries, "max", "countries", labelKey)}
+        ${barList(data.countries, "percent", "countries", labelKey)}
       </article>
       <article class="stat wide" data-live-key="languages">
         <p class="kicker" data-i18n="kickerLanguages">${esc(q6Text(copy, "kickerLanguages"))}</p>
@@ -949,8 +973,7 @@ function showcaseExamples(examples, copy) {
           <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(q6Text(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
           <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(q6Text(copy, "viewsWord"))}</span></span>
         </span>
-        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>${group.rowKey === "rowPitch" ? `
-        <span class="reel-sub" data-i18n="ex${item.n}Sub" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Sub"))}</span>` : ""}
+        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>${reelSub(copy, group.rowKey, item.n)}
       </a>`).join("\n");
     return `${label}\n${tiles}`;
   }).join("\n");

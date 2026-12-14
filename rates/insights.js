@@ -16,10 +16,7 @@
       var on = panel.id === id;
       panel.hidden = !on;
       if (!on) return;
-      requestAnimationFrame(function () {
-        panel.classList.add("is-in");
-        panel.querySelectorAll(".count").forEach(runCount);
-      });
+      panel.classList.add("is-in");
     });
   }
 
@@ -39,41 +36,6 @@
       selectTab(tabs[next].getAttribute("aria-controls"));
     });
   });
-
-  function format(value, decimals) {
-    return value.toLocaleString("en-US", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals
-    });
-  }
-
-  function runCount(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = "1";
-    var token = (el._token = (el._token || 0) + 1);
-    var target = Number(el.dataset.count);
-    var decimals = Number(el.dataset.decimals || 0);
-    var prefix = el.dataset.prefix || "";
-    var suffix = el.dataset.suffix || "";
-    if (reduced || !Number.isFinite(target)) {
-      if (el.dataset.text) el.textContent = el.dataset.text;
-      return;
-    }
-    var start = performance.now();
-    var duration = root.closest(".sheet.showcase") ? 2400 : 1100;
-    function frame(now) {
-      if (el._token !== token) return;
-      var t = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - t, 3);
-      if (t >= 1) {
-        el.textContent = el.dataset.text || (prefix + format(target, decimals) + suffix);
-        return;
-      }
-      el.textContent = prefix + format(target * eased, decimals) + suffix;
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
 
   function writeCount(el, raw) {
     var prefix = el.dataset.prefix || "";
@@ -113,15 +75,12 @@
   }
 
   function updateBars(group, parts) {
-    if (!Array.isArray(parts)) return;
+    if (!Array.isArray(parts) || !parts.length) return false;
     var rows = root.querySelectorAll('[data-metric-group="' + group + '"]');
-    if (!rows.length) return;
-    var scale = rows[0].getAttribute("data-scale") || "percent";
-    var max = 100;
-    if (scale === "max") {
-      max = 0;
-      parts.forEach(function (part) { max = Math.max(max, Number(part.value) || 0); });
-    }
+    if (!rows.length) return false;
+    var scale = group === "countries" ? "percent" : (rows[0].getAttribute("data-scale") || "percent");
+    var kept = [];
+    var changed = false;
     parts.forEach(function (part) {
       var row = null;
       rows.forEach(function (candidate) {
@@ -129,11 +88,23 @@
       });
       if (!row) return;
       var value = Number(part.value);
-      var fill = row.querySelector(".bar-fill");
-      if (fill && max) fill.style.setProperty("--w", ((value / max) * 100).toFixed(2) + "%");
+      if (!Number.isFinite(value)) return;
       var label = row.querySelector(".bar-val");
-      if (label && Number.isFinite(value)) label.textContent = value.toFixed(1) + "%";
+      var shown = label ? parseFloat(label.textContent) : NaN;
+      if (!Number.isFinite(shown) || Math.abs(shown - value) > 0.05) changed = true;
+      kept.push({ row: row, value: value, label: label });
     });
+    var max = 100;
+    if (scale === "max") {
+      max = 0;
+      kept.forEach(function (item) { max = Math.max(max, item.value || 0); });
+    }
+    kept.forEach(function (item) {
+      var fill = item.row.querySelector(".bar-fill");
+      if (fill && max) fill.style.setProperty("--w", ((item.value / max) * 100).toFixed(2) + "%");
+      if (item.label) item.label.textContent = item.value.toFixed(1) + "%";
+    });
+    return changed;
   }
 
   function hasMetric(metrics, key) {
@@ -218,33 +189,23 @@
     });
   }
 
-  function applyHighWater(el, raw) {
-    var peak = el.getAttribute("data-peak");
-    var held = el.dataset.shown || el.getAttribute("data-count");
+  function applyMetric(el, raw) {
     var api = window.RatesHighWater;
-    var next = api && api.highWater ? api.highWater(peak, raw, held) : Number(peak);
+    if (!api || !api.highWater || !api.parseCount) return false;
+    var floor = el.getAttribute("data-text") || el.textContent;
+    var peak = el.getAttribute("data-peak") || floor;
+    var held = el.dataset.shown || floor;
+    var next = api.highWater(peak, raw, held);
     if (typeof next !== "number" || !Number.isFinite(next)) return false;
+    var current = api.parseCount(held);
+    if (current != null && next <= current + 1e-9) {
+      el.dataset.shown = String(current);
+      return false;
+    }
     el.dataset.shown = String(next);
-    writeCount(el, Number(next));
-    var peakN = api && api.parseCount ? api.parseCount(peak) : Number(peak);
+    writeCount(el, next);
+    var peakN = api.parseCount(peak);
     return peakN != null && next > peakN + 1e-9;
-  }
-
-  function liveSplitDiffers(group, parts) {
-    if (!Array.isArray(parts)) return false;
-    var differs = false;
-    parts.forEach(function (part) {
-      var row = null;
-      root.querySelectorAll('[data-metric-group="' + group + '"]').forEach(function (candidate) {
-        if (candidate.getAttribute("data-metric-label") === part.label) row = candidate;
-      });
-      if (!row) return;
-      var label = row.querySelector(".bar-val");
-      var shown = label ? parseFloat(label.textContent) : NaN;
-      var next = Number(part.value);
-      if (Number.isFinite(shown) && Number.isFinite(next) && Math.abs(shown - next) > 0.05) differs = true;
-    });
-    return differs;
   }
 
   function applyLive(payload) {
@@ -267,30 +228,37 @@
     var liveWon = false;
     root.querySelectorAll("[data-metric]").forEach(function (el) {
       var key = el.dataset.metric;
-      if (highwater) {
-        if (applyHighWater(el, hasMetric(metrics, key) ? metrics[key] : null)) liveWon = true;
-        return;
+      var present = hasMetric(metrics, key);
+      if (!present && !highwater) return;
+      if (!highwater) {
+        var box = el.closest("[data-live-key]");
+        if (box && box.hidden) return;
       }
-      if (!hasMetric(metrics, key)) return;
-      var box = el.closest("[data-live-key]");
-      if (box && box.hidden) return;
-      writeCount(el, metrics[key]);
+      if (applyMetric(el, present ? metrics[key] : null)) liveWon = true;
     });
-    if (highwater) {
-      ["gender", "age", "countries", "cities", "languages"].forEach(function (group) {
-        if (liveSplitDiffers(group, metrics[group])) liveWon = true;
-      });
-    }
     ["gender", "age", "countries", "cities", "languages"].forEach(function (group) {
-      updateBars(group, metrics[group]);
+      if (updateBars(group, metrics[group])) liveWon = true;
     });
     if (Array.isArray(metrics.gender)) {
       var men = metrics.gender.filter(function (part) { return part.label === "Men"; })[0];
       var arc = root.querySelector(".donut-arc");
-      if (men && arc) arc.style.setProperty("--men", String(men.value));
+      if (men && arc) {
+        var current = parseFloat(arc.style.getPropertyValue("--men"));
+        if (!Number.isFinite(current)) {
+          var match = (arc.getAttribute("style") || "").match(/--men:\s*([0-9.]+)/);
+          current = match ? parseFloat(match[1]) : NaN;
+        }
+        if (!Number.isFinite(current) || Math.abs(men.value - current) > 0.05) {
+          liveWon = true;
+          arc.style.setProperty("--men", String(men.value));
+        }
+      }
     }
-    var non = Number(metrics.nonFollowerViews);
-    var fol = Number(metrics.followerViews);
+    var nonEl = root.querySelector('[data-metric="nonFollowerViews"]');
+    var folEl = root.querySelector('[data-metric="followerViews"]');
+    var parseShown = window.RatesHighWater && window.RatesHighWater.parseCount;
+    var non = nonEl && parseShown ? parseShown(nonEl.dataset.shown || nonEl.getAttribute("data-text")) : NaN;
+    var fol = folEl && parseShown ? parseShown(folEl.dataset.shown || folEl.getAttribute("data-text")) : NaN;
     if (non > 0 && fol > 0) {
       var total = non + fol;
       var nonBar = root.querySelector(".split-non");
@@ -321,15 +289,6 @@
         note.textContent = "Peak numbers as of " + captured;
       }
     }
-    root.querySelectorAll(".count").forEach(function (el) { delete el.dataset.done; });
-    if (panels.length) {
-      panels.forEach(function (panel) {
-        if (panel.hidden) return;
-        panel.querySelectorAll(".count").forEach(runCount);
-      });
-    } else {
-      root.querySelectorAll(".count").forEach(runCount);
-    }
   }
 
   function ammanStamp(iso) {
@@ -356,30 +315,24 @@
 
   function reveal(panel) {
     panel.classList.add("is-in");
-    panel.querySelectorAll(".count").forEach(runCount);
   }
 
-  if (!reduced) root.classList.add("will-animate");
-
-  var seen = false;
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting || seen) return;
-        seen = true;
-        if (!panels.length) root.querySelectorAll(".count").forEach(runCount);
-        else {
+  if (panels.length) {
+    var seen = false;
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || seen) return;
+          seen = true;
           var current = panels.filter(function (panel) { return !panel.hidden; })[0];
           if (current) reveal(current);
-        }
-        observer.disconnect();
-      });
-    }, { threshold: 0.2 });
-    observer.observe(root);
-  } else if (panels.length) {
-    panels.forEach(reveal);
-  } else {
-    root.querySelectorAll(".count").forEach(runCount);
+          observer.disconnect();
+        });
+      }, { threshold: 0.2 });
+      observer.observe(root);
+    } else {
+      panels.forEach(reveal);
+    }
   }
 
   var gallery = root.querySelector(".gallery");

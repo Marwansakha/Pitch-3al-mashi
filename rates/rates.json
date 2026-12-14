@@ -110,42 +110,42 @@
       },
       "insights": {
         "screenshotsTaken": "26 Nov 2026",
-        "followers": 78936,
-        "growthPct": 12.2,
-        "netFollowers": 7517,
-        "views": 1820375,
-        "viewers": 723107,
+        "followers": 89542,
+        "growthPct": 20.6,
+        "netFollowers": 15290,
+        "views": 2675557,
+        "viewers": 1094298,
         "nonFollowerViews": 1547301,
         "followerViews": 272124,
-        "reelsViews": "1.3M",
+        "reelsViews": 2356699,
         "storiesViews": "84K",
-        "reelsInteractions": "66K",
-        "profileVisits": "22K",
+        "reelsInteractions": 186457,
+        "profileVisits": 36322,
         "bioLinkTaps": 746,
         "gender": [
-          { "label": "Men", "value": 69.9 },
-          { "label": "Women", "value": 30.1 }
+          { "label": "Men", "value": 71.1 },
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
-          { "label": "18–24", "value": 10.4 },
-          { "label": "25–34", "value": 37.1 },
-          { "label": "35–44", "value": 30.8 },
-          { "label": "45–54", "value": 14.4 },
-          { "label": "55–64", "value": 4.8 }
+          { "label": "18–24", "value": 10.5 },
+          { "label": "25–34", "value": 36.1 },
+          { "label": "35–44", "value": 30.9 },
+          { "label": "45–54", "value": 15 },
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.5 },
-          { "label": "Saudi Arabia", "value": 16.1 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.2 },
-          { "label": "Palestine", "value": 3.9 }
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
+          { "label": "Palestine", "value": 3.8 }
         ],
         "cities": [
-          { "label": "Amman", "value": 21.7 },
-          { "label": "Riyadh", "value": 7.6 },
-          { "label": "Jeddah", "value": 3.8 },
-          { "label": "Dubai", "value": 3.6 },
-          { "label": "Abu Dhabi", "value": 2.6 }
+          { "label": "Amman", "value": 21 },
+          { "label": "Riyadh", "value": 7.2 },
+          { "label": "Jeddah", "value": 3.6 },
+          { "label": "Dubai", "value": 3.7 },
+          { "label": "Abu Dhabi", "value": 2.7 }
         ],
         "languages": [
           { "label": "Arabic", "value": 78.7 },
@@ -236,42 +236,42 @@
       ],
       "insights": {
         "screenshotsTaken": "26 Nov 2026",
-        "followers": 78936,
-        "growthPct": 12.2,
-        "netFollowers": 7517,
-        "views": 1820375,
-        "viewers": 723107,
+        "followers": 89542,
+        "growthPct": 20.6,
+        "netFollowers": 15290,
+        "views": 2675557,
+        "viewers": 1094298,
         "nonFollowerViews": 1547301,
         "followerViews": 272124,
-        "reelsViews": "1.3M",
+        "reelsViews": 2356699,
         "storiesViews": "84K",
-        "reelsInteractions": "66K",
-        "profileVisits": "22K",
+        "reelsInteractions": 186457,
+        "profileVisits": 36322,
         "bioLinkTaps": 746,
         "gender": [
-          { "label": "Men", "value": 69.9 },
-          { "label": "Women", "value": 30.1 }
+          { "label": "Men", "value": 71.1 },
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
-          { "label": "18–24", "value": 10.4 },
-          { "label": "25–34", "value": 37.1 },
-          { "label": "35–44", "value": 30.8 },
-          { "label": "45–54", "value": 14.4 },
-          { "label": "55–64", "value": 4.8 }
+          { "label": "18–24", "value": 10.5 },
+          { "label": "25–34", "value": 36.1 },
+          { "label": "35–44", "value": 30.9 },
+          { "label": "45–54", "value": 15 },
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.5 },
-          { "label": "Saudi Arabia", "value": 16.1 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.2 },
-          { "label": "Palestine", "value": 3.9 }
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
+          { "label": "Palestine", "value": 3.8 }
         ],
         "cities": [
-          { "label": "Amman", "value": 21.7 },
-          { "label": "Riyadh", "value": 7.6 },
-          { "label": "Jeddah", "value": 3.8 },
-          { "label": "Dubai", "value": 3.6 },
-          { "label": "Abu Dhabi", "value": 2.6 }
+          { "label": "Amman", "value": 21 },
+          { "label": "Riyadh", "value": 7.2 },
+          { "label": "Jeddah", "value": 3.6 },
+          { "label": "Dubai", "value": 3.7 },
+          { "label": "Abu Dhabi", "value": 2.7 }
         ],
         "languages": [
           { "label": "Arabic", "value": 78.7 },
@@ -365,9 +365,9 @@
       "staticStats": {
         "range": "last 30 days",
         "items": [
-          { "value": "2.1M", "label": "Views in the last 30 days" },
+          { "value": "2.7M", "label": "Views in the last 30 days" },
           { "value": "823K", "label": "Accounts reached in the last 30 days" },
-          { "value": "85K", "label": "Followers" }
+          { "value": "89.5K", "label": "Followers" }
         ]
       }
     },
@@ -382,32 +382,32 @@
         "handleUrl": "https://www.instagram.com/sakhamarwan/"
       },
       "stats": {
-        "asOf": "2026-12-09",
-        "followers": 86262,
+        "asOf": "2026-12-13",
+        "followers": 89542,
         "items": [
-          { "key": "views", "value": 2162155 },
+          { "key": "views", "value": 2675557 },
           { "key": "storiesViews", "value": 83825 },
-          { "key": "reelsInteractions", "value": 153233 },
-          { "key": "profileVisits", "value": 30236 }
+          { "key": "reelsInteractions", "value": 186457 },
+          { "key": "profileVisits", "value": 36322 }
         ]
       },
       "audience": {
         "gender": [
-          { "label": "Men", "value": 70.8 },
-          { "label": "Women", "value": 29.2 }
+          { "label": "Men", "value": 71.1 },
+          { "label": "Women", "value": 28.9 }
         ],
         "age": [
           { "label": "18–24", "value": 10.5 },
-          { "label": "25–34", "value": 36.2 },
-          { "label": "35–44", "value": 30.7 },
+          { "label": "25–34", "value": 36.1 },
+          { "label": "35–44", "value": 30.9 },
           { "label": "45–54", "value": 15.0 },
-          { "label": "55–64", "value": 5.1 }
+          { "label": "55–64", "value": 5 }
         ],
         "countries": [
-          { "label": "Jordan", "value": 28.1 },
-          { "label": "Saudi Arabia", "value": 15.6 },
-          { "label": "UAE", "value": 9.3 },
-          { "label": "Egypt", "value": 4.3 },
+          { "label": "Jordan", "value": 27.6 },
+          { "label": "Saudi Arabia", "value": 15.4 },
+          { "label": "UAE", "value": 9.5 },
+          { "label": "Egypt", "value": 4.4 },
           { "label": "Palestine", "value": 3.8 }
         ],
         "languages": [
@@ -420,9 +420,8 @@
           "row": "Pitch 3al Mashi episodes",
           "href": "https://www.instagram.com/reel/DfMyUKvRlTu/",
           "title": "Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory",
-          "sub": "Emirati founder",
-          "views": 72489,
-          "viewsLabel": "72K",
+          "views": 73317,
+          "viewsLabel": "73K",
           "image": "/rates/examples/ex-4.jpg",
           "alt": "Pitch 3al Mashi episode 32: Marwan in the back seat of a car with Sultan Bin Falah, founder of FundingFactory"
         },
@@ -430,7 +429,7 @@
           "row": "Pitch 3al Mashi episodes",
           "href": "https://www.instagram.com/reel/DemTQgjMspR/",
           "title": "Pitch 3al Mashi · Ep. 29 · Rashed Alneyadi, Soga Farms",
-          "sub": "Emirati founder, Al Ain",
+          "sub": "Al Ain",
           "views": 119875,
           "viewsLabel": "120K",
           "image": "/rates/examples/ex-5.jpg",
