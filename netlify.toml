@@ -181,6 +181,14 @@
   status = 200
   force = true
 
+# The show page is a real file. Force the bare path so
+# /pitch-3al-mashi/e1 returns 200, same as /pitch-3al-mashi/e1/.
+[[redirects]]
+  from = "/pitch-3al-mashi/e1"
+  to = "/pitch-3al-mashi/e1/index.html"
+  status = 200
+  force = true
+
 # The rate-card source is not part of the site. /rates and /rates/* stay
 # noindex, including every private per-brand page.
 [[redirects]]
@@ -277,5 +285,22 @@
 
 [[headers]]
   for = "/grok-private/next/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# The show page is unlisted. noindex covers the bare path, the slash
+# path, and every file under it.
+[[headers]]
+  for = "/pitch-3al-mashi/e1"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/pitch-3al-mashi/e1/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/pitch-3al-mashi/e1/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
