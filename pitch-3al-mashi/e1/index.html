@@ -87,7 +87,7 @@ html[lang="en"] .hero h1{letter-spacing:-.035em;font-weight:800}
 .asks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;max-width:36em}
 .asks li{display:grid;grid-template-columns:22px 1.4em minmax(0,1fr);align-items:center;column-gap:8px;min-height:32px;min-width:0}
 .asks .glyph{width:22px;height:22px}
-.asks .qnum{font-family:"Inter",sans-serif;font-weight:700;font-size:15px;line-height:1;color:var(--amber-ink);text-align:center;font-variant-numeric:tabular-nums}
+.asks .qnum{font-family:"Inter",sans-serif;font-weight:800;font-size:15px;line-height:1;color:var(--amber-ink);text-align:center;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .asks .qlabel{min-width:0;font-weight:600;line-height:1.35}
 .phone{position:relative;justify-self:center;width:min(300px,100%);aspect-ratio:9/16;border-radius:34px;background:#0D0D0D;padding:8px;box-shadow:0 0 0 1px var(--rule)}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:27px;background:#1a1a1a}
@@ -102,9 +102,9 @@ html[lang="en"] h2{letter-spacing:-.02em}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:14px 14px 12px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .stat .glyph{width:22px;height:22px;margin-bottom:10px}
-.figure{margin:2px 0 0;font-family:"Inter",sans-serif;font-weight:600;font-size:clamp(20px,5.2vw,34px);letter-spacing:0;line-height:1.15;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
+.figure{margin:2px 0 0;font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(20px,5.2vw,34px);letter-spacing:0;line-height:1.15;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
 .note{margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.35}
-.src{margin:4px 0 0;color:var(--muted);font-family:"Inter",sans-serif;font-size:12.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.src{margin:4px 0 0;color:var(--muted);font-family:"Inter",sans-serif;font-weight:700;font-size:12.5px;line-height:1.3;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .places-line{margin:6px 0 0;color:var(--ink2);font-size:13px;line-height:1.45}
 
 .who-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 22px}
@@ -113,26 +113,32 @@ html[lang="en"] h2{letter-spacing:-.02em}
 .who-item .glyph{width:22px;height:22px;color:var(--amber-ink)}
 .who-item p{margin:0;font-weight:600;font-size:16.5px;line-height:1.35}
 
-.metrics{display:grid;grid-template-columns:1fr;gap:10px;margin-top:0}
-.metrics .stat.chart{padding-bottom:10px}
-.kicker{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.3}
-.crow{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;font-size:13.5px;width:100%}
-.cname{min-width:0}
-.track{height:6px;background:var(--amber-soft);border-radius:999px;overflow:hidden}
-.track i{display:block;height:100%;width:var(--w);background:var(--amber);border-radius:999px}
-.pct{font-family:"Inter",sans-serif;font-weight:600;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink2)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 a.stat{text-decoration:none}
 a.stat:hover .note{color:var(--amber-ink)}
-.quiet{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.5;display:flex;flex-wrap:wrap;gap:4px 16px}
-.quiet b{font-weight:600;color:var(--ink2);font-family:"Inter",sans-serif;font-variant-numeric:tabular-nums}
+.quiet{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.6;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;max-width:36em}
+.quiet > span{white-space:nowrap}
+.quiet bdi{font-family:"Inter",sans-serif;font-weight:700;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;color:var(--ink2);unicode-bidi:isolate}
 
-.reel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-items:stretch}
-.reel{display:flex;flex-direction:column;min-width:0;height:100%;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
-.reel img{width:100%;aspect-ratio:9/16;object-fit:cover;background:#1a1a1a}
-.reel-copy{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;min-height:108px}
-.reel-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:0;font-weight:700;font-size:14px;line-height:1.4}
-.reel-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0;color:var(--muted);font-size:13px;line-height:1.4}
-.reel:hover .reel-title{color:var(--amber-ink)}
+.ep-col{max-width:880px}
+.ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.ep{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--rule);color:inherit}
+.ep-shot{display:block;line-height:0;text-decoration:none}
+.ep-shot img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;display:block;background:#1a1a1a}
+.ep-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:14px 16px 16px;min-width:0}
+.ep-meta{margin:0;font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+html[lang="ar"] .ep-meta{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;letter-spacing:0;text-transform:none;font-weight:500}
+.ep-name{margin:8px 0 0;font-family:"Inter",sans-serif;font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.ep-by{margin:4px 0 0;font-style:italic;color:var(--ink2);font-size:16px;line-height:1.35}
+.ep-desc{margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.35;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.ep-stats.solo{grid-template-columns:1fr}
+.ep-stats .k{display:block;font-family:"Inter",sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+html[lang="ar"] .ep-stats .k{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;letter-spacing:0;text-transform:none;font-size:11px}
+.ep-stats .v{display:block;margin-top:2px;font-family:"Inter",sans-serif;font-weight:700;font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:0}
+.ep-go{margin-top:auto;padding-top:12px;color:var(--amber);font-family:"Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+html[lang="ar"] .ep-go{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;letter-spacing:0;text-transform:none;font-size:14px}
+.ep-go:hover{color:var(--amber-ink)}
 .more{margin:28px 0 0}
 
 .criteria{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
@@ -168,16 +174,19 @@ a.stat:hover .note{color:var(--amber-ink)}
 footer{border-top:1px solid var(--rule);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 
+@media (max-width:820px){
+  .ep-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .ep-grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+}
 @media (min-width:800px){
   .who-grid{grid-template-columns:1fr 1fr;gap:12px}
-  .metrics{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.9fr);align-items:stretch}
   .place-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .reel-title{-webkit-line-clamp:3}
-  .reel-copy{min-height:96px}
 }
 @media (min-width:900px){
   .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .reel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
 }
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:36px}
@@ -282,7 +291,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <article class="stat">
           <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-1.4A3.6 3.6 0 0 0 12.4 16H8"/><circle cx="10" cy="8" r="3"/><path d="M19 8v6M16 11h6"/></svg></span>
           <p class="figure" dir="ltr">30+</p>
-          <p class="note"><span class="ar">تواصل مع مستثمرين</span><span class="en">Investor connections made</span></p>
+          <p class="note"><span class="ar">علاقات أُقيمت مع مستثمرين</span><span class="en">Investor connections made</span></p>
         </article>
         <article class="stat">
           <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span>
@@ -322,14 +331,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
           <p class="note"><span class="ar">مشاهدات خلال آخر 3 أشهر</span><span class="en">views in the last 3 months</span></p>
           <p class="src" dir="ltr">6,245,544 · Instagram</p>
         </article>
-        <article class="stat chart">
-          <p class="kicker"><span class="ar">أكثر الدول</span><span class="en">Top countries</span></p>
-          <div class="crow"><span class="cname"><span class="ar">الأردن</span><span class="en">Jordan</span></span><span class="track" style="--w:27.4%"><i></i></span><bdi class="pct" dir="ltr">27.4%</bdi></div>
-          <div class="crow"><span class="cname"><span class="ar">السعودية</span><span class="en">Saudi Arabia</span></span><span class="track" style="--w:15.3%"><i></i></span><bdi class="pct" dir="ltr">15.3%</bdi></div>
-          <div class="crow"><span class="cname"><span class="ar">الإمارات</span><span class="en">UAE</span></span><span class="track" style="--w:9.5%"><i></i></span><bdi class="pct" dir="ltr">9.5%</bdi></div>
-          <div class="crow"><span class="cname"><span class="ar">مصر</span><span class="en">Egypt</span></span><span class="track" style="--w:4.4%"><i></i></span><bdi class="pct" dir="ltr">4.4%</bdi></div>
-          <div class="crow"><span class="cname"><span class="ar">فلسطين</span><span class="en">Palestine</span></span><span class="track" style="--w:3.9%"><i></i></span><bdi class="pct" dir="ltr">3.9%</bdi></div>
-        </article>
         <a class="stat" href="https://www.instagram.com/sakhamarwan/" target="_blank" rel="noopener">
           <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg></span>
           <p class="figure" dir="ltr">89.9K</p>
@@ -338,59 +339,101 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         </a>
       </div>
       <p class="quiet">
-        <span><b dir="ltr">71%</b> <span class="ar">رجال</span><span class="en">men</span></span>
-        <span><b dir="ltr">29%</b> <span class="ar">نساء</span><span class="en">women</span></span>
-        <span><b dir="ltr">25–34</b> <b dir="ltr">36.0%</b></span>
-        <span><b dir="ltr">35–44</b> <b dir="ltr">30.8%</b></span>
+        <span><bdi dir="ltr">71%</bdi> <span class="ar">رجال</span><span class="en">men</span></span>
+        <span><bdi dir="ltr">29%</bdi> <span class="ar">نساء</span><span class="en">women</span></span>
+        <span><bdi dir="ltr">25–34 · 36.0%</bdi></span>
+        <span><bdi dir="ltr">35–44 · 30.8%</bdi></span>
       </p>
     </div>
   </section>
 
   <section id="episodes">
-    <div class="wrap">
+    <div class="wrap ep-col">
       <h2><span class="ar">الحلقات</span><span class="en">Episodes</span></h2>
       <p class="sub"><span class="ar">ست حلقات. كل وحدة عرض على الماشي.</span><span class="en">Six episodes. Each one is a pitch on the move.</span></p>
-      <div class="reel-grid">
-        <a class="reel" href="https://www.instagram.com/reel/DfMyUKvRlTu/" target="_blank" rel="noopener">
-          <img src="/rates/examples/ex-4.jpg" width="640" height="1136" alt="Pitch 3al Mashi episode 32: Marwan with Sultan Bin Falah, founder of FundingFactory" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 32 · Sultan Bin Falah, FundingFactory</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">32</bdi> · سلطان بن فلاح، <bdi dir="ltr">FundingFactory</bdi></span></span>
-          </span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DemTQgjMspR/" target="_blank" rel="noopener">
-          <img src="/rates/examples/ex-5.jpg" width="640" height="1136" alt="Pitch 3al Mashi episode 29: Marwan with Rashed Alneyadi of Soga Farms" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 29 · Rashed Alneyadi, Soga Farms</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">29</bdi> · راشد النيادي، <bdi dir="ltr">Soga Farms</bdi></span></span>
-          </span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DbffmFfsPBu/" target="_blank" rel="noopener">
-          <img src="/rates/examples/ex-6.jpg" width="640" height="1138" alt="Pitch 3al Mashi episode 15: Marwan with Bana Idris, founder of B Bronze" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 15 · Bana Idris, B Bronze</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">15</bdi> · بانا إدريس، <bdi dir="ltr">B Bronze</bdi></span></span>
-            <span class="reel-sub"><span class="en">Founder who won on Shark Tank Dubai</span><span class="ar">مؤسِّسة فازت في <bdi dir="ltr">Shark Tank Dubai</bdi></span></span>
-          </span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DfHPKg0I8lG/" target="_blank" rel="noopener">
-          <img src="/pitch-3al-mashi/img/ep31.webp" width="640" height="1136" alt="Pitch 3al Mashi episode 31: Marwan walking through London with Abed Kasaji of Clarity" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 31 · Abed Kasaji, Clarity</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">31</bdi> · عابد قساجي، <bdi dir="ltr">Clarity</bdi></span></span>
-            <span class="reel-sub"><span class="en">Walking pitch in London</span><span class="ar">عرض بالمشي في لندن</span></span>
-          </span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/DadOzaGMpS_/" target="_blank" rel="noopener">
-          <img src="/pitch-3al-mashi/img/ep9.webp" width="640" height="1138" alt="Pitch 3al Mashi episode 9: Marwan with Wadie Hawi of Spice" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 9 · Wadie Hawi, Spice</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">9</bdi> · وديع حاوي، <bdi dir="ltr">Spice</bdi></span></span>
-            <span class="reel-sub"><span class="en">Most watched episode</span><span class="ar">الحلقة الأكثر مشاهدة</span></span>
-          </span>
-        </a>
-        <a class="reel" href="https://www.instagram.com/reel/Da8GJ9YssU9/" target="_blank" rel="noopener">
-          <img src="/pitch-3al-mashi/img/ep12.webp" width="640" height="1138" alt="Pitch 3al Mashi episode 12: Marwan with Yasmin Khashman of YourPass" decoding="async">
-          <span class="reel-copy">
-            <span class="reel-title"><span class="en">Pitch 3al Mashi · Ep. 12 · Yasmin Khashman, YourPass</span><span class="ar"><bdi dir="ltr">Pitch 3al Mashi</bdi> · الحلقة <bdi dir="ltr">12</bdi> · ياسمين خشمان، <bdi dir="ltr">YourPass</bdi></span></span>
-            <span class="reel-sub"><span class="en">Female founder</span><span class="ar">مؤسِّسة</span></span>
-          </span>
-        </a>
+      <div class="ep-grid">
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/DfMyUKvRlTu/" target="_blank" rel="noopener"><img src="/rates/examples/ex-4.jpg" width="640" height="1136" alt="Pitch على الماشي episode 32: Marwan with Sultan Bin Falah, founder of FundingFactory" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">UAE · Episode 32</span><span class="ar">الإمارات · الحلقة <bdi dir="ltr">32</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">FundingFactory</bdi></h3>
+            <p class="ep-by"><span class="en">— Sultan Bin Falah</span><span class="ar">— سلطان بن فلاح</span></p>
+            <p class="ep-desc"><span class="en">AI fundraising platform.</span><span class="ar">منصة لجمع التمويل.</span></p>
+            <div class="ep-stats">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">73,465</span></div>
+              <div><span class="k"><span class="en">Likes</span><span class="ar">إعجابات</span></span><span class="v" dir="ltr">1,165</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/DfMyUKvRlTu/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/DemTQgjMspR/" target="_blank" rel="noopener"><img src="/rates/examples/ex-5.jpg" width="640" height="1136" alt="Pitch على الماشي episode 29: Marwan with Rashed Alneyadi of Sougha Farms" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">UAE · Episode 29</span><span class="ar">الإمارات · الحلقة <bdi dir="ltr">29</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">Sougha Farms</bdi></h3>
+            <p class="ep-by"><span class="en">— Rashed Alneyadi</span><span class="ar">— راشد النيادي</span></p>
+            <div class="ep-stats">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">120,445</span></div>
+              <div><span class="k"><span class="en">Likes</span><span class="ar">إعجابات</span></span><span class="v" dir="ltr">1,781</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/DemTQgjMspR/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/DbffmFfsPBu/" target="_blank" rel="noopener"><img src="/rates/examples/ex-6.jpg" width="640" height="1138" alt="Pitch على الماشي episode 15: Marwan with Bana Idris, founder of B Bronze" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">Dubai · Episode 15</span><span class="ar">دبي · الحلقة <bdi dir="ltr">15</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">B Bronze</bdi></h3>
+            <p class="ep-by"><span class="en">— Bana Idris</span><span class="ar">— بانا إدريس</span></p>
+            <p class="ep-desc"><span class="en">Won on Shark Tank Dubai.</span><span class="ar">فازت في <bdi dir="ltr">Shark Tank Dubai</bdi>.</span></p>
+            <div class="ep-stats">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">37,760</span></div>
+              <div><span class="k"><span class="en">Likes</span><span class="ar">إعجابات</span></span><span class="v" dir="ltr">384</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/DbffmFfsPBu/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/DfHPKg0I8lG/" target="_blank" rel="noopener"><img src="/pitch-3al-mashi/img/ep31.webp" width="640" height="1136" alt="Pitch على الماشي episode 31: Marwan walking through London with Abed Kasaji of Clarity" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">London · Episode 31</span><span class="ar">لندن · الحلقة <bdi dir="ltr">31</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">Clarity</bdi></h3>
+            <p class="ep-by"><span class="en">— Abed Kasaji</span><span class="ar">— عابد قساجي</span></p>
+            <p class="ep-desc"><span class="en">Walking pitch in London.</span><span class="ar">عرض أثناء المشي في لندن.</span></p>
+            <div class="ep-stats solo">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">98,660</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/DfHPKg0I8lG/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/DadOzaGMpS_/" target="_blank" rel="noopener"><img src="/pitch-3al-mashi/img/ep9.webp" width="640" height="1138" alt="Pitch على الماشي episode 9: Marwan with Wadie Hawi of Spice" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">Saudi Arabia · Episode 9</span><span class="ar">السعودية · الحلقة <bdi dir="ltr">9</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">Spice</bdi></h3>
+            <p class="ep-by"><span class="en">— Wadie Hawi</span><span class="ar">— وديع حاوي</span></p>
+            <p class="ep-desc"><span class="en">Most watched episode.</span><span class="ar">الحلقة الأكثر مشاهدة.</span></p>
+            <div class="ep-stats">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">507,736</span></div>
+              <div><span class="k"><span class="en">Likes</span><span class="ar">إعجابات</span></span><span class="v" dir="ltr">7,186</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/DadOzaGMpS_/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
+        <article class="ep">
+          <a class="ep-shot" href="https://www.instagram.com/reel/Da8GJ9YssU9/" target="_blank" rel="noopener"><img src="/pitch-3al-mashi/img/ep12.webp" width="640" height="1138" alt="Pitch على الماشي episode 12: Marwan with Yasmin Khashman of YourPass" decoding="async"></a>
+          <div class="ep-body">
+            <p class="ep-meta"><span class="en">Episode 12</span><span class="ar">الحلقة <bdi dir="ltr">12</bdi></span></p>
+            <h3 class="ep-name"><bdi dir="ltr">YourPass</bdi></h3>
+            <p class="ep-by"><span class="en">— Yasmin Khashman</span><span class="ar">— ياسمين خشمان</span></p>
+            <p class="ep-desc"><span class="en">Female founder.</span><span class="ar">مؤسِّسة.</span></p>
+            <div class="ep-stats">
+              <div><span class="k"><span class="en">Views</span><span class="ar">مشاهدات</span></span><span class="v" dir="ltr">149,281</span></div>
+              <div><span class="k"><span class="en">Likes</span><span class="ar">إعجابات</span></span><span class="v" dir="ltr">1,862</span></div>
+            </div>
+            <a class="ep-go" href="https://www.instagram.com/reel/Da8GJ9YssU9/" target="_blank" rel="noopener"><span class="en">Watch on Instagram →</span><span class="ar">شاهد على إنستغرام ←</span></a>
+          </div>
+        </article>
       </div>
       <p class="more"><a class="btn" href="/pef-startups/"><span class="ar">شوف كل الشركات الناشئة المعروضة</span><span class="en">See all startups featured</span></a></p>
     </div>
@@ -406,14 +449,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
             <span class="tile"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6L19 8.2l-3.5 3.4.8 4.9L12 14.2 7.7 16.5l.8-4.9L5 8.2l4.8-.6L12 3z"/></svg></span></span>
             <h3><span class="ar">شركة ناشئة، مش مشروع تقليدي</span><span class="en">A startup, not a traditional business</span></h3>
           </div>
-          <p><span class="ar">منتج أو نموذج عمل مبني ليتوسّع، مش محل واحد أو خدمة تقليدية.</span><span class="en">A product or business model built to scale, beyond a single shop or a traditional service business.</span></p>
+          <p><span class="ar">منتج أو نموذج عمل مصمّم للتوسّع بما يتجاوز محلًا واحدًا أو مشروع خدمات تقليديًا.</span><span class="en">A product or business model built to scale, beyond a single shop or a traditional service business.</span></p>
         </div>
         <div class="crit">
           <div class="crit-h">
             <span class="tile"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5v-.8A4.7 4.7 0 0 1 9.7 14h4.6a4.7 4.7 0 0 1 4.7 4.7v.8"/></svg></span></span>
             <h3><span class="ar">المؤسس بنفسه، وجهاً لوجه</span><span class="en">A founder, in person</span></h3>
           </div>
-          <p><span class="ar">واحد من المؤسسين هو اللي بيعمل الـ <bdi dir="ltr">pitch</bdi>، بالعربي.</span><span class="en">One of the founders does the pitch, in Arabic.</span></p>
+          <p><span class="ar">واحد من المؤسسين هو اللي بيقدّم العرض بالعربي.</span><span class="en">One of the founders does the pitch, in Arabic.</span></p>
         </div>
         <div class="crit">
           <div class="crit-h">
@@ -425,9 +468,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <div class="crit">
           <div class="crit-h">
             <span class="tile"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span></span>
-            <h3><span class="ar">نموذج ما انعرض قبل</span><span class="en">A model we haven't featured</span></h3>
+            <h3><span class="ar">نموذج ما عرضناه قبل</span><span class="en">A model we haven't featured</span></h3>
           </div>
-          <p><span class="ar">إذا في شركة مشابهة ظهرت بحلقة سابقة، احكيلنا بالطلب شو اللي بميّزك.</span><span class="en">If a similar startup has been on the show, tell us in the form what makes yours different.</span></p>
+          <p><span class="ar">إذا في شركة مشابهة ظهرت بحلقة سابقة، احكيلنا بالطلب شو اللي بميّز شركتك.</span><span class="en">If a similar startup has been on the show, tell us in the form what makes yours different.</span></p>
         </div>
       </div>
     </div>
@@ -464,7 +507,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <h2><span class="ar">أسئلة متكررة</span><span class="en">Questions</span></h2>
       <div class="faq">
         <details>
-          <summary><span class="q"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-1.2.9-1.2 1.6V14M12 17h.01"/></svg></span><span class="ar">أنا لسا قبل الإيرادات، بقدر أقدّم؟</span><span class="en">I'm pre-revenue. Can I apply?</span></span></summary>
+          <summary><span class="q"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-1.2.9-1.2 1.6V14M12 17h.01"/></svg></span><span class="ar">شركتي لسا ما بتحقق إيرادات، بقدر أقدّم؟</span><span class="en">I'm pre-revenue. Can I apply?</span></span></summary>
           <p><span class="ar">أكيد. الأولوية للشركات اللي بتحقق إيرادات، بس الرقم القوي والقصة الواضحة بيفرقوا كثير.</span><span class="en">Yes. Startups with revenue get priority, but a strong number and a clear story still count for a lot.</span></p>
         </details>
         <details>
@@ -473,7 +516,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         </details>
         <details>
           <summary><span class="q"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-1.2.9-1.2 1.6V14M12 17h.01"/></svg></span><span class="ar">مدينتي مش من المدن المذكورة؟</span><span class="en">My city isn't one of these.</span></span></summary>
-          <p><span class="ar">التصوير بدبي وجدة وعمّان ولندن. العرض ممكن يكون ماشيين بالمدينة، المؤسس مع مروان. إذا بمدينة ثانية، اذكرها بالنموذج ومنشوف إذا منقدر نصور هناك.</span><span class="en">We shoot in Dubai, Jeddah, Amman and London. The pitch can be a walk through the city, the founder with Marwan. In another city, mention it in the form and we'll see if a shoot there works.</span></p>
+          <p><span class="ar">التصوير بدبي وجدة وعمّان ولندن. ممكن يقدّم المؤسس العرض وهو ماشي مع مروان بالمدينة. إذا بمدينة ثانية، اذكرها بالنموذج ومنشوف إذا منقدر نصور هناك.</span><span class="en">We shoot in Dubai, Jeddah, Amman and London. The pitch can be a walk through the city, the founder with Marwan. In another city, mention it in the form and we'll see if a shoot there works.</span></p>
         </details>
         <details>
           <summary><span class="q"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-1.2.9-1.2 1.6V14M12 17h.01"/></svg></span><span class="ar">إمتى بيوصلني رد؟</span><span class="en">When will I hear back?</span></span></summary>
@@ -488,7 +531,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <h2><span class="ar">جاهز تعرض مشروعك؟</span><span class="en">Ready to pitch?</span></h2>
       <div class="cta-row">
         <a class="btn apply" href="#"><span class="ar">قدّم طلبك</span><span class="en">Apply to pitch</span></a>
-        <a class="btn ghost" href="mailto:marwandoesai@gmail.com?subject=Pitch%203al%20Mashi%20partnership"><span class="ar">شارك مع البرنامج</span><span class="en">Partner with the show</span></a>
+        <a class="btn ghost" href="mailto:marwandoesai@gmail.com?subject=Pitch%203al%20Mashi%20partnership"><span class="ar">كن شريكًا للبرنامج</span><span class="en">Partner with the show</span></a>
       </div>
     </div>
   </section>
