@@ -610,7 +610,8 @@ function renderMediaKit() {
   const podcast = (config.featured || []).find((item) => item.label === "Podcast host");
   if (!podcast) throw new Error("Media kit needs the podcast item from the Featured row");
 
-  const highWater = config.pages.find((page) => page.slug === "a8");
+  // The media kit keeps its own saved snapshot, so updating the a8 card does not change /rates/about.
+  const highWater = config.mediaKitSource || config.pages.find((page) => page.slug === "a8");
   if (!highWater?.staticStats?.items?.length || !highWater.audience) {
     throw new Error("Media kit metrics and audience come from the a8 card");
   }
@@ -1094,6 +1095,31 @@ ${script}
 `;
 }
 
+// a8 only: every number uses Inter 700, upright, tabular figures (approved page standard, 14 Dec 2026).
+function a8NumberFont(html) {
+  const style = `<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/rates/fonts/inter-700.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/rates/fonts/inter-800.woff2") format("woff2")}
+.price-main,.figure,.n{font-family:"Inter",sans-serif!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1,"lnum" 1}
+.n{letter-spacing:0}
+</style>
+`;
+  const parts = html.split(/(<[^>]+>)/);
+  let inSkip = 0;
+  const out = parts.map((part) => {
+    if (part.startsWith("<")) {
+      if (/^<(script|style)\b/i.test(part)) inSkip++;
+      else if (/^<\/(script|style)>/i.test(part)) inSkip = Math.max(0, inSkip - 1);
+      return part;
+    }
+    if (inSkip || !/\d/.test(part)) return part;
+    return part.replace(/(?<![\p{L}\d])\+?\d[\d,]*(?:[.\u2013-]\d+)*[%KMBW]?(?![\p{L}\d])/gu, (m) => `<span class="n">${m}</span>`);
+  });
+  const result = out.join("");
+  const link = '<link rel="stylesheet" href="/rates/card.css">\n';
+  return result.replace(link, link + style);
+}
+
 const slugs = new Set();
 for (const page of config.pages) {
   if (page.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)) {
@@ -1103,7 +1129,8 @@ for (const page of config.pages) {
   slugs.add(page.slug);
   const dir = page.slug ? path.join(root, page.slug) : root;
   fs.mkdirSync(dir, { recursive: true });
-  const html = page.layout === "showcase" ? renderShowcase(page) : render(page);
+  let html = page.layout === "showcase" ? renderShowcase(page) : render(page);
+  if (page.slug === "a8") html = a8NumberFont(html);
   fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log("wrote", page.slug ? `/rates/${page.slug}` : "/rates");
 }

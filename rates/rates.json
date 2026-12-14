@@ -351,23 +351,23 @@
       "currency": "AED",
       "storiesIncluded": true,
       "metricsImage": "",
-      "audience": "Founders, entrepreneurs, business owners, freelancers and ambitious young professionals. About 69% are aged 25–44. Top countries are Jordan 28.5%, Saudi Arabia 15.8% and the UAE 9.4%.",
+      "audience": "Founders, entrepreneurs, business owners, freelancers and ambitious young professionals. About 67% are aged 25–44. Top countries are Jordan 27.7%, Saudi Arabia 15.5% and the UAE 9.6%.",
       "productFit": "Marwan uses a 165W laptop power bank every day for work while travelling between Amman, Jeddah and Dubai; a natural fit for travel-friendly tech that keeps professionals charged on the move.",
       "items": [
         {
           "title": "Instagram reel + story",
           "detail": "Instagram",
           "description": "One Instagram reel and a story.",
-          "price": 7000,
+          "price": 12000,
           "channels": "Instagram"
         }
       ],
       "staticStats": {
         "range": "last 30 days",
         "items": [
-          { "value": "2.7M", "label": "Views in the last 30 days" },
-          { "value": "823K", "label": "Accounts reached in the last 30 days" },
-          { "value": "89.5K", "label": "Followers" }
+          { "value": "2.6M", "label": "Views in the last 30 days" },
+          { "value": "1.1M", "label": "Accounts reached in the last 30 days" },
+          { "value": "89,962", "label": "Followers" }
         ]
       }
     },
@@ -483,5 +483,25 @@
         }
       ]
     }
-  ]
+  ],
+  "mediaKitSource": {
+    "audience": "Founders, entrepreneurs, business owners, freelancers and ambitious young professionals. About 69% are aged 25–44. Top countries are Jordan 28.5%, Saudi Arabia 15.8% and the UAE 9.4%.",
+    "staticStats": {
+      "range": "last 30 days",
+      "items": [
+        {
+          "value": "2.7M",
+          "label": "Views in the last 30 days"
+        },
+        {
+          "value": "823K",
+          "label": "Accounts reached in the last 30 days"
+        },
+        {
+          "value": "89.5K",
+          "label": "Followers"
+        }
+      ]
+    }
+  }
 }
