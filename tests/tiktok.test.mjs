@@ -139,8 +139,8 @@ vm.runInContext(
   context
 );
 const sorted = context.sortVideos(data.videos.filter((video) => video && video.slug && video.title));
-assert.equal(sorted[0].slug, "invest-or-not-8");
-assert.equal(sorted[1].slug, "dubai-rent-three-things");
+assert.equal(sorted[0].slug, "chatgpt-voice-computer-tool");
+assert.equal(sorted[1].slug, "chatgpt-latest-update-computer-control");
 assert.ok(context.postedTime(sorted[0]) >= context.postedTime(sorted[1]));
 assert.equal(context.videoHref("invest-or-not-5"), "/bio/invest-or-not-5");
 assert.equal(context.videoHref("a b"), "/bio/a%20b");

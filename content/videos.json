@@ -10,6 +10,38 @@
   },
   "videos": [
     {
+      "slug": "chatgpt-voice-computer-tool",
+      "title": "شو رايكم بهاي الاداة؟ 🤔",
+      "titleEn": "What do you think of this tool? 🤔",
+      "thumbnail": "/links/thumbs/chatgpt-voice-computer-tool.jpg",
+      "date": "2026-12-15",
+      "postedAt": "2026-12-15T19:23:29+04:00",
+      "tags": [
+        "AI tools",
+        "ChatGPT",
+        "Productivity"
+      ],
+      "description": "نسخة أقصر من تجربة آخر تحديث في ChatGPT اللي بيتحكم بالكمبيوتر بالصوت: بيفتح تاب المبيعات التجريبي، وبينقل البيانات لـ Claude Code على الشاشة الثانية عشان يبني داشبورد تفاعلي، وبيشغّل بلاي ليست الصبح على Spotify.",
+      "descriptionEn": "A shorter cut of the latest ChatGPT update that controls the computer by voice: it opens the demo sales tab, moves the data to Claude Code on the second screen to build an interactive dashboard, and plays the morning playlist on Spotify.",
+      "videoUrl": "https://www.instagram.com/reel/Dg-Vy3ftLVs/"
+    },
+    {
+      "slug": "chatgpt-latest-update-computer-control",
+      "title": "ايش رايكم بآخر تحديث 😮",
+      "titleEn": "What do you think of the latest update? 😮",
+      "thumbnail": "/links/thumbs/chatgpt-latest-update-computer-control.jpg",
+      "date": "2026-12-15",
+      "postedAt": "2026-12-15T19:02:29+04:00",
+      "tags": [
+        "AI tools",
+        "ChatGPT",
+        "Productivity"
+      ],
+      "description": "تجربة آخر تحديث في ChatGPT اللي بيتحكم بالكمبيوتر بالصوت: بيشوف درجة حرارة دبي بكرة في تاب جوجل، وبيفتح تاب المبيعات التجريبي، وبينقل البيانات لـ Claude Code على الشاشة الثانية عشان يبني داشبورد تفاعلي، وبيشغّل بلاي ليست الصبح على Spotify.",
+      "descriptionEn": "A demo of the latest ChatGPT update that controls the computer by voice: it checks tomorrow's temperature in Dubai in a Google tab, opens the demo sales tab, moves the data to Claude Code on the second screen to build an interactive dashboard, and plays the morning playlist on Spotify.",
+      "videoUrl": "https://www.instagram.com/reel/Dg-TUEptN9d/"
+    },
+    {
       "slug": "invest-or-not-8",
       "title": "بتستثمر ولا ما بتستثمر؟ مع حمدي أبو زهرة",
       "titleEn": "Pitch 3al Mashi with Hamdi Abu Zahra (Softina)",
