@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "skydive-setup-free-alternative",
+      "title": "طريقة استخدام Skydive و البديل المجاني 🫡",
+      "titleEn": "How to use Skydive, and the free alternative 🫡",
+      "thumbnail": "/links/thumbs/skydive-setup-free-alternative.jpg",
+      "date": "2026-12-16",
+      "postedAt": "2026-12-16T18:13:40+04:00",
+      "tags": [
+        "AI tools",
+        "ChatGPT",
+        "Productivity"
+      ],
+      "description": "شرح بأقل من 60 ثانية لطريقة إعداد Skydive في تطبيق ChatGPT على الكمبيوتر: الدخول على Codex، وفتح الصلاحيات من جنب اسمك، وإعطاؤه إذن التحكم بالجهاز وتسجيل الشاشة. حالياً متاح بس على الماك ومع اشتراك ChatGPT Pro (حوالي 100 دولار بالشهر)، وفيه بديل مجاني ومفتوح المصدر للويندوز والماك رح ينشرح بالفيديو الجاي.",
+      "descriptionEn": "A setup of Skydive in the ChatGPT desktop app in under 60 seconds: open Codex, open the permissions next to your name, and allow it to control your computer and record the screen. For now it works only on Mac and needs ChatGPT Pro (about $100 a month). A free, open-source alternative for Windows and Mac will be covered in the next video.",
+      "videoUrl": "https://www.instagram.com/reel/DhAyjNERDM7/"
+    },
+    {
       "slug": "chatgpt-voice-computer-tool",
       "title": "شو رايكم بهاي الاداة؟ 🤔",
       "titleEn": "What do you think of this tool? 🤔",
