@@ -420,7 +420,7 @@ assert.deepEqual(talkingLinks, [
   "https://www.instagram.com/reel/DezQWvQssny/"
 ]);
 assert.deepEqual(tutorialLinks, [
-  "https://www.instagram.com/reel/DhAyjNERDM7/",
+  "https://www.instagram.com/reel/DhFtRzyR7Km/",
   "https://www.instagram.com/reel/DgIPod5Nx2S/"
 ]);
 assert.match(tutorialCard, /aria-label="Watch a Grok Bot tutorial"/);
