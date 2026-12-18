@@ -10,6 +10,22 @@
   },
   "videos": [
     {
+      "slug": "invest-or-not-9",
+      "title": "بتستثمر ولا ما بتستثمر؟ مع طاهر البلووي",
+      "titleEn": "Pitch 3al Mashi with Taher Alblowe (Rwaj)",
+      "thumbnail": "/links/thumbs/invest-or-not-9.jpg",
+      "date": "2026-12-17",
+      "postedAt": "2026-12-17T21:19:47+04:00",
+      "tags": [
+        "Pitch 3al Mashi",
+        "Startups",
+        "Founders"
+      ],
+      "description": "حلقة ٤٢ من Pitch على الماشي مع طاهر البلووي، مؤسس رواج.",
+      "descriptionEn": "Pitch 3al Mashi, episode 42, with Taher Alblowe (Rwaj).",
+      "videoUrl": "https://www.instagram.com/reel/DhDsikwxxVu/"
+    },
+    {
       "slug": "skydive-setup-free-alternative",
       "title": "طريقة استخدام Skydive و البديل المجاني 🫡",
       "titleEn": "How to use Skydive, and the free alternative 🫡",
