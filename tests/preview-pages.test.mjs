@@ -27,7 +27,8 @@ for (const html of [link, january, install]) {
 }
 assert.match(link, /href="\/grok-workshop\/january"/);
 assert.match(link, /href="\/freefall-install"/);
-assert.ok(link.indexOf('href="/grok-workshop/january"') < link.indexOf('href="/freefall-install"'));
+assert.ok(link.indexOf('href="/freefall-install"') < link.indexOf('href="/grok-workshop/january"'));
+assert.match(link, /src="\/links\/grok-bot-mark\.svg"/);
 assert.equal(link.includes("https://marwandoesai.com/grok-workshop/january"), false);
 assert.equal(link.includes("https://marwandoesai.com/freefall-install"), false);
 assert.equal(link.includes("workshop.marwandoesai.com"), false);

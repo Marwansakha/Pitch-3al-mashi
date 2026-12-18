@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>اختار المسار | مروان أبو سخا</title>
-<meta name="description" content="ورشة Grok Bot، أو تثبيت Freefall مع Claude.">
+<meta name="description" content="تثبيت Freefall مع Claude، أو ورشة Grok Bot.">
 <link rel="canonical" href="https://marwandoesai.com/freefall-link">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -72,6 +72,9 @@ html[lang="en"] .profile h1{letter-spacing:-.03em;font-weight:800}
 .choice{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 18px;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:16px;text-decoration:none;font-weight:500;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance;transition:transform .15s var(--ease),background .15s var(--ease),border-color .15s var(--ease)}
 .choice:hover{background:var(--amber-soft);border-color:#C9C3B8}
 .choice:active{transform:translateY(1px)}
+.choice-grok{gap:10px}
+.grok-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink)}
+.grok-icon img{width:32px;height:32px;display:block}
 
 @media (max-width:360px){
   .brand{font-size:13px}
@@ -107,8 +110,8 @@ html[lang="en"] .profile h1{letter-spacing:-.03em;font-weight:800}
   </header>
 
   <nav class="stack" aria-label="Links">
-    <a class="choice" href="/grok-workshop/january"><span class="ar">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></span><span class="en">Grok Bot workshop</span></a>
     <a class="choice" href="/freefall-install"><span class="ar">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></span><span class="en">Install Freefall with Claude</span></a>
+    <a class="choice choice-grok" href="/grok-workshop/january"><span class="grok-icon" aria-hidden="true"><img src="/links/grok-bot-mark.svg" alt="" width="32" height="32"></span><span class="ar">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></span><span class="en">Grok Bot workshop</span></a>
   </nav>
 </main>
 
