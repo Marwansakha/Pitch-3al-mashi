@@ -251,7 +251,8 @@ for (const file of [
   "rates/c7/index.html",
   "rates/a8/index.html",
   "rates/about/index.html",
-  "rates/q6/index.html"
+  "rates/q6/index.html",
+  "rates/h5/index.html"
 ]) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   assert.equal(html.split(tag).length - 1, 1, file);
