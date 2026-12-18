@@ -78,6 +78,9 @@ html[lang="en"] .profile h1{letter-spacing:-.03em;font-weight:800}
 
 .choice-freefall{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:700}
 .choice-freefall:hover{background:#2A2A2A;border-color:#2A2A2A;color:var(--on-ink)}
+.choice-freefall{gap:10px}
+.freefall-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px}
+.freefall-icon img{width:32px;height:32px;display:block}
 .grok-text{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .grok-text > .ar,.grok-text > .en{display:flex;flex-direction:column;align-items:center;gap:2px}
 .grok-headline{display:block;font-weight:700;font-size:17px;line-height:1.3}
@@ -117,7 +120,7 @@ html[lang="en"] .profile h1{letter-spacing:-.03em;font-weight:800}
   </header>
 
   <nav class="stack" aria-label="Links">
-    <a class="choice choice-freefall" href="/freefall-install"><span class="ar">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></span><span class="en">Install Freefall with Claude</span></a>
+    <a class="choice choice-freefall" href="/freefall-install"><span class="freefall-icon" aria-hidden="true"><img src="/links/freefall-mark.svg" alt="" width="32" height="32"></span><span class="ar">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></span><span class="en">Install Freefall with Claude</span></a>
     <a class="choice choice-grok" href="/grok-workshop/january"><span class="grok-icon" aria-hidden="true"><img src="/links/grok-bot-mark.svg" alt="" width="32" height="32"></span><span class="grok-text"><span class="ar"><span class="grok-headline">وفر ساعتين من يومك</span><span class="grok-sub">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></span></span><span class="en"><span class="grok-headline">Save 2 hours a day</span><span class="grok-sub">Grok Bot workshop</span></span></span></a>
   </nav>
 </main>
