@@ -33,6 +33,8 @@ assert.equal(link.includes("https://marwandoesai.com/grok-workshop/january"), fa
 assert.equal(link.includes("https://marwandoesai.com/freefall-install"), false);
 assert.equal(link.includes("workshop.marwandoesai.com"), false);
 assert.match(link, /ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot<\/bdi>/);
+assert.match(link, /وفر ساعتين من يومك/);
+assert.match(link, /class="choice choice-freefall"/);
 assert.match(link, /تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude<\/bdi>/);
 assert.match(link, /--bg:#F8F6F1/);
 assert.match(link, /src="\/links\/marwan\.jpg"/);
