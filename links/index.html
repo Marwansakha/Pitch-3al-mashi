@@ -241,6 +241,7 @@ dialog.sheet[open]::backdrop{animation:fade .24s var(--ease)}
 
 footer{border-top:1px solid var(--rule);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+footer .foot-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--ink)}
 .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--on-ink);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);z-index:40;max-width:90vw;text-align:center}
@@ -348,7 +349,10 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <a href="/"><bdi class="name-mark" dir="ltr">Pitch على الماشي 🚗</bdi></a>
-    <a href="/bio"><span class="ar">روابط الفيديوهات</span><span class="en">Video links</span></a>
+    <span class="foot-links">
+      <a href="/bio"><span class="ar">روابط الفيديوهات</span><span class="en">Video links</span></a>
+      <a href="/work-with-me"><span class="ar">اعمل معي</span><span class="en">Work with me</span></a>
+    </span>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
