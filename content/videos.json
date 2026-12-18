@@ -10,6 +10,29 @@
   },
   "videos": [
     {
+      "slug": "freefall-download",
+      "title": "كيف تنزل البديل المجاني 🫡",
+      "titleEn": "How to download the free alternative 🫡",
+      "thumbnail": "/links/thumbs/freefall-download.jpg",
+      "date": "2026-12-18",
+      "postedAt": "2026-12-18T16:03:33+04:00",
+      "tags": [
+        "AI tools",
+        "Freefall",
+        "Productivity"
+      ],
+      "description": "بعد ست ساعات بس من إطلاق ChatGPT لـ Skydive، طلع بديل مجاني ومفتوح المصدر بيشتغل على الماك والويندوز: Freefall. بالفيديو كيف تنزّله عن طريق Claude Code بالبرومبت، وبعدين تعطي Freefall الصلاحيات اللي بتلزمه وتختار النموذج اللي بدك تشبكه عليه. مش بنفس سرعة وقوة Skydive، بس ببلاش ورح يتحسن مع التحديثات الجاية.",
+      "descriptionEn": "Just six hours after ChatGPT launched Skydive, a free, open-source alternative came out that works on Mac and Windows: Freefall. The video shows how to download it through Claude Code with the prompt, then give Freefall the permissions it needs and pick the model to connect it to. It isn't as fast or powerful as Skydive, but it's free and should improve with upcoming updates.",
+      "links": [
+        {
+          "label": "طريقة تنزيل Freefall",
+          "labelEn": "How to download Freefall",
+          "url": "/freefall-link"
+        }
+      ],
+      "videoUrl": "https://www.instagram.com/reel/DhFtRzyR7Km/"
+    },
+    {
       "slug": "invest-or-not-9",
       "title": "بتستثمر ولا ما بتستثمر؟ مع طاهر البلووي",
       "titleEn": "Pitch 3al Mashi with Taher Alblowe (Rwaj)",
