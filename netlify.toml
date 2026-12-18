@@ -215,6 +215,26 @@
   status = 200
   force = true
 
+# Unlisted preview pages. Force the bare path so each returns 200,
+# same as the slash path. They stay out of the sitemap.
+[[redirects]]
+  from = "/freefall-link"
+  to = "/freefall-link/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/grok-workshop/january"
+  to = "/grok-workshop/january/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/freefall-install"
+  to = "/freefall-install/index.html"
+  status = 200
+  force = true
+
 # The rate-card source is not part of the site. /rates and /rates/* stay
 # noindex, including every private per-brand page.
 [[redirects]]
@@ -347,3 +367,50 @@
   for = "/proposals/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# The January workshop copy, the Freefall chooser, and the Freefall
+# install page are unlisted.
+[[headers]]
+  for = "/freefall-link"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/freefall-link/"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/freefall-link/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/grok-workshop/january"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/grok-workshop/january/"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/grok-workshop/january/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/freefall-install"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/freefall-install/"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/freefall-install/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

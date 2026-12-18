@@ -1,0 +1,32 @@
+{
+  "capacity": 20,
+  "time": "6:00–8:00 مساءً بتوقيت عمّان والرياض",
+  "format": "أونلاين",
+  "timezone": "7:00–9:00 مساءً بتوقيت دبي",
+  "sessions": [
+    {
+      "id": "2026-12-18",
+      "label": "18 و19 ديسمبر 2026",
+      "labelEn": "18 & 19 December 2026",
+      "capacity": 20,
+      "taken": 20,
+      "closed": true
+    },
+    {
+      "id": "2026-12-25",
+      "label": "25 و26 ديسمبر 2026",
+      "labelEn": "25 & 26 December 2026",
+      "capacity": 20,
+      "taken": 20,
+      "closed": true
+    },
+    {
+      "id": "2027-01-01",
+      "label": "1 و2 يناير 2027",
+      "labelEn": "1 & 2 January 2027",
+      "capacity": 20,
+      "taken": 6,
+      "closed": false
+    }
+  ]
+}

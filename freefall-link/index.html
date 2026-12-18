@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>اختار المسار | مروان أبو سخا</title>
+<link rel="canonical" href="https://marwandoesai.com/freefall-link">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;--line:rgba(26,26,26,.15);
+  --amber:#B8860B;--on:#F5F3EE;--ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.latin{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;height:60px;gap:16px}
+.brand{margin-inline-end:auto;text-decoration:none;font-weight:700}
+.nav-link{text-decoration:none;font-weight:500;font-size:15px}
+.nav-link:hover{color:#7A5A08}
+.chooser{min-height:calc(100vh - 160px);display:grid;align-content:center;padding:48px 0 64px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.3;font-weight:700;margin:0 0 28px;text-wrap:balance}
+.skip{position:absolute;inset-inline-start:12px;top:-48px;background:var(--ink);color:var(--on);padding:8px 14px;border-radius:999px;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.choices{display:grid;gap:12px;max-width:420px}
+.choices .btn{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;text-align:center;line-height:1.4}
+.btn:hover{background:var(--amber);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:768px){
+  .wrap{padding:0 20px}
+  .chooser{padding:32px 0 48px}
+  .choices{max-width:none}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطى للمحتوى</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">مروان أبو سخا</a>
+    <a class="nav-link" href="/bio">الروابط</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap chooser">
+    <h1>اختار المسار</h1>
+    <div class="choices">
+      <a class="btn" href="/grok-workshop/january">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></a>
+      <a class="btn" href="/freefall-install">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">مروان أبو سخا</a>
+    <a href="/bio">الروابط</a>
+  </div>
+</footer>
+<script src="/js/track.js" defer></script>
+</body>
+</html>

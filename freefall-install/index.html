@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تثبيت Freefall باستخدام Claude Code | مروان أبو سخا</title>
+<link rel="canonical" href="https://marwandoesai.com/freefall-install">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;--line:rgba(26,26,26,.15);
+  --amber:#B8860B;--on:#F5F3EE;
+  color-scheme:light;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.latin{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;height:60px;gap:16px;max-width:1080px}
+.brand{margin-inline-end:auto;text-decoration:none;font-weight:700}
+.nav-link{text-decoration:none;font-weight:500;font-size:15px}
+.nav-link:hover{color:#7A5A08}
+main{padding:40px 0 72px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.3;font-weight:700;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:700;margin:36px 0 12px}
+p{margin:0 0 14px;color:var(--ink2)}
+ol{margin:0;padding:0 1.2em 0 0;display:grid;gap:10px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--amber);color:var(--ink)}
+.prompt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 12px}
+.prompt-head h2{margin:0}
+.prompt{direction:ltr;text-align:left;font-family:"DM Sans",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;background:#1A1A1A;color:#F5F3EE;border-radius:16px;padding:16px 18px;overflow:auto;white-space:pre;margin:0}
+.copy-note{min-height:1.5em;margin:10px 0 0;font-weight:500;color:#7A5A08}
+.file-link{display:inline-block;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#7A5A08;font-weight:500}
+.links{display:grid;gap:8px;margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1080px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:768px){
+  .wrap{padding:0 20px}
+  main{padding:28px 0 56px}
+  .prompt-head .btn{width:100%}
+  .prompt{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">مروان أبو سخا</a>
+    <a class="nav-link" href="/bio">الروابط</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <h1>تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> باستخدام <bdi class="latin" lang="en" dir="ltr">Claude Code</bdi></h1>
+    <p><bdi class="latin" lang="en" dir="ltr">Freefall</bdi> أداة مجانية ومفتوحة المصدر، بتخليك تتحكم بالكمبيوتر بالصوت أو بالكتابة.</p>
+    <p>انسخ البرومبت تحت والصقه في <bdi class="latin" lang="en" dir="ltr">Claude Code</bdi>، وهو بيتولى التثبيت.</p>
+
+    <div class="prompt-head">
+      <h2>البرومبت لـ <bdi class="latin" lang="en" dir="ltr">Claude Code (Mac)</bdi></h2>
+      <button class="btn" type="button" id="copy-prompt">انسخ البرومبت</button>
+    </div>
+    <pre class="prompt" id="claude-prompt" dir="ltr" lang="en" spellcheck="false">Install Freefall, the open-source voice and screen agent, on this Mac.
+Repository: https://github.com/walidboulanouar/freefall
+Latest release: v0.3.0, https://github.com/walidboulanouar/freefall/releases/latest
+
+1. Check that this Mac is Apple silicon and runs macOS 14 or later:
+   uname -m
+   sw_vers -productVersion
+
+2. Download the official installer to a file first, and show me what it does before running it:
+   curl -fsSL https://freefall.run/install.sh -o /tmp/freefall-install.sh
+
+3. Run it:
+   sh /tmp/freefall-install.sh
+   The installer downloads Freefall-macOS.dmg from the latest GitHub release and checks it against that release's SHA256SUMS. It copies Freefall.app to /Applications, clears the quarantine flag on that app only, and opens it. It doesn't use sudo.
+   Expected SHA-256 for Freefall-macOS.dmg in v0.3.0:
+   2a86c581c55e96d7a2e3fcbcff136808734fe26e5398c5364826ddaafe6a7a97
+
+4. Confirm that /Applications/Freefall.app exists.
+
+5. After I finish the setup inside the Freefall window, check:
+   cat ~/Library/Application\ Support/Freefall/readiness.json
+   Tell me if its problems list is empty or which items are still missing.
+
+Don't grant macOS permissions yourself, and don't enter any API keys. The Screen Recording, Accessibility and Microphone permissions have to be turned on for Freefall itself, not for Terminal or Claude Code.</pre>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+
+    <h2>بعد ما يفتح <bdi class="latin" lang="en" dir="ltr">Freefall</bdi></h2>
+    <ol>
+      <li>اختار موديل وحط المفتاح تبعه، أو اختار <bdi class="latin" lang="en" dir="ltr">Demo</bdi> بدون مفتاح، أو <bdi class="latin" lang="en" dir="ltr">Local</bdi> لاستخدام <bdi class="latin" lang="en" dir="ltr">Ollama</bdi> على جهازك.</li>
+      <li>اقرأ شو بيبعت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> ولمين، وبعدين وافق.</li>
+      <li>من <bdi class="latin" lang="en" dir="ltr">System Settings</bdi>، تحت <bdi class="latin" lang="en" dir="ltr">Privacy &amp; Security</bdi>، فعّل <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> لـ <bdi class="latin" lang="en" dir="ltr">Screen &amp; System Audio Recording</bdi>، وبعدين <bdi class="latin" lang="en" dir="ltr">Accessibility</bdi>، وبعدين <bdi class="latin" lang="en" dir="ltr">Microphone</bdi>. بعد ما تسمح بـ <bdi class="latin" lang="en" dir="ltr">Screen Recording</bdi>، اختار <bdi class="latin" lang="en" dir="ltr">Quit &amp; Reopen</bdi>.</li>
+      <li>اضغط مطولاً على <bdi class="latin" lang="en" dir="ltr">⌃Space</bdi> واحكي، أو اضغط على أيقونة <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> بشريط القوائم واكتب.</li>
+    </ol>
+
+    <h2>التحميل اليدوي</h2>
+    <p><bdi class="latin" lang="en" dir="ltr">Mac</bdi> (<bdi class="latin" lang="en" dir="ltr">Apple silicon</bdi>، <bdi class="latin" lang="en" dir="ltr">macOS 14</bdi> أو أحدث):</p>
+    <p><a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-macOS.dmg">https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-macOS.dmg</a></p>
+    <p>اسحب <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> لمجلد <bdi class="latin" lang="en" dir="ltr">Applications</bdi> وافتحه مرة. التطبيق مش موقّع من <bdi class="latin" lang="en" dir="ltr">Apple</bdi>، فإذا انحظر، روح على <bdi class="latin" lang="en" dir="ltr">System Settings</bdi>، وافتح <bdi class="latin" lang="en" dir="ltr">Privacy &amp; Security</bdi>، واضغط <bdi class="latin" lang="en" dir="ltr">Open Anyway</bdi>.</p>
+    <p><bdi class="latin" lang="en" dir="ltr">Windows</bdi> (نسخة تجريبية، <bdi class="latin" lang="en" dir="ltr">64-bit</bdi>):</p>
+    <p><a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi">https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi</a></p>
+    <p>الملف مش موقّع، فممكن يطلع تحذير من <bdi class="latin" lang="en" dir="ltr">Windows SmartScreen</bdi> أول مرة.</p>
+    <div class="links">
+      <p>صفحة المشروع: <a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall">https://github.com/walidboulanouar/freefall</a></p>
+      <p>صفحة الإصدار: <a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall/releases/latest">https://github.com/walidboulanouar/freefall/releases/latest</a></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">مروان أبو سخا</a>
+    <a href="/bio">الروابط</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var view = document.getElementById("claude-prompt");
+  var button = document.getElementById("copy-prompt");
+  var note = document.getElementById("copy-note");
+  if (!view || !button || !note) return;
+  var prompt = view.textContent;
+  var label = "انسخ البرومبت";
+  function fallback() {
+    var area = document.createElement("textarea");
+    area.value = prompt;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.insetInlineStart = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (err) { done = false; }
+    document.body.removeChild(area);
+    return done;
+  }
+  function showCopied() {
+    note.textContent = "تم النسخ";
+    button.textContent = "تم النسخ";
+    window.setTimeout(function () { button.textContent = label; }, 2000);
+  }
+  function showFailed() {
+    note.textContent = "ما قدرنا ننسخ. حدّد البرومبت وانسخه.";
+  }
+  button.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(showCopied, function () {
+        if (fallback()) showCopied();
+        else showFailed();
+      });
+      return;
+    }
+    if (fallback()) showCopied();
+    else showFailed();
+  });
+})();
+</script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
