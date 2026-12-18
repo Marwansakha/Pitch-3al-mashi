@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تثبيت Freefall على Windows باستخدام Claude Code | مروان أبو سخا</title>
+<link rel="canonical" href="https://marwandoesai.com/freefall-install/windows">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;--line:rgba(26,26,26,.15);
+  --amber:#B8860B;--on:#F5F3EE;
+  color-scheme:light;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.latin{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
+.nfig,ol li::marker{font-family:"Inter","DM Sans",sans-serif!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1,"lnum" 1!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;height:60px;gap:16px;max-width:1080px}
+.brand{margin-inline-end:auto;text-decoration:none;font-weight:700}
+.nav-link{text-decoration:none;font-weight:500;font-size:15px}
+.nav-link:hover{color:#7A5A08}
+main{padding:40px 0 72px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.3;font-weight:700;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:700;margin:36px 0 12px}
+p{margin:0 0 14px;color:var(--ink2)}
+ol{margin:0;padding:0 1.6em 0 0;color:var(--ink2)}
+ol li+li{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--amber);color:var(--ink)}
+.prompt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 12px}
+.prompt-head h2{margin:0}
+.prompt{direction:ltr;text-align:left;font-family:"DM Sans",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.55;background:#1A1A1A;color:#F5F3EE;border-radius:16px;padding:16px 18px;overflow:auto;white-space:pre;margin:0}
+.copy-note{min-height:1.5em;margin:10px 0 0;font-weight:500;color:#7A5A08}
+.file-link{display:inline-block;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#7A5A08;font-weight:500}
+.links{display:grid;gap:8px;margin:8px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1080px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:768px){
+  .wrap{padding:0 20px}
+  main{padding:28px 0 56px}
+  .prompt-head .btn{width:100%}
+  .prompt{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">مروان أبو سخا</a>
+    <a class="nav-link" href="/bio">الروابط</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <h1>تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> على <bdi class="latin" lang="en" dir="ltr">Windows</bdi> باستخدام <bdi class="latin" lang="en" dir="ltr">Claude Code</bdi></h1>
+    <p><bdi class="latin" lang="en" dir="ltr">Freefall</bdi> أداة مجانية ومفتوحة المصدر، بتخليك تتحكم بالكمبيوتر بالصوت أو بالكتابة.</p>
+    <p>انسخ البرومبت تحت والصقه في <bdi class="latin" lang="en" dir="ltr">Claude Code</bdi>، وهو بيتولى التثبيت.</p>
+
+    <div class="prompt-head">
+      <h2>البرومبت لـ <bdi class="latin" lang="en" dir="ltr">Claude Code (Windows)</bdi></h2>
+      <button class="btn" type="button" id="copy-prompt">انسخ البرومبت</button>
+    </div>
+    <pre class="prompt" id="claude-prompt" dir="ltr" lang="en" spellcheck="false">Install Freefall, the open-source voice and screen agent, on this Windows PC.
+Repository: https://github.com/walidboulanouar/freefall
+Release: v0.3.0, https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0
+The Windows version is a preview.
+
+1. Check that this is 64-bit Windows:
+   $env:PROCESSOR_ARCHITECTURE
+   (Get-CimInstance Win32_OperatingSystem).Caption
+
+2. Download the official Windows installer and the release checksums into a folder:
+   $dir = Join-Path $env:USERPROFILE "Downloads\Freefall"
+   New-Item -ItemType Directory -Force -Path $dir | Out-Null
+   Invoke-WebRequest -Uri "https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi" -OutFile "$dir\Freefall-windows-x64.msi"
+   Invoke-WebRequest -Uri "https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/SHA256SUMS" -OutFile "$dir\SHA256SUMS"
+
+3. Check the installer against SHA256SUMS before installing it:
+   (Get-FileHash "$dir\Freefall-windows-x64.msi" -Algorithm SHA256).Hash
+   Select-String -Path "$dir\SHA256SUMS" -Pattern "Freefall-windows-x64.msi"
+   Expected SHA-256 for Freefall-windows-x64.msi in v0.3.0:
+   3d8e58fe9de50db96f83176f8855cac56ed002b3a0c885660820832f03c96da9
+   If the hashes don't match, stop and tell me. Don't install the file.
+
+4. Install it, and show me the installer window so I can follow its setup pages:
+   Start-Process msiexec.exe -ArgumentList '/i', "`"$dir\Freefall-windows-x64.msi`"" -Wait
+   The installer is not signed yet, so Windows SmartScreen may warn the first time. Let me decide whether to continue past that warning.
+   The installer adds a Start menu entry named Freefall, and puts freefall-brain and freefall-windows on the PATH.
+
+5. Open a new PowerShell window so the updated PATH is loaded, then confirm the commands are available:
+   Get-Command freefall-windows, freefall-brain
+
+6. Tell me whether the installation finished and whether both commands were found.
+
+Don't enter any API keys, and don't accept Freefall's consent prompt for me. On Windows, Freefall names the hosted services that get the screen and sends nothing until I agree.</pre>
+    <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+
+    <h2>بعد التثبيت على <bdi class="latin" lang="en" dir="ltr">Windows</bdi></h2>
+    <ol>
+      <li>افتح <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> من قائمة <bdi class="latin" lang="en" dir="ltr">Start</bdi>.</li>
+      <li>اختار الموديل وحط المفتاح تبعه.</li>
+      <li><bdi class="latin" lang="en" dir="ltr">Freefall</bdi> بيسمّي الخدمات اللي بتستلم صورة الشاشة. اقرأها، وما بيتم إرسال أي شي قبل ما توافق.</li>
+    </ol>
+
+    <h2>التحميل اليدوي على <bdi class="latin" lang="en" dir="ltr">Windows</bdi></h2>
+    <p><bdi class="latin" lang="en" dir="ltr">Windows</bdi> (نسخة تجريبية، <bdi class="latin" lang="en" dir="ltr"><span class="nfig">64</span>-bit</bdi>):</p>
+    <p><a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi">https://github.com/walidboulanouar/freefall/releases/download/v<span class="nfig">0.3.0</span>/Freefall-windows-x64.msi</a></p>
+    <p>نزّل الملف وشغّله واتبع صفحات التثبيت. الملف مش موقّع، فممكن يطلع تحذير من <bdi class="latin" lang="en" dir="ltr">Windows SmartScreen</bdi> أول مرة.</p>
+    <p>بعد التثبيت، بتلاقي <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> في قائمة <bdi class="latin" lang="en" dir="ltr">Start</bdi>.</p>
+    <div class="links">
+      <p>صفحة المشروع: <a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall">https://github.com/walidboulanouar/freefall</a></p>
+      <p>صفحة الإصدار: <a class="file-link latin" dir="ltr" lang="en" href="https://github.com/walidboulanouar/freefall/releases/latest">https://github.com/walidboulanouar/freefall/releases/latest</a></p>
+      <p>صفحة <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> لـ <bdi class="latin" lang="en" dir="ltr">Windows</bdi>: <a class="file-link latin" dir="ltr" lang="en" href="https://walidboulanouar.github.io/freefall/openai-skydive-alternative-windows/">https://walidboulanouar.github.io/freefall/openai-skydive-alternative-windows/</a></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">مروان أبو سخا</a>
+    <a href="/bio">الروابط</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var view = document.getElementById("claude-prompt");
+  var button = document.getElementById("copy-prompt");
+  var note = document.getElementById("copy-note");
+  if (!view || !button || !note) return;
+  var prompt = view.textContent;
+  var label = "انسخ البرومبت";
+  function fallback() {
+    var area = document.createElement("textarea");
+    area.value = prompt;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.insetInlineStart = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (err) { done = false; }
+    document.body.removeChild(area);
+    return done;
+  }
+  function showCopied() {
+    note.textContent = "تم النسخ";
+    button.textContent = "تم النسخ";
+    window.setTimeout(function () { button.textContent = label; }, 2000);
+  }
+  function showFailed() {
+    note.textContent = "ما قدرنا ننسخ. حدّد البرومبت وانسخه.";
+  }
+  button.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(showCopied, function () {
+        if (fallback()) showCopied();
+        else showFailed();
+      });
+      return;
+    }
+    if (fallback()) showCopied();
+    else showFailed();
+  });
+})();
+</script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>

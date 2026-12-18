@@ -9,6 +9,7 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const link = read("freefall-link/index.html");
 const january = read("grok-workshop/january/index.html");
 const install = read("freefall-install/index.html");
+const windows = read("freefall-install/windows/index.html");
 const original = read("grok-workshop/index.html");
 const register = read("grok-workshop/register/index.html");
 const sharedSessions = read("grok-workshop/sessions.json");
@@ -21,13 +22,23 @@ assert.equal(fs.existsSync(path.join(root, "start/index.html")), false);
 assert.equal(fs.existsSync(path.join(root, "grok-workshop/start")), false);
 assert.equal(fs.existsSync(path.join(root, "grok-workshop/start/index.html")), false);
 
-for (const html of [link, january, install]) {
+for (const html of [link, january, install, windows]) {
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<meta name="robots" content="noindex">/);
 }
 assert.match(link, /href="\/grok-workshop\/january"/);
+assert.match(link, /<button class="choice choice-freefall" type="button" id="freefall-os-btn" aria-expanded="false" aria-controls="freefall-os">/);
+assert.equal(link.includes('<a class="choice choice-freefall"'), false);
 assert.match(link, /href="\/freefall-install"/);
-assert.ok(link.indexOf('href="/freefall-install"') < link.indexOf('href="/grok-workshop/january"'));
+assert.match(link, /href="\/freefall-install\/windows"/);
+assert.match(link, /<span class="latin" lang="en" dir="ltr">Mac<\/span>/);
+assert.match(link, /<span class="latin" lang="en" dir="ltr">Windows<\/span>/);
+assert.match(link, /setAttribute\("aria-expanded", "true"\)/);
+assert.match(link, /setAttribute\("aria-expanded", "false"\)/);
+assert.match(link, /e\.key === "Escape"/);
+assert.match(link, /e\.key !== "ArrowDown" && e\.key !== "ArrowUp"/);
+assert.ok(link.indexOf('href="/freefall-install"') < link.indexOf('href="/freefall-install/windows"'));
+assert.ok(link.indexOf('href="/freefall-install/windows"') < link.indexOf('href="/grok-workshop/january"'));
 assert.match(link, /src="\/links\/grok-bot-mark\.svg"/);
 assert.equal(link.includes("https://marwandoesai.com/grok-workshop/january"), false);
 assert.equal(link.includes("https://marwandoesai.com/freefall-install"), false);
@@ -160,10 +171,68 @@ assert.match(install, /href="https:\/\/github\.com\/walidboulanouar\/freefall"/)
 assert.match(install, /href="https:\/\/github\.com\/walidboulanouar\/freefall\/releases\/latest"/);
 assert.match(install, /تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> باستخدام <bdi class="latin" lang="en" dir="ltr">Claude Code<\/bdi>/);
 
+const windowsPrompt = windows.slice(windows.indexOf('id="claude-prompt"'), windows.indexOf("</pre>"));
+const windowsPromptText = windowsPrompt.slice(windowsPrompt.indexOf(">") + 1);
+const expectedWindows = [
+  "Install Freefall, the open-source voice and screen agent, on this Windows PC.",
+  "Repository: https://github.com/walidboulanouar/freefall",
+  "Release: v0.3.0, https://github.com/walidboulanouar/freefall/releases/tag/v0.3.0",
+  "The Windows version is a preview.",
+  "",
+  "1. Check that this is 64-bit Windows:",
+  "   $env:PROCESSOR_ARCHITECTURE",
+  "   (Get-CimInstance Win32_OperatingSystem).Caption",
+  "",
+  "2. Download the official Windows installer and the release checksums into a folder:",
+  '   $dir = Join-Path $env:USERPROFILE "Downloads\\Freefall"',
+  "   New-Item -ItemType Directory -Force -Path $dir | Out-Null",
+  '   Invoke-WebRequest -Uri "https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/Freefall-windows-x64.msi" -OutFile "$dir\\Freefall-windows-x64.msi"',
+  '   Invoke-WebRequest -Uri "https://github.com/walidboulanouar/freefall/releases/download/v0.3.0/SHA256SUMS" -OutFile "$dir\\SHA256SUMS"',
+  "",
+  "3. Check the installer against SHA256SUMS before installing it:",
+  '   (Get-FileHash "$dir\\Freefall-windows-x64.msi" -Algorithm SHA256).Hash',
+  '   Select-String -Path "$dir\\SHA256SUMS" -Pattern "Freefall-windows-x64.msi"',
+  "   Expected SHA-256 for Freefall-windows-x64.msi in v0.3.0:",
+  "   3d8e58fe9de50db96f83176f8855cac56ed002b3a0c885660820832f03c96da9",
+  "   If the hashes don't match, stop and tell me. Don't install the file.",
+  "",
+  "4. Install it, and show me the installer window so I can follow its setup pages:",
+  "   Start-Process msiexec.exe -ArgumentList '/i', \"`\"$dir\\Freefall-windows-x64.msi`\"\" -Wait",
+  "   The installer is not signed yet, so Windows SmartScreen may warn the first time. Let me decide whether to continue past that warning.",
+  "   The installer adds a Start menu entry named Freefall, and puts freefall-brain and freefall-windows on the PATH.",
+  "",
+  "5. Open a new PowerShell window so the updated PATH is loaded, then confirm the commands are available:",
+  "   Get-Command freefall-windows, freefall-brain",
+  "",
+  "6. Tell me whether the installation finished and whether both commands were found.",
+  "",
+  "Don't enter any API keys, and don't accept Freefall's consent prompt for me. On Windows, Freefall names the hosted services that get the screen and sends nothing until I agree.",
+].join("\n");
+assert.equal(windowsPromptText, expectedWindows);
+assert.match(windows, /id="copy-prompt">انسخ البرومبت</);
+assert.match(windows, /writeText\(prompt\)/);
+assert.match(windows, /بعد التثبيت على <bdi class="latin" lang="en" dir="ltr">Windows<\/bdi>/);
+assert.match(windows, /افتح <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> من قائمة <bdi class="latin" lang="en" dir="ltr">Start<\/bdi>/);
+assert.match(windows, /اختار الموديل وحط المفتاح تبعه/);
+assert.match(windows, /بيسمّي الخدمات اللي بتستلم صورة الشاشة\. اقرأها، وما بيتم إرسال أي شي قبل ما توافق/);
+assert.match(windows, /التحميل اليدوي على <bdi class="latin" lang="en" dir="ltr">Windows<\/bdi>/);
+assert.match(windows, /نزّل الملف وشغّله واتبع صفحات التثبيت\. الملف مش موقّع، فممكن يطلع تحذير من <bdi class="latin" lang="en" dir="ltr">Windows SmartScreen<\/bdi> أول مرة/);
+assert.match(windows, /بعد التثبيت، بتلاقي <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> في قائمة <bdi class="latin" lang="en" dir="ltr">Start<\/bdi>/);
+assert.match(windows, /href="https:\/\/github\.com\/walidboulanouar\/freefall\/releases\/download\/v0\.3\.0\/Freefall-windows-x64\.msi"/);
+assert.match(windows, /href="https:\/\/github\.com\/walidboulanouar\/freefall"/);
+assert.match(windows, /href="https:\/\/github\.com\/walidboulanouar\/freefall\/releases\/latest"/);
+assert.match(windows, /href="https:\/\/walidboulanouar\.github\.io\/freefall\/openai-skydive-alternative-windows\/"/);
+assert.match(windows, /family=Inter:wght@700;800/);
+assert.match(windows, /\.nfig,ol li::marker\{font-family:"Inter","DM Sans",sans-serif!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:tabular-nums!important/);
+assert.equal(windows.includes("Screen Recording"), false);
+assert.equal(windows.includes("freefall.run/install.sh"), false);
+assert.equal(windows.includes("Don't grant macOS permissions"), false);
+
 for (const url of [
   "https://marwandoesai.com/freefall-link",
   "https://marwandoesai.com/grok-workshop/january",
   "https://marwandoesai.com/freefall-install",
+  "https://marwandoesai.com/freefall-install/windows",
   "freefall-link",
   "freefall-install",
 ]) {
@@ -174,8 +243,9 @@ assert.equal(sitemap.includes("grok-workshop/january"), false);
 
 assert.match(toml, /from = "\/freefall-link"\s+to = "\/freefall-link\/index\.html"\s+status = 200\s+force = true/);
 assert.match(toml, /from = "\/grok-workshop\/january"\s+to = "\/grok-workshop\/january\/index\.html"\s+status = 200\s+force = true/);
+assert.match(toml, /from = "\/freefall-install\/windows"\s+to = "\/freefall-install\/windows\/index\.html"\s+status = 200\s+force = true/);
 assert.match(toml, /from = "\/freefall-install"\s+to = "\/freefall-install\/index\.html"\s+status = 200\s+force = true/);
-for (const route of ["/freefall-link", "/freefall-link/", "/freefall-link/*", "/grok-workshop/january", "/grok-workshop/january/", "/grok-workshop/january/*", "/freefall-install", "/freefall-install/", "/freefall-install/*"]) {
+for (const route of ["/freefall-link", "/freefall-link/", "/freefall-link/*", "/grok-workshop/january", "/grok-workshop/january/", "/grok-workshop/january/*", "/freefall-install", "/freefall-install/", "/freefall-install/*", "/freefall-install/windows", "/freefall-install/windows/", "/freefall-install/windows/*"]) {
   assert.match(toml, new RegExp('for = "' + route.replace(/[/*]/g, "\\$&") + '"[\\s\\S]*?X-Robots-Tag = "noindex"'));
 }
 
