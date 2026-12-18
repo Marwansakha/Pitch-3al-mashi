@@ -25,8 +25,10 @@ for (const html of [link, january, install]) {
   assert.match(html, /<html lang="ar" dir="rtl">/);
   assert.match(html, /<meta name="robots" content="noindex">/);
 }
-assert.match(link, /href="https:\/\/marwandoesai\.com\/grok-workshop\/january"/);
-assert.match(link, /href="https:\/\/marwandoesai\.com\/freefall-install"/);
+assert.match(link, /href="\/grok-workshop\/january"/);
+assert.match(link, /href="\/freefall-install"/);
+assert.equal(link.includes("https://marwandoesai.com/grok-workshop/january"), false);
+assert.equal(link.includes("https://marwandoesai.com/freefall-install"), false);
 assert.match(link, /ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot<\/bdi>/);
 assert.match(link, /تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude<\/bdi>/);
 assert.match(link, /min-height:52px/);
@@ -51,13 +53,16 @@ assert.match(january, /<b>1 و2 يناير<\/b>/);
 
 assert.match(january, /value="2026-12-18" disabled/);
 assert.match(january, /value="2026-12-25" disabled/);
-assert.match(january, /value="2027-01-01" checked required/);
+assert.match(january, /<a class="pick-opt" href="https:\/\/buy\.stripe\.com\/9B66oH0ewePha0b8F6cEw0Y">/);
+assert.match(january, /wrap\.href = PAY/);
+assert.equal(january.includes('value="2027-01-01"'), false);
+assert.equal(january.includes("كل الحقول مطلوبة"), false);
+assert.equal(january.includes('href="#book"'), false);
+assert.equal((january.match(/required/g) || []).length, 0);
 assert.equal((january.match(/مكتمل العدد/g) || []).length >= 2, true);
 assert.match(january, /6 من 20 مقعد محجوز/);
 assert.match(january, /6 of 20 seats taken/);
-assert.match(january, /https:\/\/buy\.stripe\.com\/9B66oH0ewePha0b8F6cEw0Y/);
-assert.match(january, /prefilled_email=/);
-assert.match(january, /selectedSession\(\) !== "2027-01-01"/);
+assert.equal((january.match(/href="https:\/\/buy\.stripe\.com\/9B66oH0ewePha0b8F6cEw0Y"/g) || []).length >= 5, true);
 assert.match(january, /fetch\("\/grok-workshop\/january\/sessions\.json"\)/);
 assert.equal(january.includes("/.netlify/functions/register"), false);
 assert.equal(january.includes("/grok-workshop/sessions.json"), false);
