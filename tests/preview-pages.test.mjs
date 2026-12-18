@@ -27,12 +27,23 @@ for (const html of [link, january, install]) {
 }
 assert.match(link, /href="\/grok-workshop\/january"/);
 assert.match(link, /href="\/freefall-install"/);
+assert.ok(link.indexOf('href="/grok-workshop/january"') < link.indexOf('href="/freefall-install"'));
 assert.equal(link.includes("https://marwandoesai.com/grok-workshop/january"), false);
 assert.equal(link.includes("https://marwandoesai.com/freefall-install"), false);
+assert.equal(link.includes("workshop.marwandoesai.com"), false);
 assert.match(link, /ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot<\/bdi>/);
 assert.match(link, /تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall<\/bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude<\/bdi>/);
-assert.match(link, /min-height:52px/);
-assert.match(link, /@media \(max-width:768px\)/);
+assert.match(link, /--bg:#F8F6F1/);
+assert.match(link, /src="\/links\/marwan\.jpg"/);
+assert.match(link, /<p class="handle" dir="ltr">@sakhamarwan<\/p>/);
+assert.match(link, /فيديوهات قصيرة عن الذكاء الاصطناعي، البيزنس، وريادة الأعمال\./);
+assert.match(link, /Pitch على الماشي 🚗/);
+assert.match(link, /id="langBtn"/);
+assert.match(link, /min-height:56px/);
+assert.match(link, /border-radius:16px/);
+assert.equal(link.includes('class="grid"'), false);
+assert.equal(link.includes('class="search"'), false);
+assert.equal(link.includes("روابط الفيديوهات"), false);
 
 const head = january.slice(0, january.indexOf("</head>"));
 const heroEnd = january.indexOf('<section class="band" aria-labelledby="fit-title">');
