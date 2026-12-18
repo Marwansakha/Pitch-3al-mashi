@@ -335,12 +335,74 @@ assert.match(readme, /data-mode="highwater"/);
 assert.match(readme, /rates\/examples/);
 assert.match(fs.readFileSync(path.join(root, "rates/build.mjs"), "utf8"), /"examples"/);
 
+const h5Path = path.join(root, "rates/h5/index.html");
+const h5 = fs.readFileSync(h5Path, "utf8");
+const h5Strings = JSON.parse(fs.readFileSync(path.join(root, "rates/i18n/h5.json"), "utf8"));
+const h5Page = ratesConfig.pages.find((item) => item.slug === "h5");
+assert.equal(fs.existsSync(h5Path), true);
+assert.equal(h5Page.items[0].price, 15000);
+assert.equal(page.items[0].price, 20000);
+assert.match(h5, /<meta name="robots" content="noindex">/);
+assert.match(h5, /<link rel="canonical" href="https:\/\/marwandoesai\.com\/rates\/h5">/);
+assert.equal(sitemap.includes("/rates/h5"), false);
+assert.equal(h5.includes("/rates/q6"), false);
+assert.match(h5, /<span class="n">15,000<\/span><span class="cur">AED<\/span>/);
+assert.equal((q6.match(/20,000<span class="cur">AED<\/span>/g) || []).length, 1);
+assert.match(h5, /<h3 data-i18n="packageTitle"><span class="n">1<\/span> reel \+ <span class="n">2<\/span> stories<\/h3>/);
+assert.match(h5, /One Instagram reel and two stories, booked together\./);
+assert.match(h5, /data-mode="highwater"/);
+assert.match(h5, /src="\/rates\/h5-lang\.js"/);
+assert.match(h5, /id="h5-i18n"/);
+assert.match(h5, /font-family:"Inter",sans-serif!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:tabular-nums!important/);
+assert.match(h5, /a\[href\^="tel:"\],a\[href\^="mailto:"\]\{white-space:nowrap\}/);
+assert.equal(h5.includes('class="reel-sub"'), true);
+assert.equal(h5.includes(">Al Ain<"), false);
+assert.equal(h5.includes("العين"), false);
+assert.equal(h5Strings.en.ex5Sub, undefined);
+assert.equal(h5Strings.ar.ex5Sub, undefined);
+assert.equal(strings.en.ex5Sub, "Al Ain");
+assert.equal(strings.ar.ex5Sub, "العين");
+assert.match(h5Strings.en.brief2, /On Pitch 3al Mashi, a founder pitches their business on the move, in one ride and in Jordanian Arabic\./);
+assert.match(h5Strings.ar.brief2, /وفي Pitch 3al Mashi، يعرض المؤسس مشروعه باللهجة الأردنية، على الماشي، خلال مشوار واحد\./);
+assert.match(strings.en.brief2, /in the back seat of a car/);
+const h5Banned = [
+  "in the back seat of a car",
+  "in a car",
+  "in the car",
+  "Al Ain",
+  "في المقعد الخلفي لسيارة",
+  "داخل سيارة",
+  "داخل السيارة",
+  "العين"
+];
+for (const phrase of h5Banned) {
+  assert.equal(h5.includes(phrase), false, phrase);
+  assert.equal(JSON.stringify(h5Strings).includes(phrase), false, phrase);
+  assert.equal(JSON.stringify(h5Page).includes(phrase), false, phrase);
+}
+const h5Visible = h5
+  .replace(/<script[\s\S]*?<\/script>/g, "")
+  .replace(/<style[\s\S]*?<\/style>/g, "")
+  .replace(/https?:\/\/[^"'\s]+/g, "")
+  .replace(/\/rates\/h5/g, "");
+assert.equal(/\bh5\b/i.test(h5Visible), false, "slug leaked outside the URL");
+assert.equal(h5.match(/<title>([^<]*)<\/title>/)[1], "Marwan Abu Sakha · Rate Card");
+const h5Lang = fs.readFileSync(path.join(root, "rates/h5-lang.js"), "utf8");
+assert.match(h5Lang, /getElementById\("h5-i18n"\)/);
+assert.match(h5Lang, /return query === "ar" \? "ar" : "en"/);
+assert.match(h5Lang, /wrapNumbers/);
+assert.match(h5Lang, /window\.RatesQ6 = \{ paintNote: paintNote, paintRange: paintRange \}/);
+assert.equal(h5Lang.includes("q6-i18n"), false);
+assert.equal(h5Lang.includes("/rates/q6"), false);
+
 const unchanged = [
   "rates/index.html",
   "rates/mm/index.html",
   "rates/c7/index.html",
   "rates/a8/index.html",
-  "rates/about/index.html"
+  "rates/about/index.html",
+  "rates/q6/index.html",
+  "rates/i18n/q6.json"
 ];
 const diff = execFileSync("git", ["diff", "--stat", "--", ...unchanged], { cwd: root, encoding: "utf8" });
 assert.equal(diff, "");

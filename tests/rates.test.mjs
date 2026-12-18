@@ -173,6 +173,7 @@ for (const file of ["index.html", "links/index.html", "grok-workshop/index.html"
   assert.equal(html.includes("/rates/mm"), false, file + " links the private page");
   assert.equal(html.includes("/rates/c7"), false, file + " links the private page");
   assert.equal(html.includes("/rates/a8"), false, file + " links the private page");
+  assert.equal(html.includes("/rates/h5"), false, file + " links the private page");
   assert.equal(html.includes("/rates/about"), false, file + " links the media kit");
   assert.equal(html.includes('href="/rates"'), false, file + " links the rate card");
 }
@@ -330,7 +331,7 @@ for (const page of ratesConfig.pages) {
     assert.equal(/\b(mm|c7|a8)\b/i.test(alt), false, alt);
   }
 }
-assert.equal(new Set(featuredBlocks).size, 1, "featured section is shared");
+assert.equal(new Set(featuredBlocks.filter((_, index) => ratesConfig.pages[index].slug !== "h5")).size, 1, "featured section is shared");
 assert.match(featuredBlocks[0], /Interview/);
 assert.match(featuredBlocks[0], /Roya TV \(Caravan\)/);
 assert.match(featuredBlocks[0], /Featured on MAGNiTT/);

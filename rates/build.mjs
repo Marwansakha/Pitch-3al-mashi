@@ -821,18 +821,27 @@ function peakDateLabel(iso) {
   }).format(date);
 }
 
-function loadQ6Copy() {
-  const data = JSON.parse(fs.readFileSync(path.join(root, "i18n", "q6.json"), "utf8"));
-  if (!data.en || !data.ar) throw new Error("q6 strings need en and ar");
+function loadCopy(slug) {
+  const data = JSON.parse(fs.readFileSync(path.join(root, "i18n", slug + ".json"), "utf8"));
+  if (!data.en || !data.ar) throw new Error(slug + " strings need en and ar");
   for (const key of Object.keys(data.en)) {
-    if (!Object.prototype.hasOwnProperty.call(data.ar, key)) throw new Error("q6 Arabic missing " + key);
+    if (!Object.prototype.hasOwnProperty.call(data.ar, key)) throw new Error(slug + " Arabic missing " + key);
   }
   return data;
 }
 
-function q6Text(copy, key) {
+function featuredFromCopy(items, copy) {
+  return (items || []).map((item, index) => ({
+    ...item,
+    label: copy.en["featuredLabel" + index] || item.label,
+    source: copy.en["featuredSource" + index] || item.source,
+    alt: copy.en["featuredAlt" + index] || item.alt
+  }));
+}
+
+function copyText(copy, key) {
   const value = copy.en[key];
-  if (value == null || value === "") throw new Error("Missing q6 string " + key);
+  if (value == null || value === "") throw new Error("Missing string " + key);
   return value;
 }
 
@@ -866,16 +875,16 @@ const audienceLabelKeys = {
 };
 
 function showcaseHero(hero, portrait, copy) {
-  const paragraphs = ["brief1", "brief2", "brief3"].map((key) => `<p class="prose"${i18nAttr(key)}>${esc(q6Text(copy, key))}</p>`).join("\n          ");
+  const paragraphs = ["brief1", "brief2", "brief3"].map((key) => `<p class="prose"${i18nAttr(key)}>${esc(copyText(copy, key))}</p>`).join("\n          ");
   return `<section class="about" aria-labelledby="about-title">
       <div class="kit-intro">
         <figure class="portrait">
-          <img src="${esc(portrait.src)}" width="${portrait.width}" height="${portrait.height}" alt="${esc(q6Text(copy, "portraitAlt"))}" data-i18n-alt="portraitAlt">
-          <figcaption data-i18n="portraitCaption">${esc(q6Text(copy, "portraitCaption"))}</figcaption>
+          <img src="${esc(portrait.src)}" width="${portrait.width}" height="${portrait.height}" alt="${esc(copyText(copy, "portraitAlt"))}" data-i18n-alt="portraitAlt">
+          <figcaption data-i18n="portraitCaption">${esc(copyText(copy, "portraitCaption"))}</figcaption>
         </figure>
         <div class="kit-heading">
-          <p class="kicker" data-i18n="aboutKicker">${esc(q6Text(copy, "aboutKicker"))}</p>
-          <h2 id="about-title"><span class="headline-lead" data-i18n="headlineLead">${esc(q6Text(copy, "headlineLead"))}</span><span class="headline-rest" data-i18n="headlineRest">${esc(q6Text(copy, "headlineRest"))}</span></h2>
+          <p class="kicker" data-i18n="aboutKicker">${esc(copyText(copy, "aboutKicker"))}</p>
+          <h2 id="about-title"><span class="headline-lead" data-i18n="headlineLead">${esc(copyText(copy, "headlineLead"))}</span><span class="headline-rest" data-i18n="headlineRest">${esc(copyText(copy, "headlineRest"))}</span></h2>
           <p class="handle"><a href="${esc(hero.handleUrl)}" target="_blank" rel="noopener" data-track="Instagram">${esc(hero.handle)}</a></p>
         </div>
         <div class="kit-copy">
@@ -895,11 +904,11 @@ function showcaseStats(stats, copy) {
     const item = byKey.get(key);
     if (!item) throw new Error("Missing showcase stat " + key);
     const labelKey = "stat_" + key;
-    return statCard(exact(item.value, { metric: key, peak: item.value }), q6Text(copy, labelKey), "", false, key, labelKey);
+    return statCard(exact(item.value, { metric: key, peak: item.value }), copyText(copy, labelKey), "", false, key, labelKey);
   });
   cards.push(statCard(
     exact(stats.followers, { metric: "followers", peak: stats.followers }),
-    q6Text(copy, "stat_followers"),
+    copyText(copy, "stat_followers"),
     "",
     false,
     "followers",
@@ -907,9 +916,9 @@ function showcaseStats(stats, copy) {
   ));
   const captured = peakDateLabel(stats.asOf);
   const note = captured
-    ? `<p class="live-note" data-captured="${esc(captured)}" data-i18n="peakNote">${esc(q6Text(copy, "peakNote"))}</p>`
+    ? `<p class="live-note" data-captured="${esc(captured)}" data-i18n="peakNote">${esc(copyText(copy, "peakNote"))}</p>`
     : `<p class="live-note" hidden></p>`;
-  return `<h2 id="insights-title" class="insights-title"><span class="mark" data-i18n="statsTitle">${esc(q6Text(copy, "statsTitle"))} </span><span class="range" data-i18n="statsRange">${esc(q6Text(copy, "statsRange"))}</span></h2>
+  return `<h2 id="insights-title" class="insights-title"><span class="mark" data-i18n="statsTitle">${esc(copyText(copy, "statsTitle"))} </span><span class="range" data-i18n="statsRange">${esc(copyText(copy, "statsRange"))}</span></h2>
     ${note}
     <div class="stat-grid metrics">
         ${cards.join("\n")}
@@ -919,11 +928,11 @@ function showcaseStats(stats, copy) {
 function showcaseAudience(data, copy) {
   const men = data.gender.find((part) => part.label === "Men").value;
   const labelKey = (label) => audienceLabelKeys[label] || "";
-  const tags = [1, 2, 3, 4, 5, 6].map((n) => `<li data-i18n="who${n}">${esc(q6Text(copy, "who" + n))}</li>`).join("");
-  return `<h2 id="audience-insights-title" class="insights-title" data-i18n="audienceTitle">${esc(q6Text(copy, "audienceTitle"))}</h2>
+  const tags = [1, 2, 3, 4, 5, 6].map((n) => `<li data-i18n="who${n}">${esc(copyText(copy, "who" + n))}</li>`).join("");
+  return `<h2 id="audience-insights-title" class="insights-title" data-i18n="audienceTitle">${esc(copyText(copy, "audienceTitle"))}</h2>
     <div class="stat-grid">
       <article class="stat wide" data-live-key="gender">
-        <p class="kicker" data-i18n="kickerGender">${esc(q6Text(copy, "kickerGender"))}</p>
+        <p class="kicker" data-i18n="kickerGender">${esc(copyText(copy, "kickerGender"))}</p>
         <div class="gender-layout">
           <svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
             <circle class="donut-track" cx="60" cy="60" r="46"></circle>
@@ -935,21 +944,21 @@ function showcaseAudience(data, copy) {
         </div>
       </article>
       <article class="stat wide" data-live-key="age">
-        <p class="kicker" data-i18n="kickerAge">${esc(q6Text(copy, "kickerAge"))}</p>
+        <p class="kicker" data-i18n="kickerAge">${esc(copyText(copy, "kickerAge"))}</p>
         ${barList(data.age, "percent", "age", labelKey)}
       </article>
       <article class="stat wide" data-live-key="countries">
-        <p class="kicker" data-i18n="kickerCountries">${esc(q6Text(copy, "kickerCountries"))}</p>
+        <p class="kicker" data-i18n="kickerCountries">${esc(copyText(copy, "kickerCountries"))}</p>
         ${barList(data.countries, "percent", "countries", labelKey)}
       </article>
       <article class="stat wide" data-live-key="languages">
-        <p class="kicker" data-i18n="kickerLanguages">${esc(q6Text(copy, "kickerLanguages"))}</p>
+        <p class="kicker" data-i18n="kickerLanguages">${esc(copyText(copy, "kickerLanguages"))}</p>
         ${barList(data.languages, "percent", "languages", labelKey)}
       </article>
     </div>
     <div class="watchers">
-      <h3 id="who-title" data-i18n="whoTitle">${esc(q6Text(copy, "whoTitle"))}</h3>
-      <p class="watch-line" data-i18n="whoLine">${esc(q6Text(copy, "whoLine"))}</p>
+      <h3 id="who-title" data-i18n="whoTitle">${esc(copyText(copy, "whoTitle"))}</h3>
+      <p class="watch-line" data-i18n="whoLine">${esc(copyText(copy, "whoLine"))}</p>
       <ul class="watch-tags">${tags}</ul>
     </div>`;
 }
@@ -968,18 +977,18 @@ function showcaseExamples(examples, copy) {
     else groups.push({ rowKey, items: [tile] });
   });
   const body = groups.map((group) => {
-    const label = `<p class="reel-row" data-i18n="${group.rowKey}">${esc(q6Text(copy, group.rowKey))}</p>`;
+    const label = `<p class="reel-row" data-i18n="${group.rowKey}">${esc(copyText(copy, group.rowKey))}</p>`;
     const tiles = group.items.map((item) => `<a class="reel" href="${esc(item.href)}" target="_blank" rel="noopener" data-track="${esc(item.title)}">
         <span class="reel-cover">
-          <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(q6Text(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
-          <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(q6Text(copy, "viewsWord"))}</span></span>
+          <img src="${esc(item.image.src)}" width="${item.image.width}" height="${item.image.height}" alt="${esc(copyText(copy, "ex" + item.n + "Alt"))}" data-i18n-alt="ex${item.n}Alt" loading="lazy" decoding="async">
+          <span class="reel-views"><span class="num">${esc(item.viewsLabel)}</span> <span data-i18n="viewsWord">${esc(copyText(copy, "viewsWord"))}</span></span>
         </span>
-        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(q6Text(copy, "ex" + item.n + "Title"))}</span>${reelSub(copy, group.rowKey, item.n)}
+        <span class="reel-title" data-i18n="ex${item.n}Title" data-i18n-bidi="latin">${esc(copyText(copy, "ex" + item.n + "Title"))}</span>${reelSub(copy, group.rowKey, item.n)}
       </a>`).join("\n");
     return `${label}\n${tiles}`;
   }).join("\n");
   return `<section class="reels" id="content" aria-labelledby="content-title">
-      <h2 id="content-title" class="insights-title" data-i18n="contentTitle">${esc(q6Text(copy, "contentTitle"))}</h2>
+      <h2 id="content-title" class="insights-title" data-i18n="contentTitle">${esc(copyText(copy, "contentTitle"))}</h2>
       <div class="reel-grid">
         ${body}
       </div>
@@ -990,15 +999,15 @@ function renderShowcase(page) {
   if (!page.hero || !page.stats || !page.audience || !Array.isArray(page.examples) || !page.examples.length) {
     throw new Error("Showcase page needs hero, stats, audience, and examples");
   }
-  const copy = loadQ6Copy();
+  const copy = loadCopy(page.slug);
   const portrait = localJpeg("/rates/marwan.jpg");
   if (!portrait) throw new Error("Portrait is missing: /rates/marwan.jpg");
   const url = pageUrl(page.slug);
-  const description = q6Text(copy, "pageDescription");
+  const description = copyText(copy, "pageDescription");
   const price = page.items && page.items[0] ? page.items[0].price : null;
   if (price == null) throw new Error("Showcase page needs one package price");
   const i18nJson = JSON.stringify(copy).replace(/</g, "\\u003c");
-  const script = `<script type="application/json" id="q6-i18n">${i18nJson}</script>\n<script src="/rates/q6-lang.js" defer></script>\n<script src="/rates/highwater.js" defer></script>\n<script src="/rates/insights.js" defer></script>\n<script src="/js/track.js" defer></script>`;
+  const script = `<script type="application/json" id="${page.slug}-i18n">${i18nJson}</script>\n<script src="/rates/${page.slug}-lang.js" defer></script>\n<script src="/rates/highwater.js" defer></script>\n<script src="/rates/insights.js" defer></script>\n<script src="/js/track.js" defer></script>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1036,17 +1045,17 @@ function renderShowcase(page) {
 <script defer src="https://www.boosthis.com/kit.js" data-key="bksend_db5142df452ede2d8309a00d1746e9c1f22a03e0d5cd002c8136c295d1dcff81" data-install="3c8a353c-9664-46b2-8522-bd028eac1a31" data-project="Stella dashboard" onerror="console.error('[boosthis] Boosthis did not load: '+this.src+' never arrived, so nothing is measuring. Check the address, the network, and any Content-Security-Policy.')"></script>
 </head>
 <body>
-<a class="skip" href="#rates" data-i18n="skip">${esc(q6Text(copy, "skip"))}</a>
+<a class="skip" href="#rates" data-i18n="skip">${esc(copyText(copy, "skip"))}</a>
 <article class="sheet showcase">
   <div class="lang-bar">
-    <div class="lang-switch" dir="ltr" role="group" data-i18n-aria="langLabel" aria-label="${esc(q6Text(copy, "langLabel"))}">
+    <div class="lang-switch" dir="ltr" role="group" data-i18n-aria="langLabel" aria-label="${esc(copyText(copy, "langLabel"))}">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ar" aria-pressed="false">عربي</button>
     </div>
   </div>
   <header class="mast">
-    <p class="mast-name" data-i18n="mastName">${esc(q6Text(copy, "mastName"))}</p>
-    <p class="mast-meta" data-i18n="mastMeta">${esc(q6Text(copy, "mastMeta"))}</p>
+    <p class="mast-name" data-i18n="mastName">${esc(copyText(copy, "mastName"))}</p>
+    <p class="mast-meta" data-i18n="mastMeta">${esc(copyText(copy, "mastMeta"))}</p>
   </header>
   <div class="layout">
     ${showcaseHero(page.hero, portrait, copy)}
@@ -1056,37 +1065,37 @@ function renderShowcase(page) {
     </section>
     ${showcaseExamples(page.examples, copy)}
     <section class="rates" id="rates" aria-labelledby="rates-title">
-      <p class="kicker quiet" data-i18n="ratesKicker">${esc(q6Text(copy, "ratesKicker"))}</p>
-      <h1 class="rate-title" id="rates-title" data-i18n="rateTitle" data-i18n-mode="html">${q6Text(copy, "rateTitle")}</h1>
-      <p class="lede" data-i18n="lede">${esc(q6Text(copy, "lede"))}</p>
+      <p class="kicker quiet" data-i18n="ratesKicker">${esc(copyText(copy, "ratesKicker"))}</p>
+      <h1 class="rate-title" id="rates-title" data-i18n="rateTitle" data-i18n-mode="html">${copyText(copy, "rateTitle")}</h1>
+      <p class="lede" data-i18n="lede">${esc(copyText(copy, "lede"))}</p>
       <ul class="items">
         <li class="item">
           <div>
-            <h3 data-i18n="packageTitle">${esc(q6Text(copy, "packageTitle"))}</h3>
-            <p class="detail">— <span data-i18n="packageDetail">${esc(q6Text(copy, "packageDetail"))}</span></p>
-            <p class="desc" data-i18n="packageDesc">${esc(q6Text(copy, "packageDesc"))}</p>
+            <h3 data-i18n="packageTitle">${esc(copyText(copy, "packageTitle"))}</h3>
+            <p class="detail">— <span data-i18n="packageDetail">${esc(copyText(copy, "packageDetail"))}</span></p>
+            <p class="desc" data-i18n="packageDesc">${esc(copyText(copy, "packageDesc"))}</p>
           </div>
-          <p class="price"><span class="price-main">${money(price)}<span class="cur">${esc(page.currency)}</span></span><span class="where" data-i18n="packageChannels">${esc(q6Text(copy, "packageChannels"))}</span></p>
+          <p class="price"><span class="price-main">${money(price)}<span class="cur">${esc(page.currency)}</span></span><span class="where" data-i18n="packageChannels">${esc(copyText(copy, "packageChannels"))}</span></p>
         </li>
       </ul>
     </section>
     <section class="usage" aria-labelledby="usage-title">
-      <p class="kicker" id="usage-title" data-i18n="usageTitle">${esc(q6Text(copy, "usageTitle"))}</p>
-      <p class="prose" data-i18n="usageBody">${esc(q6Text(copy, "usageBody"))}</p>
-      <p class="fine" data-i18n="usageFine">${esc(q6Text(copy, "usageFine"))}</p>
+      <p class="kicker" id="usage-title" data-i18n="usageTitle">${esc(copyText(copy, "usageTitle"))}</p>
+      <p class="prose" data-i18n="usageBody">${esc(copyText(copy, "usageBody"))}</p>
+      <p class="fine" data-i18n="usageFine">${esc(copyText(copy, "usageFine"))}</p>
     </section>
-${featuredSection(config.featured)}
+${featuredSection(page.slug === "h5" ? featuredFromCopy(config.featured, copy) : config.featured)}
   </div>
   <section class="fit" aria-labelledby="fit-title">
-    <p class="kicker" id="fit-title" data-i18n="notFitKicker">${esc(q6Text(copy, "notFitKicker"))}</p>
-    <p data-i18n="notFit" data-i18n-mode="html">${q6Text(copy, "notFit")}</p>
+    <p class="kicker" id="fit-title" data-i18n="notFitKicker">${esc(copyText(copy, "notFitKicker"))}</p>
+    <p data-i18n="notFit" data-i18n-mode="html">${copyText(copy, "notFit")}</p>
   </section>
   <footer class="foot">
-    <p class="signoff" data-i18n="signoff">${esc(q6Text(copy, "signoff"))}</p>
-    <div class="contact email"><span class="k" data-i18n="contactEmail">${esc(q6Text(copy, "contactEmail"))}</span><a href="mailto:marwandoesai@gmail.com" dir="ltr" data-track="Email"><bdi>marwandoesai@gmail.com</bdi></a></div>
-    <div class="contact"><span class="k" data-i18n="contactUae">${esc(q6Text(copy, "contactUae"))}</span><a href="tel:+97155916162" dir="ltr" data-track="UAE phone"><bdi>+971 55 916 162</bdi></a></div>
-    <div class="contact"><span class="k" data-i18n="contactKsa">${esc(q6Text(copy, "contactKsa"))}</span><a href="tel:+966559812870" dir="ltr" data-track="KSA phone"><bdi>+966 55 981 2870</bdi></a></div>
-    <div class="contact"><span class="k" data-i18n="contactJordan">${esc(q6Text(copy, "contactJordan"))}</span><a href="tel:+962792082000" dir="ltr" data-track="Jordan phone"><bdi>+962 79 208 2000</bdi></a></div>
+    <p class="signoff" data-i18n="signoff">${esc(copyText(copy, "signoff"))}</p>
+    <div class="contact email"><span class="k" data-i18n="contactEmail">${esc(copyText(copy, "contactEmail"))}</span><a href="mailto:marwandoesai@gmail.com" dir="ltr" data-track="Email"><bdi>marwandoesai@gmail.com</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactUae">${esc(copyText(copy, "contactUae"))}</span><a href="tel:+97155916162" dir="ltr" data-track="UAE phone"><bdi>+971 55 916 162</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactKsa">${esc(copyText(copy, "contactKsa"))}</span><a href="tel:+966559812870" dir="ltr" data-track="KSA phone"><bdi>+966 55 981 2870</bdi></a></div>
+    <div class="contact"><span class="k" data-i18n="contactJordan">${esc(copyText(copy, "contactJordan"))}</span><a href="tel:+962792082000" dir="ltr" data-track="Jordan phone"><bdi>+962 79 208 2000</bdi></a></div>
   </footer>
 </article>
 ${script}
@@ -1120,6 +1129,46 @@ function a8NumberFont(html) {
   return result.replace(link, link + style);
 }
 
+// h5 only. Same Inter rule as a8, kept on this page after the Arabic switch,
+// with phone and email links held on one line at a narrow footer.
+function h5NumberFont(html) {
+  const style = `<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("/rates/fonts/inter-700.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("/rates/fonts/inter-800.woff2") format("woff2")}
+.price-main,.figure,.count,.bar-val,.reel-views,.num,.cur,.n,
+html[dir="rtl"] .sheet.showcase .count,
+html[dir="rtl"] .sheet.showcase .figure,
+html[dir="rtl"] .sheet.showcase .price-main,
+html[dir="rtl"] .sheet.showcase .bar-val,
+html[dir="rtl"] .sheet.showcase .reel-views,
+html[dir="rtl"] .sheet.showcase .num,
+html[dir="rtl"] .sheet.showcase .cur,
+html[dir="rtl"] .n{font-family:"Inter",sans-serif!important;font-weight:700!important;font-style:normal!important;font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1,"lnum" 1}
+.n{letter-spacing:0}
+html[dir="rtl"] .n{direction:ltr;unicode-bidi:isolate}
+a[href^="tel:"],a[href^="mailto:"]{white-space:nowrap}
+@media (max-width:860px){
+  .foot{grid-template-columns:minmax(0,1fr) repeat(4,max-content);column-gap:10px;row-gap:12px}
+  .foot .contact a{font-size:13px}
+}
+</style>
+`;
+  const parts = html.split(/(<[^>]+>)/);
+  let inSkip = 0;
+  const out = parts.map((part) => {
+    if (part.startsWith("<")) {
+      if (/^<(script|style)\b/i.test(part)) inSkip++;
+      else if (/^<\/(script|style)>/i.test(part)) inSkip = Math.max(0, inSkip - 1);
+      return part;
+    }
+    if (inSkip || !/\d/.test(part)) return part;
+    return part.replace(/(?<![\p{L}\d])\+?\d[\d,]*(?:[.\u2013-]\d+)*[%KMBW]?(?![\p{L}\d])/gu, (m) => `<span class="n">${m}</span>`);
+  });
+  const result = out.join("");
+  const link = '<link rel="stylesheet" href="/rates/card.css">\n';
+  return result.replace(link, link + style);
+}
+
 const slugs = new Set();
 for (const page of config.pages) {
   if (page.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug)) {
@@ -1131,6 +1180,7 @@ for (const page of config.pages) {
   fs.mkdirSync(dir, { recursive: true });
   let html = page.layout === "showcase" ? renderShowcase(page) : render(page);
   if (page.slug === "a8") html = a8NumberFont(html);
+  if (page.slug === "h5") html = h5NumberFont(html);
   fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log("wrote", page.slug ? `/rates/${page.slug}` : "/rates");
 }
