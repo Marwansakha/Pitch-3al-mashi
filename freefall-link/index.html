@@ -5,77 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>اختار المسار | مروان أبو سخا</title>
+<meta name="description" content="تثبيت Freefall مع Claude، أو ورشة Grok Bot.">
 <link rel="canonical" href="https://marwandoesai.com/freefall-link">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F5F3EE">
+<meta name="theme-color" content="#F8F6F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem("p3m-lang"); } catch (e) {}
+  if (l !== "en" && l !== "ar") {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q === "en" || q === "ar") l = q;
+    } catch (e) {}
+  }
+  if (l === "en") {
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+    document.title = "Choose a path | Marwan Abu Sakha";
+  }
+})();
+</script>
 <style>
 :root{
-  --bg:#F5F3EE;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;--line:rgba(26,26,26,.15);
-  --amber:#B8860B;--on:#F5F3EE;--ease:cubic-bezier(.2,.7,.2,1);
+  --bg:#F8F6F1;--card:#FFFFFF;--ink:#0D0D0D;--ink2:#3A3A3A;--muted:#5C5852;--rule:#D9D5CC;
+  --amber:#B8842C;--amber-ink:#8A6120;--amber-soft:#EFE6D4;--on-ink:#F8F6F1;
+  --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Inter",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+html[lang="ar"] .en,html[lang="en"] .ar{display:none!important}
+img{max-width:100%;display:block}
 a{color:inherit}
-::selection{background:var(--amber);color:var(--ink)}
+::selection{background:#E0A540;color:#0D0D0D}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.latin{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.top .wrap{display:flex;align-items:center;height:60px;gap:16px}
-.brand{margin-inline-end:auto;text-decoration:none;font-weight:700}
-.nav-link{text-decoration:none;font-weight:500;font-size:15px}
-.nav-link:hover{color:#7A5A08}
-.chooser{min-height:calc(100vh - 160px);display:grid;align-content:center;padding:48px 0 64px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.3;font-weight:700;margin:0 0 28px;text-wrap:balance}
-.skip{position:absolute;inset-inline-start:12px;top:-48px;background:var(--ink);color:var(--on);padding:8px 14px;border-radius:999px;z-index:40;text-decoration:none}
-.skip:focus{top:12px}
-.choices{display:grid;gap:12px;max-width:420px}
-.choices .btn{width:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--on);font:inherit;font-weight:500;text-decoration:none;text-align:center;line-height:1.4}
-.btn:hover{background:var(--amber);color:var(--ink)}
-footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--ink)}
-@media (max-width:768px){
-  .wrap{padding:0 20px}
-  .chooser{padding:32px 0 48px}
-  .choices{max-width:none}
-  .btn{width:100%}
+.skip{position:absolute;inset-inline-start:12px;top:-48px;background:var(--ink);color:var(--on-ink);padding:8px 14px;border-radius:999px;z-index:30;text-decoration:none}
+.skip:focus{top:max(12px,env(safe-area-inset-top,0px))}
+.wordmark{font-family:"Inter",sans-serif;font-weight:800;letter-spacing:.04em}
+.latin{font-family:"Inter","IBM Plex Sans Arabic",sans-serif;font-weight:700;font-style:normal;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.top .bar{display:flex;align-items:center;gap:12px;min-height:56px;max-width:480px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.brand{display:flex;align-items:center;text-decoration:none;margin-inline-end:auto;min-width:0;font-weight:700;font-size:14px}
+.brand:hover{color:var(--amber-ink)}
+.lang{background:none;border:1px solid var(--rule);color:var(--ink);font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;flex:none}
+.lang:hover{border-color:var(--ink2)}
+
+.stage{max-width:480px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left))}
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.profile h1{margin:14px 0 0;font-size:clamp(26px,7vw,32px);line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+html[lang="en"] .profile h1{letter-spacing:-.03em;font-weight:800}
+.handle{margin:4px 0 0;color:var(--muted);font-family:"Inter",sans-serif;font-weight:500;font-size:15px;line-height:1.3;direction:ltr;unicode-bidi:isolate;text-align:center}
+.bio{margin:10px 0 0;color:var(--ink2);max-width:26em;font-size:15px;line-height:1.5}
+
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.choice{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 18px;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:16px;text-decoration:none;font-weight:500;font-size:16px;line-height:1.35;text-align:center;text-wrap:balance;transition:transform .15s var(--ease),background .15s var(--ease),border-color .15s var(--ease)}
+.choice:hover{background:var(--amber-soft);border-color:#C9C3B8}
+.choice:active{transform:translateY(1px)}
+.choice-grok{gap:10px}
+.grok-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink)}
+.grok-icon img{width:32px;height:32px;display:block}
+
+.choice-freefall{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:700}
+.choice-freefall:hover{background:#2A2A2A;border-color:#2A2A2A;color:var(--on-ink)}
+.choice-freefall{gap:10px}
+.freefall-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px}
+.freefall-icon img{width:32px;height:32px;display:block}
+.grok-text{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.grok-text > .ar,.grok-text > .en{display:flex;flex-direction:column;align-items:center;gap:2px}
+.grok-headline{display:block;font-weight:700;font-size:17px;line-height:1.3}
+.grok-sub{display:block;font-size:14px;line-height:1.3;color:var(--ink2)}
+
+@media (max-width:360px){
+  .brand{font-size:13px}
+  .avatar{width:88px;height:88px}
+  .choice{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">تخطى للمحتوى</a>
+<a class="skip" href="#main"><span class="ar">تخطى للروابط</span><span class="en">Skip to links</span></a>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="/">مروان أبو سخا</a>
-    <a class="nav-link" href="/bio">الروابط</a>
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Pitch على الماشي">
+      <bdi class="wordmark" dir="ltr">Pitch على الماشي 🚗</bdi>
+    </a>
+    <button class="lang" id="langBtn" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
   </div>
 </header>
-<main id="main">
-  <div class="wrap chooser">
-    <h1>اختار المسار</h1>
-    <div class="choices">
-      <a class="btn" href="/grok-workshop/january">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></a>
-      <a class="btn" href="/freefall-install">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></a>
-    </div>
-  </div>
+
+<main class="stage" id="main">
+  <header class="profile">
+    <img class="avatar" id="avatar" src="/links/marwan.jpg" alt="مروان أبو سخا" width="104" height="104" onerror="this.onerror=null;this.src='/links/avatar.svg'">
+    <h1><span class="ar">مروان أبو سخا</span><span class="en">Marwan Abu Sakha</span></h1>
+    <p class="handle" dir="ltr">@sakhamarwan</p>
+    <p class="bio">
+      <span class="ar">فيديوهات قصيرة عن الذكاء الاصطناعي، البيزنس، وريادة الأعمال.</span>
+      <span class="en">Short videos on AI, business, and entrepreneurship.</span>
+    </p>
+  </header>
+
+  <nav class="stack" aria-label="Links">
+    <a class="choice choice-freefall" href="/freefall-install"><span class="freefall-icon" aria-hidden="true"><img src="/links/freefall-mark.svg" alt="" width="32" height="32"></span><span class="ar">تثبيت <bdi class="latin" lang="en" dir="ltr">Freefall</bdi> مع <bdi class="latin" lang="en" dir="ltr">Claude</bdi></span><span class="en">Install Freefall with Claude</span></a>
+    <a class="choice choice-grok" href="/grok-workshop/january"><span class="grok-icon" aria-hidden="true"><img src="/links/grok-bot-mark.svg" alt="" width="32" height="32"></span><span class="grok-text"><span class="ar"><span class="grok-headline">وفر ساعتين من يومك</span><span class="grok-sub">ورشة <bdi class="latin" lang="en" dir="ltr">Grok Bot</bdi></span></span><span class="en"><span class="grok-headline">Save 2 hours a day</span><span class="grok-sub">Grok Bot workshop</span></span></span></a>
+  </nav>
 </main>
-<footer>
-  <div class="wrap">
-    <a href="/">مروان أبو سخا</a>
-    <a href="/bio">الروابط</a>
-  </div>
-</footer>
+
+<script>
+(function () {
+  var html = document.documentElement;
+  function setLang(l) {
+    html.lang = l;
+    html.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = l === "ar" ? "اختار المسار | مروان أبو سخا" : "Choose a path | Marwan Abu Sakha";
+    try { localStorage.setItem("p3m-lang", l); } catch (e) {}
+  }
+  document.getElementById("langBtn").addEventListener("click", function () {
+    setLang(html.lang === "ar" ? "en" : "ar");
+  });
+})();
+</script>
 <script src="/js/track.js" defer></script>
 </body>
 </html>
