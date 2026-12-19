@@ -64,6 +64,8 @@ header.top{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--b
 .btn.light:hover{background:var(--amber)}
 .btn.full{width:100%}
 .btn:disabled{opacity:.7;cursor:progress}
+.seg-cta{margin:28px 0 0}
+.seg-cta .btn{min-width:7.5em}
 .spin{width:18px;height:18px}
 .js-anim .spin{animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -258,6 +260,8 @@ html[lang="en"] #book .form-card{direction:ltr}
 #book .pick-opt.is-full .pick-device{color:#5C5852}
 #book a.pick-opt.is-open{display:grid;gap:8px;padding:14px;border:2px solid var(--ink);background:#fff;color:inherit;text-decoration:none;cursor:pointer}
 #book .pick-seats{display:block;margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+#book .pick-price{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-weight:700;line-height:1.2;color:var(--ink)}
+#book .pick-price .money{font-family:Inter,"DM Sans",sans-serif;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1;font-size:28px;line-height:1;color:#7A5A08}
 #book .pick-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:4px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--on);font-weight:700;text-align:center}
 #book a.pick-opt.is-open:active .pick-pay{background:var(--amber);color:var(--ink)}
 @media (hover:hover){
@@ -269,6 +273,8 @@ html[lang="en"] #book .form-card{direction:ltr}
 #book .fx select{flex:1;min-width:0}
 #book .fx-note{color:var(--muted)}
 #book .pay-line{margin-top:14px}
+#book .fx-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-weight:700;line-height:1.2}
+#book .fx-price .money{font-family:Inter,"DM Sans",sans-serif;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1;font-size:22px;line-height:1;color:#7A5A08}
 #price-num{font-family:Inter,"DM Sans",sans-serif;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 #book .btn-busy{display:inline-flex;align-items:center;gap:8px}
 #book .btn-spin{width:18px;height:18px;animation:spin .7s linear infinite}
@@ -311,6 +317,7 @@ footer a:hover{color:var(--ink)}
   .facts{grid-template-columns:1fr 1fr}
   .session{grid-template-columns:1fr}
   .session .btn{grid-column:1;grid-row:auto;width:100%}
+  .seg-cta .btn{width:100%}
 }
 @media (min-width:769px){
   .ba-arrow.down{display:none}
@@ -431,7 +438,7 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>أونلاين مباشرة</li>
         </ul>
         <div class="cta-row">
-          <a class="btn hero-cta" href="#book">احجز مقعدك</a>
+          <a class="btn hero-cta" href="#book">احجز</a>
           <a class="text-link" href="#agenda">شو رح نتعلم؟ <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M4 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
         </div>
         <p class="by">مع مروان أبو سخا</p>
@@ -486,6 +493,7 @@ footer a:hover{color:var(--ink)}
           <p>بالعكس، الورشة معمولة إلك. ما في كود ولا مصطلحات معقدة، كل إشي خطوة بخطوة.</p>
         </article>
       </div>
+      <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
     </div>
   </section>
 
@@ -515,6 +523,7 @@ footer a:hover{color:var(--ink)}
         </div>
       </div>
       <p class="note">الفكرة مش إنك تستبدل حدا. الفكرة إنك تعطي فريقك وقته للشغل اللي بيفرق.</p>
+      <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
     </div>
   </section>
 
@@ -531,7 +540,7 @@ footer a:hover{color:var(--ink)}
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9 16l10-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>12 قالب جاهز للنسخ، وخطة لأول 7 أيام وأول 30 يوم</span></li>
         </ul>
         <p class="tk-note">قلّب الدليل: الغلاف والفهرس مفتوحين، وباقي الصفحات بتفتح بعد الورشة.</p>
-        <a class="btn" href="#book">احجز مقعدك</a>
+        <a class="btn" href="#book">احجز</a>
       </div>
       <div class="tk-book" data-tk tabindex="0" role="region" aria-roledescription="كتاب" aria-label="معاينة دليل الإعداد. استخدم الأسهم لتقليب الصفحات">
         <div class="tk-stage">
@@ -559,6 +568,7 @@ footer a:hover{color:var(--ink)}
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h6M14 12l2-4M14 12l2 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>مسارات شغل بتمشي لحالها</h3><p>بتاخد الشغل اليومي المتكرر وبتحوّله لخطوات بتشتغل أوتوماتيك.</p></div></li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m0 10h14M9 19v-6m4 6V7m4 12v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><h3>ثقة إنك تكمّل لحالك</h3><p>بتطلع فاهم الطريقة، وبتقدر تبني عليها بعدين بدون ما تستنى حدا.</p></div></li>
       </ul>
+      <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
     </div>
   </section>
 
@@ -596,6 +606,7 @@ footer a:hover{color:var(--ink)}
           <p class="take">بتطلع بفريق وكلاء، وخطة واضحة تطبقها من الأسبوع الجاي.</p>
         </article>
       </div>
+      <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
     </div>
   </section>
 
@@ -612,6 +623,7 @@ footer a:hover{color:var(--ink)}
         <p class="who-name">مروان أبو سخا</p>
         <p class="en latin" lang="en" dir="ltr">Marwan Abu Sakha</p>
         <p>رائد أعمال بخبرة 10 سنوات بالتقنية وريادة الأعمال، شاركت بتأسيس 6 شركات، واليوم بدير فرق عمل فيها أكثر من 80 شخص عبر 5 دول. بستخدم الذكاء الاصطناعي والأتمتة بشكل يومي بإدارة شغلي وفريقي، وبهاي الورشة رح أفرجيك نفس الطريقة اللي بستخدمها، خطوة بخطوة.</p>
+        <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
       </div>
     </div>
   </section>
@@ -669,11 +681,13 @@ footer a:hover{color:var(--ink)}
                 <span class="en"><bdi class="num" dir="ltr">7:00–9:00</bdi> PM Dubai</span>
               </span>
               <span class="pick-seats"><span class="ar">باقي <bdi class="num" dir="ltr">14</bdi> مقعد من <bdi class="num" dir="ltr">20</bdi></span><span class="en"><bdi class="num" dir="ltr">14</bdi> of <bdi class="num" dir="ltr">20</bdi> seats left</span></span>
+              <span class="pick-price"><bdi class="money num" id="price-num" dir="ltr">780</bdi> <span class="money-label">درهم</span></span>
             </span>
-            <span class="pick-pay"><span class="ar">ادفع</span><span class="en">Pay</span> <bdi class="money num" id="price-num" dir="ltr">780</bdi> <span class="money-label">درهم</span></span>
+            <span class="pick-pay"><span class="ar">الحجز و إتمام الدفع</span><span class="en">Book and complete payment</span></span>
           </a>
         </div>
         <div class="pay-line">
+          <p class="fx-price"><bdi class="money num" dir="ltr">780</bdi> <span class="money-label">درهم</span></p>
           <div class="fx">
             <label for="currency"><span class="ar">العملة</span><span class="en">Currency</span></label>
             <select id="currency"></select>
@@ -710,6 +724,7 @@ footer a:hover{color:var(--ink)}
         <summary>كيف بدفع وبعرف التفاصيل؟ <svg class="chev icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
         <p>من <a href="#book">قسم الحجز</a>، اضغط على 1 و2 يناير 2027 وبتروح مباشرة للدفع الآمن. الجلسات المكتملة ما بتنفتح للدفع. بعد الدفع بيوصلّك التأكيد وتفاصيل الانضمام على الإيميل.</p>
       </details>
+      <p class="seg-cta"><a class="btn" href="#book">احجز</a></p>
     </div>
   </section>
 
@@ -723,7 +738,7 @@ footer a:hover{color:var(--ink)}
 <div class="sticky" id="sticky">
   <div class="inner">
     <b>1 و2 يناير</b>
-    <a class="btn light" href="#book">احجز مقعدك</a>
+    <a class="btn light" href="#book">احجز</a>
   </div>
 </div>
 <script>
@@ -995,12 +1010,10 @@ footer a:hover{color:var(--ink)}
     return node;
   }
 
-  function payRow(state) {
+  function priceRow(state) {
     var row = document.createElement("span");
     var amount = document.createElement("bdi");
-    row.className = "pick-pay";
-    row.appendChild(spanText("ar", "ادفع"));
-    row.appendChild(spanText("en", "Pay"));
+    row.className = "pick-price";
     amount.className = "money num";
     amount.dir = "ltr";
     amount.textContent = "780";
@@ -1010,6 +1023,14 @@ footer a:hover{color:var(--ink)}
     }
     row.appendChild(amount);
     row.appendChild(spanText("money-label", "درهم"));
+    return row;
+  }
+
+  function payRow() {
+    var row = document.createElement("span");
+    row.className = "pick-pay";
+    row.appendChild(spanText("ar", "الحجز و إتمام الدفع"));
+    row.appendChild(spanText("en", "Book and complete payment"));
     return row;
   }
 
@@ -1069,7 +1090,10 @@ footer a:hover{color:var(--ink)}
       copy.appendChild(seats);
     }
     wrap.appendChild(copy);
-    if (!closed) wrap.appendChild(payRow(state));
+    if (!closed) {
+      wrap.appendChild(priceRow(state));
+      wrap.appendChild(payRow());
+    }
     return wrap;
   }
 
