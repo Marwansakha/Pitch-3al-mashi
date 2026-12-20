@@ -10,6 +10,21 @@
   },
   "videos": [
     {
+      "slug": "iphone-apple-pay-budget",
+      "title": "وحدة من احلا الخاصيات على IPhone!",
+      "titleEn": "One of the coolest features on iPhone!",
+      "thumbnail": "/links/thumbs/iphone-apple-pay-budget.jpg",
+      "date": "2026-12-20",
+      "postedAt": "2026-12-20T19:37:57+04:00",
+      "tags": [
+        "Personal finance",
+        "Productivity"
+      ],
+      "description": "لقيت لكم شورتكت على الآيفون بتحددوا فيه ميزانيتكم الشهرية، وكل ما تدفعوا بأبل باي بطلع لكم إشعار بقدي صرفتوا اليوم وخلال الشهر وقدي ضايل من الميزانية. وحتى بتقدروا تشوفوا قدي ممكن يضل معكم آخر الشهر للتحويش أو الاستثمار، والفيديو الجاي رح أوريكم الطريقة خطوة بخطوة بدون برمجة ولا تنزيل أي تطبيق.",
+      "descriptionEn": "I found an iPhone shortcut that lets you set a monthly budget and sends you a notification after every Apple Pay payment showing your daily spending, monthly spending, and remaining budget. You can also see how much you could have left to save or invest at the end of the month, and in the next video I’ll show you how to set it up step by step, with no coding or extra apps to download.",
+      "videoUrl": "https://www.instagram.com/reel/DhLPYolxlF4/"
+    },
+    {
       "slug": "freefall-download",
       "title": "كيف تنزل البديل المجاني 🫡",
       "titleEn": "How to download the free alternative 🫡",
