@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطوة وحدة كمان لتكميل تسجيلك | ورشة Grok Bot</title>
+<meta name="description" content="تم الدفع ومقعدك محجوز. كمّل هالأسئلة السريعة حتى نظبّط الورشة على احتياجك.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--surface:#FFFFFF;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;
+  --rule:#E0DCD4;--gold:#B8860B;--gold-ink:#7A5A08;--on-ink:#F5F3EE;--card:#FFFCF8;
+  --danger:#8A2B2B;
+  color-scheme:light;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none !important}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","DM Sans",Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang="en"] body{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}
+.num,.num-strong,input[type="number"]{font-family:"Inter",sans-serif;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+.num{font-weight:700}
+.num-strong,input[type="number"]{font-weight:800}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{text-decoration:none;font-weight:700}
+.lang-toggle{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang-toggle:hover{border-color:var(--ink)}
+main{padding:36px 0 56px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:28px 24px}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--gold-ink);font-size:13px;font-weight:700}
+.step{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--ink);color:var(--on-ink)}
+h1{margin:0 0 10px;font-size:clamp(28px,5vw,40px);line-height:1.3;font-weight:700;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--ink2);font-size:17px}
+.ok{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.ok strong{display:block;margin:0 0 4px}
+.ok p{margin:0;color:var(--ink2);font-size:15px}
+.why{margin:0 0 22px;color:var(--ink2);font-size:15px}
+form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+label{font-weight:600;font-size:15px}
+.hint{margin:0;color:var(--muted);font-size:13px}
+input,textarea{width:100%;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input[type="number"]{letter-spacing:.02em}
+.field-error,.form-error{margin:0;color:var(--danger);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;background:var(--ink);color:var(--on-ink);border:0;border-radius:999px;padding:14px 22px;min-height:50px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.status{margin:0 0 12px;color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+footer a{color:var(--muted);text-decoration:none}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  main{padding:24px 0 44px}
+  .card{padding:22px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-en="Marwan Abu Sakha" data-ar="مروان أبو سخا">مروان أبو سخا</a>
+    <button type="button" class="lang-toggle" id="lang-toggle">English</button>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="card" aria-live="polite">
+      <p class="kicker"><span class="step num-strong" aria-hidden="true">2</span><span data-en="Last step of" data-ar="الخطوة الأخيرة من">الخطوة الأخيرة من</span> <span class="num">2</span></p>
+      <h1 data-en="One more step to complete your sign up" data-ar="خطوة وحدة كمان لتكميل تسجيلك">خطوة وحدة كمان لتكميل تسجيلك</h1>
+      <p class="status" id="status-line" data-en="Checking that your payment went through..." data-ar="عم نتأكد إن الدفع تم...">عم نتأكد إن الدفع تم...</p>
+
+      <div id="paid-box" class="ok" hidden>
+        <div>
+          <strong data-en="Payment received. Your seat is reserved." data-ar="تم الدفع، ومقعدك محجوز.">تم الدفع، ومقعدك محجوز.</strong>
+          <p data-en="This last quick step helps us tailor the workshop to your needs as much as possible." data-ar="هالأسئلة السريعة حتى نظبّط الورشة على احتياجك قد ما نقدر.">هالأسئلة السريعة حتى نظبّط الورشة على احتياجك قد ما نقدر.</p>
+        </div>
+      </div>
+
+      <p class="why" id="why-line" hidden data-en="Tell us a little about you so the examples, pace, and use cases fit the room." data-ar="احكيلنا شوي عنك، حتى الأمثلة والإيقاع وحالات الاستخدام تناسب الموجودين.">احكيلنا شوي عنك، حتى الأمثلة والإيقاع وحالات الاستخدام تناسب الموجودين.</p>
+
+      <form id="intake-form" hidden novalidate>
+        <div class="field">
+          <label for="age" data-en="Age" data-ar="العمر">العمر</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="16" max="99" step="1" required dir="ltr">
+          <p class="field-error" id="age-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="job" data-en="Job / role" data-ar="شو شغلك أو دورك">شو شغلك أو دورك</label>
+          <input id="job" name="job" type="text" maxlength="120" required autocomplete="organization-title">
+          <p class="field-error" id="job-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="employees" data-en="How many employees do you run or manage?" data-ar="كم موظف بتدير أو بتشرف عليهم؟">كم موظف بتدير أو بتشرف عليهم؟</label>
+          <input id="employees" name="employees" type="number" inputmode="numeric" min="0" max="10000" step="1" required dir="ltr">
+          <p class="hint"><span data-en="Enter" data-ar="اكتب">اكتب</span> <span class="num">0</span> <span data-en="if you work on your own." data-ar="إذا بتشتغل لحالك.">إذا بتشتغل لحالك.</span></p>
+          <p class="field-error" id="employees-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="useCase" data-en="Example use case" data-ar="مثال على استخدام حقيقي">مثال على استخدام حقيقي</label>
+          <textarea id="useCase" name="useCase" maxlength="800" required></textarea>
+          <p class="hint" data-en="A real task or workflow you want to automate or solve." data-ar="مهمة أو مسار شغل حقيقي بدك تأتمته أو تحلّه.">مهمة أو مسار شغل حقيقي بدك تأتمته أو تحلّه.</p>
+          <p class="field-error" id="useCase-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="goal" data-en="What do you want out of this workshop?" data-ar="شو بدك تطلع فيه من الورشة؟">شو بدك تطلع فيه من الورشة؟</label>
+          <textarea id="goal" name="goal" maxlength="800" required></textarea>
+          <p class="hint" data-en="Your main goal or the result you want by the end." data-ar="هدفك الأساسي أو النتيجة اللي بدك توصلها بنهاية الورشة.">هدفك الأساسي أو النتيجة اللي بدك توصلها بنهاية الورشة.</p>
+          <p class="field-error" id="goal-error" hidden></p>
+        </div>
+        <p class="form-error" id="form-error" hidden role="alert"></p>
+        <button class="btn" id="submit-btn" type="submit" data-track="Complete workshop signup" data-en="Complete sign up" data-ar="كمّل التسجيل">كمّل التسجيل</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/grok-workshop" data-en="Back to the workshop" data-ar="العودة إلى الورشة">العودة إلى الورشة</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var currentLang = params.get("lang") === "en" ? "en" : "ar";
+  var paymentId = params.get("payment_intent_id") || params.get("payment") || "";
+  var formStarted = false;
+  var pixelFired = false;
+  var form = document.getElementById("intake-form");
+
+  function t(ar, en) { return currentLang === "en" ? en : ar; }
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("lang-toggle").textContent = lang === "ar" ? "English" : "العربية";
+    var nodes = document.querySelectorAll("[data-en][data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      node.textContent = node.getAttribute(lang === "ar" ? "data-ar" : "data-en");
+    }
+    document.title = lang === "en"
+      ? "One more step to complete your sign up | Grok Bot workshop"
+      : "خطوة وحدة كمان لتكميل تسجيلك | ورشة Grok Bot";
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    applyLang(currentLang === "ar" ? "en" : "ar");
+  });
+  applyLang(currentLang);
+
+  function congratsUrl() {
+    var next = new URLSearchParams();
+    if (paymentId) next.set("payment_intent_id", paymentId);
+    next.set("lang", currentLang === "en" ? "en" : "ar");
+    var q = next.toString();
+    return "/grok-workshop/payment-confirmed" + (q ? "?" + q : "");
+  }
+
+  function setStatus(ar, en) {
+    var line = document.getElementById("status-line");
+    line.setAttribute("data-ar", ar);
+    line.setAttribute("data-en", en);
+    line.textContent = currentLang === "en" ? en : ar;
+  }
+
+  function visitorId() {
+    var key = "mda-vid";
+    var stored = "";
+    try { stored = localStorage.getItem(key) || ""; } catch (err) {}
+    if (/^[A-Za-z0-9_-]{8,64}$/.test(stored)) return stored;
+    var vid = "";
+    try { if (crypto.randomUUID) vid = crypto.randomUUID(); } catch (err) {}
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(vid)) vid = "v" + String(Date.now());
+    try { localStorage.setItem(key, vid); } catch (err) {}
+    return vid;
+  }
+
+  function trackClick(label) {
+    try {
+      var body = JSON.stringify({ events: [{ t: "click", path: "/grok-workshop/complete-signup", vid: visitorId(), label: label, lang: currentLang, src: "direct/original" }] });
+      var sent = false;
+      if (navigator.sendBeacon) sent = navigator.sendBeacon("/.netlify/functions/track", new Blob([body], { type: "application/json" }));
+      if (!sent) fetch("/.netlify/functions/track", { method: "POST", headers: { "content-type": "application/json" }, body: body, keepalive: true }).catch(function () {});
+    } catch (err) {}
+  }
+
+  function markFormStart() {
+    if (formStarted) return;
+    formStarted = true;
+    trackClick("intake-form-start");
+  }
+
+  function fireMetaPixelPurchase(data) {
+    if (pixelFired || !data || !data.verified || !data.metaPixelId || !data.eventId) return;
+    pixelFired = true;
+    try {
+      if (typeof window.fbq !== "function") {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(
+          window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"
+        );
+        window.fbq("init", data.metaPixelId);
+      }
+      window.fbq("track", "Purchase", {
+        value: Number(data.amountAed || 0),
+        currency: data.currency || "AED",
+        content_ids: [data.courseId || "grok-workshop"],
+        content_name: data.productName || "AI4Executives Course",
+        content_type: "product"
+      }, { eventID: data.eventId });
+    } catch (err) {}
+  }
+
+  function showError(id, message) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function validate() {
+    var age = String(form.elements.age.value || "").trim();
+    var job = String(form.elements.job.value || "").trim();
+    var employees = String(form.elements.employees.value || "").trim();
+    var useCase = String(form.elements.useCase.value || "").trim();
+    var goal = String(form.elements.goal.value || "").trim();
+    var first = null;
+    showError("age-error", "");
+    showError("job-error", "");
+    showError("employees-error", "");
+    showError("useCase-error", "");
+    showError("goal-error", "");
+    if (!/^\d+$/.test(age) || Number(age) < 16 || Number(age) > 99) {
+      showError("age-error", t("اكتب عمر بين 16 و 99.", "Enter an age between 16 and 99."));
+      first = first || form.elements.age;
+    }
+    if (job.length < 2) {
+      showError("job-error", t("اكتب شو شغلك أو دورك.", "Enter your job or role."));
+      first = first || form.elements.job;
+    }
+    if (!/^\d+$/.test(employees) || Number(employees) < 0 || Number(employees) > 10000) {
+      showError("employees-error", t("اكتب عدد الموظفين، أو 0 إذا بتشتغل لحالك.", "Enter how many employees you manage, or 0 if you work alone."));
+      first = first || form.elements.employees;
+    }
+    if (useCase.length < 8) {
+      showError("useCase-error", t("اكتب مثال حقيقي، ولو جملة قصيرة.", "Share a real example, even a short sentence."));
+      first = first || form.elements.useCase;
+    }
+    if (goal.length < 8) {
+      showError("goal-error", t("اكتب شو بدك تطلع فيه من الورشة.", "Tell us what you want out of this workshop."));
+      first = first || form.elements.goal;
+    }
+    return first;
+  }
+
+  function revealForm() {
+    document.getElementById("paid-box").hidden = false;
+    document.getElementById("why-line").hidden = false;
+    form.hidden = false;
+    setStatus("الدفع وصل، ومقعدك محجوز.", "Payment received. Your seat is reserved.");
+  }
+
+  if (!paymentId) {
+    setStatus(
+      "ما في مرجع دفع. افتح هالصفحة من رابط التأكيد بعد Ziina.",
+      "No payment reference found. Open this page from the Ziina confirmation redirect."
+    );
+    return;
+  }
+
+  form.addEventListener("focusin", markFormStart);
+  form.addEventListener("input", function () {
+    markFormStart();
+    showError("age-error", "");
+    showError("job-error", "");
+    showError("employees-error", "");
+    showError("useCase-error", "");
+    showError("goal-error", "");
+    document.getElementById("form-error").hidden = true;
+  });
+
+  fetch("/api/ziina/verify?payment_intent_id=" + encodeURIComponent(paymentId), {
+    headers: { accept: "application/json" }
+  })
+    .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+    .then(function (result) {
+      var data = result.json || {};
+      if (result.ok && data.verified) {
+        fireMetaPixelPurchase(data);
+        if (data.intakeSubmitted) {
+          window.location.replace(congratsUrl());
+          return;
+        }
+        revealForm();
+        return;
+      }
+      setStatus(
+        "الدفع لسا مش مؤكد. إذا دفعت هلّق، حدّث الصفحة بعد كم ثانية.",
+        "Payment is not confirmed yet. If you just paid, refresh this page in a few seconds."
+      );
+    })
+    .catch(function () {
+      setStatus(
+        "تعذر التحقق من الدفع. حدّث الصفحة بعد لحظة.",
+        "Could not verify the payment. Refresh the page in a moment."
+      );
+    });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var firstInvalid = validate();
+    var formError = document.getElementById("form-error");
+    formError.hidden = true;
+    if (firstInvalid) { firstInvalid.focus(); return; }
+    var btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    trackClick("intake-form-submit");
+    fetch("/api/ziina/intake", {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        paymentIntentId: paymentId,
+        age: Number(form.elements.age.value),
+        job: form.elements.job.value,
+        employees: Number(form.elements.employees.value),
+        useCase: form.elements.useCase.value,
+        goal: form.elements.goal.value
+      })
+    })
+      .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+      .then(function (result) {
+        if (result.ok && result.json && result.json.ok) {
+          window.location.assign(congratsUrl());
+          return;
+        }
+        throw new Error((result.json && result.json.error) || "save_failed");
+      })
+      .catch(function () {
+        btn.disabled = false;
+        formError.textContent = t("ما قدرنا نحفظ الإجابات. جرّب مرة ثانية.", "Could not save your answers. Please try again.");
+        formError.hidden = false;
+      });
+  });
+})();
+</script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>

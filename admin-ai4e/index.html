@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AI4Executives — Live Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --surface: #FFFFFF;
+      --surface-subtle: #FAF8F4;
+      --border: #E4DFD5;
+      --border-strong: #D2CBC0;
+      --ink: #1A1A1A;
+      --muted: #6B655B;
+      --gold: #B8860B;
+      --gold-hover: #9A7009;
+      --gold-soft: #FBF6E8;
+      --gold-border: #E6D29B;
+      --ok: #1D6B52;
+      --ok-soft: #EBF5F0;
+      --ok-border: #C5E2D6;
+      --warn: #9A6700;
+      --warn-soft: #FDF5E6;
+      --warn-border: #EDD7AC;
+      --neutral: #524E47;
+      --neutral-soft: #EFECE6;
+      --neutral-border: #DDD7CC;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.04);
+      --shadow-md: 0 8px 24px rgba(26, 26, 26, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Every single number in Inter 700-800, upright, tabular */
+    .num, .num-xl, .num-sm {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-style: normal;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .num { font-weight: 700; }
+    .num-xl { font-weight: 800; }
+    .num-sm { font-weight: 700; font-size: 12px; }
+
+    .ar {
+      font-family: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 400;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth Gate */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .auth-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .auth-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 24px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: #2E2C29; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .auth-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 13px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 243, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .live-pill.paused {
+      background: var(--neutral-soft);
+      border-color: var(--neutral-border);
+      color: var(--neutral);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .live-pill.paused .live-dot {
+      background: var(--neutral);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 20px 56px;
+    }
+
+    /* Compact single-row filter bar (Marwan rule: 1 scrollable chip row + 1 Filters button) */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-bottom: 2px;
+    }
+
+    .chip-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+
+    /* Per-card segment filters: one scrollable chip row + one Filters button */
+    .seg-bar { display:flex; align-items:center; gap:8px; padding:10px 16px 0; }
+    .seg-bar .chip { height:28px; padding:0 10px; font-size:12px; }
+    .seg-btn { flex:0 0 auto; height:28px; padding:0 10px; font-size:12px; display:inline-flex; align-items:center; gap:5px; }
+    .seg-btn .seg-count { display:inline-flex; min-width:16px; height:16px; padding:0 4px; border-radius:999px; background:var(--ink); color:#fff; font-size:10px; align-items:center; justify-content:center; }
+    .seg-pop { margin:8px 16px 0; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px 10px; }
+    .seg-pop.hidden { display:none; }
+    .seg-pop label { display:flex; flex-direction:column; gap:3px; font-size:11px; font-weight:600; color:var(--muted); }
+    .seg-pop select { height:30px; font-size:12px; padding:0 8px; }
+    .seg-pop .seg-pop-actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:6px; }
+    .seg-summary { padding:6px 16px 0; font-size:11.5px; color:var(--muted); }
+    .seg-summary:empty { display:none; }
+    .seg-note { padding:4px 16px 0; font-size:11px; color:var(--muted); }
+    .chip-divider {
+      flex: 0 0 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
+
+    .active-filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 12.5px;
+    }
+
+    .active-filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .active-filter-tag button {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .clear-all-btn {
+      margin-left: auto;
+      border: none;
+      background: none;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 0;
+    }
+
+    /* Status Notice Banner */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-strip strong { color: var(--ink); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-neutral { background: var(--neutral-soft); color: var(--neutral); border: 1px solid var(--neutral-border); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .section-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: var(--ink); }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #FCFBF8; }
+
+    .cell-main { font-weight: 600; color: var(--ink); }
+    .cell-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Toggle Switch */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #D5CFC4;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .switch input:checked + .slider { background: var(--ok); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .status-select {
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Two-column Analytics Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .two-col .section { margin-bottom: 0; }
+
+    .panel-body { padding: 18px 20px; }
+
+    /* Funnel Bars */
+    .funnel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .funnel-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .funnel-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .funnel-name { font-weight: 600; color: var(--ink); }
+    .funnel-nums { display: flex; align-items: baseline; gap: 8px; }
+    .funnel-pct { font-size: 12px; color: var(--muted); }
+
+    .funnel-track {
+      height: 10px;
+      background: var(--neutral-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .funnel-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .funnel-fill.ok { background: var(--ok); }
+
+    /* Daily Chart */
+    .chart-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chart-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 148px;
+      display: block;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      background: var(--surface-subtle);
+      overflow-x: auto;
+    }
+
+    .sub-tab {
+      border: none;
+      background: none;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .sub-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--gold);
+    }
+
+    .rank-list {
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .rank-label {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    /* Search box */
+    .search-input {
+      height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 13px;
+      min-width: 200px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--gold); }
+
+    /* Drawer / Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.36);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Mobile Card Views (hidden on desktop) */
+    .mobile-cards { display: none; }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 12px 14px 48px; }
+      .brand-title { font-size: 19px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 13px 14px; }
+      .kpi-value { font-size: 22px; }
+      .section-head { padding: 14px 16px; }
+      .panel-body { padding: 14px 16px; }
+      .search-input { width: 100%; min-width: 0; }
+      .desktop-table { display: none; }
+      .mobile-cards { display: flex; flex-direction: column; }
+      .m-card {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .m-card:last-child { border-bottom: none; }
+      .m-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .m-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--surface-subtle);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+      }
+      .m-metric-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      .m-metric-val { font-size: 15px; color: var(--ink); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .price-edit-wrap { display: inline-flex; align-items: center; gap: 6px; }
+    .price-edit-input { width: 82px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 7px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; background: #fff; color: var(--ink); }
+    .price-edit-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.14); }
+    .price-save-btn { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .price-save-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .price-save-btn:disabled { opacity: 0.5; cursor: wait; }
+
+    /* Seats editor + 3-way pricing calculator */
+    .sess-edit { display: grid; gap: 6px; min-width: 250px; }
+    .sess-edit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .sess-field { display: grid; gap: 2px; min-width: 0; }
+    .sess-field-lbl { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .sess-in { width: 100%; min-width: 0; padding: 5px 7px; border: 1px solid var(--line-strong); border-radius: 7px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 13px; font-style: normal; font-variant-numeric: tabular-nums; background: #fff; color: var(--ink); }
+    .sess-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.14); }
+    .sess-in[data-price-field="final"] { border-color: var(--accent); }
+    .sess-edit-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sess-preview { font-family: "Inter", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--muted); }
+    .sess-actions { display: inline-flex; gap: 6px; align-items: center; }
+    .sess-auto-btn { padding: 5px 8px; border-radius: 7px; border: 1px dashed var(--line-strong); background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .sess-auto-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .sess-seats { display: grid; gap: 6px; min-width: 150px; }
+    .sess-seats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .sess-manual { font-size: 10.5px; color: var(--accent); font-weight: 600; }
+    .m-card .sess-edit { min-width: 0; margin-top: 10px; }
+    .m-card .sess-seats { min-width: 0; margin-top: 10px; }
+    .pricing-3way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 480px) { .pricing-3way { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
+  </style>
+</head>
+<body>
+
+  <!-- PASSCODE AUTH GATE -->
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-eyebrow">AI4Executives · Private</div>
+      <h1 class="auth-title">Admin Console</h1>
+      <p class="auth-sub">Enter your admin passcode to access live courses, registrations, payments, and funnel telemetry.</p>
+      <form id="authForm">
+        <label class="field-label" for="passcodeInput">Passcode</label>
+        <input id="passcodeInput" class="text-input" type="password" autocomplete="current-password" placeholder="Enter passcode" required>
+        <div style="margin-top: 14px;">
+          <button id="authSubmitBtn" class="btn-primary" type="submit" style="width: 100%;">Unlock Console</button>
+        </div>
+        <div id="authError" class="auth-error hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN LIVE DASHBOARD -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-block">
+          <span class="brand-title">AI4Executives</span>
+          <span class="brand-tag">Live Admin</span>
+        </div>
+        <div class="topbar-controls">
+          <button id="liveToggleBtn" class="live-pill" type="button" title="Toggle 4-second live polling">
+            <span class="live-dot"></span>
+            <span id="liveStatusText">Live · updated <span class="num-sm" id="agoSec">0s</span> ago</span>
+          </button>
+          <button id="refreshBtn" class="btn-ghost" type="button">Refresh</button>
+          <button id="logoutBtn" class="btn-ghost" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Compact single-row filter bar + single Filters button -->
+      <div class="filter-bar">
+        <div id="chipRow" class="chip-row" role="tablist" aria-label="Timeframe and session filters">
+          <button class="chip active" data-range="all" type="button">All time</button>
+          <button class="chip" data-range="30d" type="button">Last 30 days</button>
+          <button class="chip" data-range="7d" type="button">Last 7 days</button>
+          <button class="chip" data-range="today" type="button">Today</button>
+          <span class="chip-divider"></span>
+          <span id="sessionChipsWrap" style="display:contents;"></span>
+        </div>
+        <button id="openFiltersBtn" class="btn-ghost" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Filters
+        </button>
+      </div>
+
+      <!-- Active secondary filters indicator -->
+      <div id="activeFiltersBar" class="active-filter-strip hidden"></div>
+
+      <!-- Live data source / Ziina status bar -->
+      <div id="systemStrip" class="status-strip">
+        <div>
+          <strong>Live Blobs Connected:</strong>
+          <span id="sysBlobsSummary">Reading workshop-seats, site-analytics, and ai4e-commerce in real time.</span>
+        </div>
+        <div id="sysZiinaBadge"></div>
+      </div>
+
+      <!-- 1. EXECUTIVE KPI STRIP -->
+      <section class="kpi-grid" aria-label="Key live metrics">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Courses</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiActiveCourses">—</div>
+          <div class="kpi-sub" id="kpiVisibleSessions">— visible on site</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Signed Up</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiSignedUp">—</div>
+          <div class="kpi-sub" id="kpiUnpaidSub">— awaiting payment</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Paid Orders</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiPaid">—</div>
+          <div class="kpi-sub" id="kpiPaidConv">—% signup to paid</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Gross Revenue</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiRevenueAed">—</div>
+          <div class="kpi-sub" id="kpiRevenueUsd">$— USD equivalent</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Net Revenue &amp; Fees</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiNetAed">—</div>
+          <div class="kpi-sub" id="kpiFeesAed">Fees: — AED</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Workshop Visits</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiWsVisits">—</div>
+          <div class="kpi-sub" id="kpiWsPvs">— views · — site visits</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Checkout Starts</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiCheckoutStarts">—</div>
+          <div class="kpi-sub" id="kpiRawPayClicks">— pay button clicks</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Funnel Conversion</span>
+            <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          </div>
+          <div class="kpi-value num-xl" id="kpiFunnelConv">—%</div>
+          <div class="kpi-sub" id="kpiSignupRate">—% visit to signup</div>
+        </div>
+      </section>
+
+      <!-- 2. COURSES & UPCOMING SESSIONS CONTROL -->
+      <section class="section" aria-label="Courses and upcoming sessions control">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Courses &amp; Upcoming Sessions</h2>
+            <p class="section-sub">Toggle site visibility and session status, edit seats, capacity and discount pricing. Changes write immediately to <span style="font-weight:600;color:var(--ink);">sessions:config</span> and will control the live workshop page once approved and merged.</p>
+          </div>
+          <div class="section-actions">
+            <button id="addSessionBtn" class="btn-gold" type="button">+ Add Session</button>
+          </div>
+        </div>
+        <div class="table-wrap desktop-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Course &amp; Session</th>
+                <th>Pricing (Original · Discount · Final)</th>
+                <th>Signed Up</th>
+                <th>Checkout</th>
+                <th>Paid</th>
+                <th>Seats Left / Capacity</th>
+                <th>Status</th>
+                <th>Show on Site</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTbody"></tbody>
+          </table>
+        </div>
+        <div id="sessionsMobile" class="mobile-cards"></div>
+      </section>
+
+      <!-- 3. LIVE FUNNEL, TRAFFIC & ATTRIBUTION -->
+      <div class="two-col">
+        <section class="section" aria-label="Live funnel and daily traffic">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Live Funnel &amp; Daily Traffic</h2>
+              <p class="section-sub">Step-by-step conversion from landing views to completed payments</p>
+            </div>
+          </div>
+          <div class="seg-bar" data-seg-card="funnel">
+            <div class="chip-row" role="tablist" aria-label="Date window">
+              <button class="chip active" data-seg-range="all" type="button">All</button>
+              <button class="chip" data-seg-range="today" type="button">Today</button>
+              <button class="chip" data-seg-range="7d" type="button">7d</button>
+              <button class="chip" data-seg-range="14d" type="button">14d</button>
+              <button class="chip" data-seg-range="30d" type="button">30d</button>
+            </div>
+            <button class="btn-ghost seg-btn" data-seg-toggle="funnel" type="button" aria-expanded="false">Filters<span class="seg-count" data-seg-count="funnel" hidden></span></button>
+          </div>
+          <div class="seg-pop hidden" data-seg-pop="funnel">
+            <label>Session / cohort<select data-seg-field="session" data-seg-for="funnel"><option value="">All sessions</option></select></label>
+            <label>Traffic source / UTM<select data-seg-field="source" data-seg-for="funnel"><option value="">All sources</option></select></label>
+            <label>Page<select data-seg-field="path" data-seg-for="funnel"><option value="">All workshop pages</option></select></label>
+            <div class="seg-pop-actions"><button class="btn-ghost" data-seg-reset="funnel" type="button">Reset</button><button class="btn-primary" data-seg-done="funnel" type="button">Done</button></div>
+          </div>
+          <div class="seg-summary" data-seg-summary="funnel"></div>
+          <div class="seg-note" data-seg-note="funnel"></div>
+          <div class="panel-body">
+            <div id="funnelList" class="funnel-list"></div>
+            <div class="chart-title">
+              <span>Daily Visitors (Dubai Date)</span>
+              <span class="chart-legend">
+                <span><span class="legend-dot" style="background:#D9D3C7;"></span>All Site</span>
+                <span><span class="legend-dot" style="background:#B8860B;"></span>Workshop</span>
+              </span>
+            </div>
+            <svg id="dailyChart" class="chart-svg" viewBox="0 0 500 148" preserveAspectRatio="none"></svg>
+          </div>
+        </section>
+
+        <section class="section" aria-label="Attribution and live click telemetry">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Attribution &amp; Click Activity</h2>
+              <p class="section-sub">Live UTM / channel sources, top clicks, pages, and visitor countries</p>
+            </div>
+          </div>
+          <div class="seg-bar" data-seg-card="attr">
+            <div class="chip-row" role="tablist" aria-label="Date window">
+              <button class="chip active" data-seg-range="all" type="button">All</button>
+              <button class="chip" data-seg-range="today" type="button">Today</button>
+              <button class="chip" data-seg-range="7d" type="button">7d</button>
+              <button class="chip" data-seg-range="14d" type="button">14d</button>
+              <button class="chip" data-seg-range="30d" type="button">30d</button>
+            </div>
+            <button class="btn-ghost seg-btn" data-seg-toggle="attr" type="button" aria-expanded="false">Filters<span class="seg-count" data-seg-count="attr" hidden></span></button>
+          </div>
+          <div class="seg-pop hidden" data-seg-pop="attr">
+            <label>Session / cohort<select data-seg-field="session" data-seg-for="attr"><option value="">All sessions</option></select></label>
+            <label>Traffic source / UTM<select data-seg-field="source" data-seg-for="attr"><option value="">All sources</option></select></label>
+            <label>Page<select data-seg-field="path" data-seg-for="attr"><option value="">All workshop pages</option></select></label>
+            <div class="seg-pop-actions"><button class="btn-ghost" data-seg-reset="attr" type="button">Reset</button><button class="btn-primary" data-seg-done="attr" type="button">Done</button></div>
+          </div>
+          <div class="seg-summary" data-seg-summary="attr"></div>
+          <div class="sub-tabs" role="tablist">
+            <button class="sub-tab active" data-tab="attribution" type="button">Channels &amp; UTMs</button>
+            <button class="sub-tab" data-tab="wsClicks" type="button">Workshop Clicks</button>
+            <button class="sub-tab" data-tab="allClicks" type="button">Top Site Clicks</button>
+            <button class="sub-tab" data-tab="topPages" type="button">Top Pages</button>
+            <button class="sub-tab" data-tab="countries" type="button">Countries</button>
+          </div>
+          <div id="attrPanel"></div>
+        </section>
+      </div>
+
+      <!-- 4. SIGNUPS VS PAID LIVE LEDGER -->
+      <section class="section" aria-label="Signups versus paid live ledger">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Signups vs Paid Ledger <span class="badge badge-neutral num-sm" id="ledgerCountBadge" style="vertical-align:middle;margin-left:6px;">0</span></h2>
+            <p class="section-sub">Live records combining workshop registrations, checkout starts, and Ziina payment webhooks (Dubai time, UTC+4)</p>
+          </div>
+        </div>
+          <div class="seg-bar" data-seg-card="ledger">
+            <div class="chip-row" role="tablist" aria-label="Date window">
+              <button class="chip active" data-seg-range="all" type="button">All</button>
+              <button class="chip" data-seg-range="today" type="button">Today</button>
+              <button class="chip" data-seg-range="7d" type="button">7d</button>
+              <button class="chip" data-seg-range="14d" type="button">14d</button>
+              <button class="chip" data-seg-range="30d" type="button">30d</button>
+            </div>
+            <button class="btn-ghost seg-btn" data-seg-toggle="ledger" type="button" aria-expanded="false">Filters<span class="seg-count" data-seg-count="ledger" hidden></span></button>
+          </div>
+          <div class="seg-pop hidden" data-seg-pop="ledger">
+            <label>Session / cohort<select data-seg-field="session" data-seg-for="ledger"><option value="">All sessions</option></select></label>
+            <label>Traffic source / UTM<select data-seg-field="source" data-seg-for="ledger"><option value="">All sources</option></select></label>
+            <label>Page<select data-seg-field="path" data-seg-for="ledger"><option value="">All workshop pages</option></select></label>
+            <div class="seg-pop-actions"><button class="btn-ghost" data-seg-reset="ledger" type="button">Reset</button><button class="btn-primary" data-seg-done="ledger" type="button">Done</button></div>
+          </div>
+          <div class="seg-summary" data-seg-summary="ledger"></div>
+        <div class="section-head" style="padding-top:8px;">
+          <div class="section-actions">
+            <input id="ledgerSearch" class="search-input" type="search" placeholder="Search name, email, phone...">
+            <button id="expandDetailsBtn" class="btn-ghost" type="button">Expand details</button>
+          </div>
+        </div>
+        <div class="table-wrap desktop-table">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Attendee</th>
+                <th class="sortable" data-sort="sessionLabel">Session</th>
+                <th class="sortable" data-sort="status">Status</th>
+                <th>Payment / Card</th>
+                <th class="sortable" data-sort="amountAed">Amount &amp; Fee</th>
+                <th class="sortable" data-sort="source">Source / UTM</th>
+                <th class="sortable" data-sort="at">Time (Dubai)</th>
+                <th class="detail-col hidden">Details</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTbody"></tbody>
+          </table>
+        </div>
+        <div id="ledgerMobile" class="mobile-cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FILTERS MODAL -->
+  <div id="filtersModal" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Secondary filters">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">Filters</h3>
+        <button id="closeFiltersBtn" class="btn-ghost" type="button">Close</button>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="filterStatus">Payment Status</label>
+        <select id="filterStatus" class="text-input">
+          <option value="">All statuses</option>
+          <option value="paid">Paid</option>
+          <option value="checkout_started">Checkout started</option>
+          <option value="signed_up">Signed up — unpaid</option>
+          <option value="failed">Failed / Cancelled</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="filterSource">Source / UTM</label>
+        <select id="filterSource" class="text-input">
+          <option value="">All sources</option>
+        </select>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+        <label class="field-label" style="margin:0;" for="filterIncludeTest">Include test orders &amp; signups</label>
+        <label class="switch">
+          <input id="filterIncludeTest" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button id="resetFiltersBtn" class="btn-ghost" type="button">Reset</button>
+        <button id="applyFiltersBtn" class="btn-primary" type="button">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SESSION MODAL -->
+  <div id="addSessionModal" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Add upcoming session">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title">Add Upcoming Session</h3>
+        <button id="closeAddSessionBtn" class="btn-ghost" type="button">Close</button>
+      </div>
+      <form id="addSessionForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="field-label" for="newSessId">Session ID</label>
+            <input id="newSessId" class="text-input" placeholder="e.g. 2027-02-13" required>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="newSessTitle">Cohort Title</label>
+            <input id="newSessTitle" class="text-input" placeholder="e.g. Feb 13–14 Cohort" required>
+          </div>
+          <div class="form-group full">
+            <label class="field-label" for="newSessCourse">Course Name</label>
+            <input id="newSessCourse" class="text-input" value="Grok for Executives Workshop" required>
+          </div>
+          <div class="form-group full">
+            <label class="field-label" for="newSessDates">Display Dates (Arabic / English)</label>
+            <input id="newSessDates" class="text-input ar" placeholder="13 و14 فبراير 2027" required>
+          </div>
+          <div class="form-group full">
+            <label class="field-label">Pricing <select id="newSessCurrency" style="margin-left:6px;border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700;background:#fff;"><option value="AED" selected>AED</option><option value="SAR">SAR</option></select></label>
+            <div class="pricing-3way" data-price-scope="new">
+              <div class="sess-field"><span class="sess-field-lbl">Original Price</span><input id="newSessOrig" class="text-input num sess-in" type="number" min="0" step="0.5" value="960" data-price-field="original" inputmode="decimal"></div>
+              <div class="sess-field"><span class="sess-field-lbl">Discount %</span><input id="newSessDisc" class="text-input num sess-in" type="number" min="0" max="99" step="0.1" value="0" data-price-field="discount" inputmode="decimal"></div>
+              <div class="sess-field"><span class="sess-field-lbl">Final Price</span><input id="newSessPriceAed" class="text-input num sess-in" type="number" min="0" step="0.5" value="960" data-price-field="final" inputmode="decimal" required></div>
+            </div>
+            <div id="newSessPricePreview" class="cell-sub num-sm sess-preview" style="margin-top:4px;">Final ≈ 980 SAR · $261 USD</div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="newSessCap">Seat Capacity</label>
+            <input id="newSessCap" class="text-input num" type="number" min="1" max="500" value="20" required>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="newSessSeatsLeft">Seats Left (optional)</label>
+            <input id="newSessSeatsLeft" class="text-input num" type="number" min="0" max="500" placeholder="Same as capacity">
+          </div>
+          <div class="form-group full" style="display:flex;align-items:center;justify-content:space-between;">
+            <label class="field-label" style="margin:0;" for="newSessVisible">Show on site immediately</label>
+            <label class="switch">
+              <input id="newSessVisible" type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+          <button id="cancelAddSessionBtn" class="btn-ghost" type="button">Cancel</button>
+          <button id="submitAddSessionBtn" class="btn-gold" type="submit">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const state = {
+        range: "all",
+        session: "",
+        statusFilter: "",
+        sourceFilter: "",
+        search: "",
+        includeTest: false,
+        expandDetails: false,
+        activeTab: "attribution",
+        sortKey: "at",
+        sortDir: "desc",
+        livePolling: true,
+        lastUpdatedMs: Date.now(),
+        data: null,
+        pollTimer: null,
+        tickTimer: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtInt(n) {
+        return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(n) || 0);
+      }
+
+      function fmtMoney(n) {
+        return new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(Number(n) || 0);
+      }
+
+      function fmtDubaiTime(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "—";
+        return new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dubai",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true
+        }).format(d);
+      }
+
+      function hasArabic(str) {
+        return /[؀-ۿ]/.test(String(str || ""));
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      async function checkAuth() {
+        try {
+          const res = await fetch("/.netlify/functions/admin-ai4e-auth", { credentials: "same-origin" });
+          const json = await res.json();
+          if (json && json.authenticated) {
+            enterApp();
+          } else {
+            showAuth();
+          }
+        } catch {
+          showAuth();
+        }
+      }
+
+      function showAuth() {
+        $("appView").classList.add("hidden");
+        $("authView").classList.remove("hidden");
+        stopTimers();
+      }
+
+      function enterApp() {
+        $("authView").classList.add("hidden");
+        $("appView").classList.remove("hidden");
+        fetchLive();
+        startTimers();
+      }
+
+      function startTimers() {
+        stopTimers();
+        state.tickTimer = setInterval(() => {
+          const secs = Math.max(0, Math.floor((Date.now() - state.lastUpdatedMs) / 1000));
+          $("agoSec").textContent = secs + "s";
+        }, 1000);
+        state.pollTimer = setInterval(() => {
+          if (state.livePolling && !document.hidden) fetchLive(true);
+        }, 4000);
+      }
+
+      function stopTimers() {
+        clearInterval(state.tickTimer);
+        clearInterval(state.pollTimer);
+      }
+
+      async function fetchLive(silent = false) {
+        const params = new URLSearchParams({ range: state.range });
+        if (state.session) params.set("session", state.session);
+        if (state.includeTest) params.set("includeTest", "1");
+
+        try {
+          const res = await fetch("/.netlify/functions/admin-ai4e-live?" + params.toString(), {
+            credentials: "same-origin",
+            cache: "no-store"
+          });
+          if (res.status === 401) {
+            showAuth();
+            return;
+          }
+          const json = await res.json();
+          if (!json || !json.ok) throw new Error(json?.error || "Failed to load");
+          state.data = json;
+          state.lastUpdatedMs = Date.now();
+          $("agoSec").textContent = "0s";
+          renderAll();
+          if (!silent) showToast("Live data refreshed");
+        } catch (err) {
+          if (!silent) showToast("Refresh failed: " + err.message);
+        }
+      }
+
+      function renderAll() {
+        const d = state.data;
+        if (!d) return;
+        renderSystemStrip(d);
+        renderSessionChips(d.sessions);
+        renderActiveFilters();
+        renderKpis(d.kpis, d.system);
+        renderSessions(d.sessions);
+        populateSourceFilter(d.attribution, d.ledger);
+        renderSegments();
+      }
+
+      function renderSystemStrip(d) {
+        const lastEv = d.system.lastEventAt ? "Last live event: " + fmtDubaiTime(d.system.lastEventAt) + " Dubai" : "Waiting for events";
+        $("sysBlobsSummary").innerHTML =
+          '<span class="num-sm">' + fmtInt(d.system.analyticsDaysAvailable) + '</span> days of prod analytics · ' +
+          esc(lastEv) + ' · sessions config: <strong>' + esc(d.system.sessionsConfigSource) + '</strong>';
+
+        if (d.system.ziinaConfigured || d.system.ziinaOrdersCount > 0) {
+          $("sysZiinaBadge").innerHTML = '<span class="badge badge-ok">Ziina Live · <span class="num-sm">' + fmtInt(d.system.ziinaOrdersCount) + '</span> orders</span>';
+        } else {
+          $("sysZiinaBadge").innerHTML = '<span class="badge badge-warn">Ziina webhook ready · awaiting API key</span>';
+        }
+      }
+
+      function renderSessionChips(sessions) {
+        const wrap = $("sessionChipsWrap");
+        const html = (sessions || []).map((s) => {
+          const active = state.session === s.id ? " active" : "";
+          return '<button class="chip' + active + '" data-session="' + esc(s.id) + '" type="button">' + esc(s.title) + '</button>';
+        }).join("");
+        wrap.innerHTML = html;
+      }
+
+      function renderActiveFilters() {
+        const tags = [];
+        if (state.session) tags.push({ key: "session", label: "Session: " + state.session });
+        if (state.statusFilter) tags.push({ key: "statusFilter", label: "Status: " + state.statusFilter.replace("_", " ") });
+        if (state.sourceFilter) tags.push({ key: "sourceFilter", label: "Source: " + state.sourceFilter });
+        if (state.includeTest) tags.push({ key: "includeTest", label: "Including test records" });
+
+        const bar = $("activeFiltersBar");
+        if (!tags.length) {
+          bar.classList.add("hidden");
+          return;
+        }
+        bar.classList.remove("hidden");
+        bar.innerHTML =
+          '<span style="color:var(--muted);font-weight:600;">Showing:</span>' +
+          tags.map((t) => '<span class="active-filter-tag">' + esc(t.label) + ' <button type="button" data-clear="' + esc(t.key) + '">&times;</button></span>').join("") +
+          '<button id="clearAllFiltersBtn" class="clear-all-btn" type="button">Clear all</button>';
+      }
+
+      function renderKpis(k, sys) {
+        $("kpiActiveCourses").textContent = fmtInt(k.activeCourses);
+        $("kpiVisibleSessions").innerHTML = '<span class="num-sm">' + fmtInt(k.visibleSessions) + '</span> of <span class="num-sm">' + fmtInt(k.totalSessions) + '</span> sessions shown on site';
+
+        $("kpiSignedUp").textContent = fmtInt(k.signedUp);
+        $("kpiUnpaidSub").innerHTML = '<span class="num-sm">' + fmtInt(k.unpaid) + '</span> awaiting payment';
+
+        $("kpiPaid").textContent = fmtInt(k.paid);
+        const convClass = k.paid > 0 ? "badge-ok" : "badge-neutral";
+        $("kpiPaidConv").innerHTML = '<span class="badge ' + convClass + '"><span class="num-sm">' + fmtMoney(k.paidConversionPct) + '%</span> paid</span>';
+
+        $("kpiRevenueAed").textContent = fmtMoney(k.grossRevenueAed) + " AED";
+        $("kpiRevenueUsd").innerHTML = '<span class="num-sm">$' + fmtMoney(k.grossRevenueUsd) + '</span> USD equivalent';
+
+        $("kpiNetAed").textContent = fmtMoney(k.netRevenueAed) + " AED";
+        $("kpiFeesAed").innerHTML = 'Ziina fees: <span class="num-sm">' + fmtMoney(k.feesAed) + '</span> AED';
+
+        $("kpiWsVisits").textContent = fmtInt(k.workshopVisits);
+        $("kpiWsPvs").innerHTML = '<span class="num-sm">' + fmtInt(k.workshopPageviews) + '</span> views · <span class="num-sm">' + fmtInt(k.siteVisits) + '</span> all-site visits';
+
+        $("kpiCheckoutStarts").textContent = fmtInt(k.checkoutStarts);
+        $("kpiRawPayClicks").innerHTML = '<span class="num-sm">' + fmtInt(k.rawPayClicks) + '</span> pay button clicks';
+
+        $("kpiFunnelConv").textContent = fmtMoney(k.overallFunnelPct) + "%";
+        $("kpiSignupRate").innerHTML = '<span class="num-sm">' + fmtMoney(k.signupRatePct) + '%</span> visit → signup';
+      }
+
+      function fmtPriceNum(n) {
+        const v = Math.round(Number(n || 0) * 100) / 100;
+        return Number.isInteger(v) ? String(v) : String(v);
+      }
+      function fmtDiscountNum(n) {
+        const v = Math.round(Number(n || 0) * 10) / 10;
+        return String(v);
+      }
+      function finalPreviewText(finalAed) {
+        const aed = Number(finalAed) || 0;
+        return 'Final ≈ ' + Math.round(aed * 1.021104) + ' SAR · $' + Math.round(aed / 3.6725) + ' USD';
+      }
+
+      function pricingEditor(s) {
+        const orig = s.originalPriceAed != null ? s.originalPriceAed : s.priceAed;
+        const disc = Number(s.discountPct || 0);
+        return '<div class="sess-edit" data-sess-editor="' + esc(s.id) + '" data-price-scope="' + esc(s.id) + '">' +
+          '<div class="sess-edit-grid">' +
+            '<label class="sess-field"><span class="sess-field-lbl">Original AED</span><input class="sess-in" type="number" min="0" step="0.5" inputmode="decimal" value="' + esc(fmtPriceNum(orig)) + '" data-price-field="original" data-sess-edit="' + esc(s.id) + '" aria-label="Original price in AED for ' + esc(s.title) + '"></label>' +
+            '<label class="sess-field"><span class="sess-field-lbl">Discount %</span><input class="sess-in" type="number" min="0" max="99" step="0.1" inputmode="decimal" value="' + esc(fmtDiscountNum(disc)) + '" data-price-field="discount" data-sess-edit="' + esc(s.id) + '" aria-label="Discount percent for ' + esc(s.title) + '"></label>' +
+            '<label class="sess-field"><span class="sess-field-lbl">Final AED</span><input class="sess-in" type="number" min="0" step="0.5" inputmode="decimal" value="' + esc(fmtPriceNum(s.priceAed)) + '" data-price-field="final" data-sess-edit="' + esc(s.id) + '" aria-label="Final price in AED for ' + esc(s.title) + '"></label>' +
+          '</div>' +
+          '<div class="sess-edit-foot"><span class="sess-preview" data-final-preview="' + esc(s.id) + '">' + esc(finalPreviewText(s.priceAed)) + '</span></div>' +
+        '</div>';
+      }
+
+      function seatsEditor(s) {
+        const manual = s.seatsManual ? '<span class="sess-manual">Manual</span>' : '';
+        const autoBtn = s.seatsManual ? '<button class="sess-auto-btn" type="button" data-sess-seats-auto="' + esc(s.id) + '" title="Go back to automatic seats (capacity minus bookings)">Auto</button>' : '';
+        return '<div class="sess-seats" data-sess-editor="' + esc(s.id) + '">' +
+          '<div class="sess-seats-grid">' +
+            '<label class="sess-field"><span class="sess-field-lbl">Seats Left</span><input class="sess-in" type="number" min="0" max="500" step="1" inputmode="numeric" value="' + esc(s.seatsLeft) + '" data-sess-seats-left="' + esc(s.id) + '" data-sess-edit="' + esc(s.id) + '" data-initial="' + esc(s.seatsLeft) + '" aria-label="Seats left for ' + esc(s.title) + '"></label>' +
+            '<label class="sess-field"><span class="sess-field-lbl">Capacity</span><input class="sess-in" type="number" min="1" max="500" step="1" inputmode="numeric" value="' + esc(s.capacity) + '" data-sess-capacity="' + esc(s.id) + '" data-sess-edit="' + esc(s.id) + '" data-initial="' + esc(s.capacity) + '" aria-label="Capacity for ' + esc(s.title) + '"></label>' +
+          '</div>' +
+          '<div class="sess-edit-foot"><span>' + manual + '</span><span class="sess-actions">' + autoBtn +
+            '<button class="price-save-btn" type="button" data-sess-save="' + esc(s.id) + '">Save</button></span></div>' +
+        '</div>';
+      }
+
+      function isEditingSessions() {
+        const ae = document.activeElement;
+        if (ae && ae.hasAttribute && ae.hasAttribute("data-sess-edit")) return true;
+        // Keep unsaved typing if any field differs from its rendered value
+        const inputs = document.querySelectorAll("[data-sess-edit]");
+        for (const inp of inputs) {
+          if (inp.dataset.rendered !== undefined && inp.value !== inp.dataset.rendered) return true;
+        }
+        return false;
+      }
+
+      function renderSessions(sessions) {
+        if (isEditingSessions()) return;
+        const tbody = $("sessionsTbody");
+        const mobile = $("sessionsMobile");
+        if (!sessions || !sessions.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No sessions configured yet.</td></tr>';
+          mobile.innerHTML = '<div class="empty-state">No sessions configured yet.</div>';
+          return;
+        }
+
+        tbody.innerHTML = sessions.map((s) => {
+          const statusOpts = ["open", "sold_out", "hidden", "archived"].map((st) =>
+            '<option value="' + st + '"' + (s.status === st ? " selected" : "") + '>' + st.replace("_", " ") + '</option>'
+          ).join("");
+          const visBadge = s.visibleOnSite
+            ? '<span class="badge badge-ok">Visible</span>'
+            : '<span class="badge badge-neutral">Hidden</span>';
+
+          return '<tr>' +
+            '<td><div class="cell-main">' + esc(s.title) + '</div><div class="cell-sub">' + esc(s.courseName) + ' · <span class="ar">' + esc(s.dates) + '</span></div></td>' +
+            '<td>' + pricingEditor(s) + '</td>' +
+            '<td class="num">' + fmtInt(s.signedUp) + '</td>' +
+            '<td class="num">' + fmtInt(s.checkoutStarts) + '</td>' +
+            '<td class="num">' + fmtInt(s.paid) + '</td>' +
+            '<td>' + seatsEditor(s) + '</td>' +
+            '<td><select class="status-select" data-sess-status="' + esc(s.id) + '">' + statusOpts + '</select></td>' +
+            '<td><div class="switch-wrap"><label class="switch"><input type="checkbox" data-sess-vis="' + esc(s.id) + '"' + (s.visibleOnSite ? " checked" : "") + '><span class="slider"></span></label>' + visBadge + '</div></td>' +
+          '</tr>';
+        }).join("");
+
+        mobile.innerHTML = sessions.map((s) => {
+          const statusOpts = ["open", "sold_out", "hidden", "archived"].map((st) =>
+            '<option value="' + st + '"' + (s.status === st ? " selected" : "") + '>' + st.replace("_", " ") + '</option>'
+          ).join("");
+          return '<div class="m-card">' +
+            '<div class="m-row">' +
+              '<div><div class="cell-main">' + esc(s.title) + '</div><div class="cell-sub ar">' + esc(s.dates) + '</div></div>' +
+              '<div class="cell-sub"><span class="num-sm">' + fmtInt(s.seatsLeft) + '</span>/<span class="num-sm">' + fmtInt(s.capacity) + '</span> seats left</div>' +
+            '</div>' +
+            pricingEditor(s) +
+            '<div class="m-metrics">' +
+              '<div><div class="m-metric-lbl">Signed Up</div><div class="m-metric-val num">' + fmtInt(s.signedUp) + '</div></div>' +
+              '<div><div class="m-metric-lbl">Checkout</div><div class="m-metric-val num">' + fmtInt(s.checkoutStarts) + '</div></div>' +
+              '<div><div class="m-metric-lbl">Paid</div><div class="m-metric-val num">' + fmtInt(s.paid) + '</div></div>' +
+            '</div>' +
+            seatsEditor(s) +
+            '<div class="m-row" style="margin-top:10px;">' +
+              '<select class="status-select" data-sess-status="' + esc(s.id) + '">' + statusOpts + '</select>' +
+              '<label class="switch-wrap"><span style="font-size:12px;color:var(--muted);">Show on site</span><span class="switch"><input type="checkbox" data-sess-vis="' + esc(s.id) + '"' + (s.visibleOnSite ? " checked" : "") + '><span class="slider"></span></span></label>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+        document.querySelectorAll("[data-sess-edit]").forEach((inp) => { inp.dataset.rendered = inp.value; });
+      }
+
+      async function patchSession(id, patch) {
+        try {
+          const res = await fetch("/.netlify/functions/admin-ai4e-sessions", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "update", id, patch })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json?.error || "Update failed");
+          showToast("Saved to live sessions:config");
+          await fetchLive(true);
+        } catch (err) {
+          showToast("Save failed: " + err.message);
+          await fetchLive(true);
+        }
+      }
+
+      function renderFunnel(funnel) {
+        const list = $("funnelList");
+        const max = Math.max(1, ...(funnel || []).map((f) => f.count));
+        list.innerHTML = (funnel || []).map((f, idx) => {
+          const pct = Math.max(f.count > 0 ? 4 : 0, Math.round((f.count / max) * 100));
+          const isPaid = idx === 3;
+          return '<div class="funnel-row">' +
+            '<div class="funnel-meta">' +
+              '<span class="funnel-name">' + esc(f.step) + '</span>' +
+              '<span class="funnel-nums">' +
+                '<span class="num">' + fmtInt(f.count) + '</span>' +
+                (idx > 0 ? '<span class="funnel-pct num-sm">' + fmtMoney(f.rateFromPrev) + '% of prev</span>' : '') +
+              '</span>' +
+            '</div>' +
+            '<div class="funnel-track"><div class="funnel-fill' + (isPaid ? ' ok' : '') + '" style="width:' + pct + '%;"></div></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function renderDailyChart(daily) {
+        const svg = $("dailyChart");
+        const rows = (daily || []).slice(-14);
+        if (!rows.length) {
+          svg.innerHTML = '<text x="250" y="76" text-anchor="middle" fill="#6B655B" font-size="12">No traffic in selected window</text>';
+          return;
+        }
+        const W = 500, H = 148, padB = 22, padT = 12;
+        const maxVal = Math.max(1, ...rows.map((r) => r.siteVisitors));
+        const slot = W / rows.length;
+        const barW = Math.max(6, Math.min(22, slot * 0.62));
+
+        let bars = "";
+        rows.forEach((r, i) => {
+          const x = i * slot + (slot - barW) / 2;
+          const hSite = Math.round(((r.siteVisitors / maxVal) * (H - padB - padT)));
+          const hWs = Math.round(((r.workshopVisitors / maxVal) * (H - padB - padT)));
+          const ySite = H - padB - hSite;
+          const yWs = H - padB - hWs;
+          bars += '<rect x="' + x.toFixed(1) + '" y="' + ySite + '" width="' + barW.toFixed(1) + '" height="' + hSite + '" rx="2" fill="#DDD7CC"><title>' + esc(r.day) + ': ' + r.siteVisitors + ' site visits, ' + r.workshopVisitors + ' workshop visits</title></rect>';
+          if (hWs > 0) {
+            bars += '<rect x="' + x.toFixed(1) + '" y="' + yWs + '" width="' + barW.toFixed(1) + '" height="' + hWs + '" rx="2" fill="#B8860B"></rect>';
+          }
+          if (rows.length <= 8 || i === 0 || i === rows.length - 1 || i % Math.ceil(rows.length / 5) === 0) {
+            bars += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" fill="#6B655B" font-size="10" font-family="Inter, sans-serif" font-weight="700">' + esc(r.day.slice(5)) + '</text>';
+          }
+        });
+        svg.innerHTML = bars;
+      }
+
+      function renderAttributionPanel(d) {
+        const panel = $("attrPanel");
+        const tab = state.activeTab;
+
+        if (tab === "attribution") {
+          const rows = d.attribution || [];
+          if (!rows.length) {
+            panel.innerHTML = '<div class="empty-state">No attribution events in this range.</div>';
+            return;
+          }
+          panel.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Channel / UTM</th><th>Visits</th><th>Clicks</th><th>Checkout</th><th>Paid</th><th>Revenue</th></tr></thead><tbody>' +
+            rows.slice(0, 8).map((r) =>
+              '<tr>' +
+                '<td class="cell-main">' + esc(r.source) + '</td>' +
+                '<td class="num">' + fmtInt(r.visitors) + '</td>' +
+                '<td class="num">' + fmtInt(r.clicks) + '</td>' +
+                '<td class="num">' + fmtInt(r.checkoutStarts) + '</td>' +
+                '<td class="num">' + fmtInt(r.paid) + '</td>' +
+                '<td class="num">' + fmtMoney(r.revenueAed) + ' AED</td>' +
+              '</tr>'
+            ).join("") +
+            '</tbody></table></div>';
+          return;
+        }
+
+        let items = [];
+        if (tab === "wsClicks") items = (d.topWorkshopClicks || []).map((x) => ({ label: x.label, count: x.count }));
+        if (tab === "allClicks") items = (d.topClicks || []).map((x) => ({ label: x.label, count: x.count }));
+        if (tab === "topPages") items = (d.topPages || []).map((x) => ({ label: x.path, count: x.count }));
+        if (tab === "countries") items = (d.topCountries || []).map((x) => ({ label: x.country, count: x.count }));
+
+        if (!items.length) {
+          panel.innerHTML = '<div class="empty-state">No data in this timeframe.</div>';
+          return;
+        }
+        panel.innerHTML = '<div class="rank-list">' +
+          items.map((it) =>
+            '<div class="rank-row">' +
+              '<span class="rank-label ' + (hasArabic(it.label) ? 'ar' : '') + '">' + esc(it.label) + '</span>' +
+              '<span class="num">' + fmtInt(it.count) + '</span>' +
+            '</div>'
+          ).join("") +
+          '</div>';
+      }
+
+      function populateSourceFilter(attribution, ledger) {
+        const sel = $("filterSource");
+        const prev = state.sourceFilter;
+        const set = new Set();
+        (attribution || []).forEach((a) => set.add(a.source));
+        (ledger || []).forEach((l) => l.source && set.add(l.source));
+        sel.innerHTML = '<option value="">All sources</option>' +
+          Array.from(set).sort().map((s) => '<option value="' + esc(s) + '"' + (s === prev ? ' selected' : '') + '>' + esc(s) + '</option>').join("");
+      }
+
+      function statusBadge(st) {
+        if (st === "paid") return '<span class="badge badge-ok">Paid</span>';
+        if (st === "checkout_started") return '<span class="badge badge-warn">Checkout started</span>';
+        if (st === "failed") return '<span class="badge badge-neutral">Failed</span>';
+        return '<span class="badge badge-neutral">Signed up</span>';
+      }
+
+      function renderLedger(rawRows) {
+        const q = state.search.trim().toLowerCase();
+        let rows = (rawRows || []).filter((r) => {
+          if (state.statusFilter && r.status !== state.statusFilter) return false;
+          if (state.sourceFilter && r.source !== state.sourceFilter) return false;
+          if (q) {
+            const intake = r.intake || {};
+            const hay = [r.name, r.email, r.phone, r.sessionLabel, r.source, r.country, intake.job, intake.useCase, intake.goal].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        // Sort
+        const key = state.sortKey;
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows.sort((a, b) => {
+          const av = a[key] ?? "";
+          const bv = b[key] ?? "";
+          if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir;
+          return String(av).localeCompare(String(bv)) * dir;
+        });
+
+        $("ledgerCountBadge").textContent = fmtInt(rows.length);
+
+        const detailCols = document.querySelectorAll(".detail-col");
+        detailCols.forEach((el) => el.classList.toggle("hidden", !state.expandDetails));
+
+        const tbody = $("ledgerTbody");
+        const mobile = $("ledgerMobile");
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No matching signups or orders in this view.</td></tr>';
+          mobile.innerHTML = '<div class="empty-state">No matching signups or orders in this view.</div>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map((r) => {
+          const payText = r.status === "paid"
+            ? esc(r.paymentMethod) + (r.cardCountry ? ' · <span class="num-sm">' + esc(r.cardCountry) + '</span>' : '')
+            : '—';
+          const amtText = r.amountAed > 0
+            ? '<div class="num">' + fmtMoney(r.amountAed) + ' AED</div><div class="cell-sub">Fee <span class="num-sm">' + fmtMoney(r.feeAed) + '</span></div>'
+            : '<span class="cell-sub">—</span>';
+          const intake = r.intake || {};
+          const intakeBits = intake.submittedAt
+            ? ('Age: <span class="num-sm">' + esc(intake.age) + '</span><br>' +
+              'Role: ' + esc(intake.job || "—") + '<br>' +
+              'Team: <span class="num-sm">' + esc(intake.employees) + '</span><br>' +
+              'Use case: ' + esc(intake.useCase || "—") + '<br>' +
+              'Goal: ' + esc(intake.goal || "—") + '<br>')
+            : (r.status === "paid" ? 'Intake: pending<br>' : '');
+          const detailsCell = '<td class="detail-col' + (state.expandDetails ? '' : ' hidden') + '"><div class="cell-sub">' +
+            (r.orderId ? 'ID: <span class="num-sm">' + esc(r.orderId.slice(0, 14)) + '</span><br>' : '') +
+            (r.fbclid ? 'fbclid: yes<br>' : '') +
+            (r.country ? esc(r.country) + '<br>' : '') +
+            intakeBits +
+            '</div></td>';
+
+          return '<tr>' +
+            '<td><div class="cell-main ' + (hasArabic(r.name) ? 'ar' : '') + '">' + esc(r.name || "—") + '</div><div class="cell-sub">' + esc(r.email) + (r.phone ? ' · <span class="num-sm">' + esc(r.phone) + '</span>' : '') + '</div></td>' +
+            '<td><div class="cell-main">' + esc(r.sessionLabel) + '</div><div class="cell-sub num-sm">' + esc(r.sessionId) + '</div></td>' +
+            '<td>' + statusBadge(r.status) + '</td>' +
+            '<td>' + payText + '</td>' +
+            '<td>' + amtText + '</td>' +
+            '<td><div>' + esc(r.source || "direct/original") + '</div>' + (r.utmCampaign ? '<div class="cell-sub">' + esc(r.utmCampaign) + '</div>' : '') + '</td>' +
+            '<td class="num-sm" style="white-space:nowrap;">' + esc(fmtDubaiTime(r.at)) + '</td>' +
+            detailsCell +
+          '</tr>';
+        }).join("");
+
+        mobile.innerHTML = rows.map((r) =>
+          '<div class="m-card">' +
+            '<div class="m-row">' +
+              '<div class="cell-main ' + (hasArabic(r.name) ? 'ar' : '') + '">' + esc(r.name || "—") + '</div>' +
+              statusBadge(r.status) +
+            '</div>' +
+            '<div class="cell-sub">' + esc(r.email) + (r.phone ? ' · <span class="num-sm">' + esc(r.phone) + '</span>' : '') + '</div>' +
+            '<div class="m-row" style="font-size:12px;color:var(--muted);">' +
+              '<span>' + esc(r.sessionLabel) + ' · ' + esc(r.source || "direct") + '</span>' +
+              '<span class="num-sm">' + (r.amountAed > 0 ? fmtMoney(r.amountAed) + ' AED' : fmtDubaiTime(r.at)) + '</span>' +
+            '</div>' +
+            (r.intake && r.intake.submittedAt
+              ? '<div class="cell-sub">' + esc(r.intake.job || "") + (r.intake.age != null ? ' · <span class="num-sm">' + esc(r.intake.age) + '</span>' : '') + (r.intake.employees != null ? ' · team <span class="num-sm">' + esc(r.intake.employees) + '</span>' : '') + '</div>'
+              : (r.status === "paid" ? '<div class="cell-sub">Intake pending</div>' : '')) +
+          '</div>'
+        ).join("");
+      }
+
+      // Event bindings
+      $("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = $("authSubmitBtn");
+        const errEl = $("authError");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "Verifying...";
+        try {
+          const res = await fetch("/.netlify/functions/admin-ai4e-auth", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ passcode: $("passcodeInput").value })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.authenticated) {
+            errEl.textContent = "Incorrect passcode. Please try again.";
+            errEl.classList.remove("hidden");
+          } else {
+            $("passcodeInput").value = "";
+            enterApp();
+          }
+        } catch {
+          errEl.textContent = "Connection error. Please try again.";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Unlock Console";
+        }
+      });
+
+      $("logoutBtn").addEventListener("click", async () => {
+        await fetch("/.netlify/functions/admin-ai4e-auth", { method: "DELETE", credentials: "same-origin" });
+        showAuth();
+      });
+
+      $("refreshBtn").addEventListener("click", () => fetchLive(false));
+
+      $("liveToggleBtn").addEventListener("click", () => {
+        state.livePolling = !state.livePolling;
+        $("liveToggleBtn").classList.toggle("paused", !state.livePolling);
+        if (state.livePolling) {
+          $("liveStatusText").innerHTML = 'Live · updated <span class="num-sm" id="agoSec">0s</span> ago';
+          fetchLive(true);
+        } else {
+          $("liveStatusText").textContent = "Paused · click to resume";
+        }
+      });
+
+      $("chipRow").addEventListener("click", (e) => {
+        const rangeBtn = e.target.closest("[data-range]");
+        if (rangeBtn) {
+          state.range = rangeBtn.dataset.range;
+          document.querySelectorAll("[data-range]").forEach((b) => b.classList.toggle("active", b.dataset.range === state.range));
+          fetchLive(true);
+          return;
+        }
+        const sessBtn = e.target.closest("[data-session]");
+        if (sessBtn) {
+          const id = sessBtn.dataset.session;
+          state.session = state.session === id ? "" : id;
+          fetchLive(true);
+        }
+      });
+
+      $("activeFiltersBar").addEventListener("click", (e) => {
+        const clr = e.target.closest("[data-clear]");
+        if (clr) {
+          const k = clr.dataset.clear;
+          state[k] = k === "includeTest" ? false : "";
+          fetchLive(true);
+          return;
+        }
+        if (e.target.id === "clearAllFiltersBtn") {
+          state.session = "";
+          state.statusFilter = "";
+          state.sourceFilter = "";
+          state.includeTest = false;
+          fetchLive(true);
+        }
+      });
+
+      document.body.addEventListener("change", (e) => {
+        const vis = e.target.closest("[data-sess-vis]");
+        if (vis) {
+          patchSession(vis.dataset.sessVis, { visibleOnSite: vis.checked });
+          return;
+        }
+        const st = e.target.closest("[data-sess-status]");
+        if (st) {
+          patchSession(st.dataset.sessStatus, { status: st.value });
+        }
+      });
+
+      document.querySelector(".sub-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tab]");
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".sub-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === state.activeTab));
+        if (state.data) renderSegments();
+      });
+
+      $("ledgerSearch").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        if (state.data) renderSegments();
+      });
+
+      $("expandDetailsBtn").addEventListener("click", () => {
+        state.expandDetails = !state.expandDetails;
+        $("expandDetailsBtn").textContent = state.expandDetails ? "Hide details" : "Expand details";
+        if (state.data) renderSegments();
+      });
+
+      document.querySelectorAll("th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) {
+            state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.sortKey = k;
+            state.sortDir = k === "at" || k === "amountAed" ? "desc" : "asc";
+          }
+          if (state.data) renderSegments();
+        });
+      });
+
+      // Filters modal
+      $("openFiltersBtn").addEventListener("click", () => {
+        $("filterStatus").value = state.statusFilter;
+        $("filterSource").value = state.sourceFilter;
+        $("filterIncludeTest").checked = state.includeTest;
+        $("filtersModal").classList.remove("hidden");
+      });
+      $("closeFiltersBtn").addEventListener("click", () => $("filtersModal").classList.add("hidden"));
+      $("resetFiltersBtn").addEventListener("click", () => {
+        state.statusFilter = "";
+        state.sourceFilter = "";
+        state.includeTest = false;
+        $("filtersModal").classList.add("hidden");
+        fetchLive(true);
+      });
+      $("applyFiltersBtn").addEventListener("click", () => {
+        state.statusFilter = $("filterStatus").value;
+        state.sourceFilter = $("filterSource").value;
+        const prevTest = state.includeTest;
+        state.includeTest = $("filterIncludeTest").checked;
+        $("filtersModal").classList.add("hidden");
+        if (prevTest !== state.includeTest) {
+          fetchLive(true);
+        } else {
+          renderActiveFilters();
+          if (state.data) renderSegments();
+        }
+      });
+
+      // Add Session modal
+      $("addSessionBtn").addEventListener("click", () => $("addSessionModal").classList.remove("hidden"));
+      $("closeAddSessionBtn").addEventListener("click", () => $("addSessionModal").classList.add("hidden"));
+      $("cancelAddSessionBtn").addEventListener("click", () => $("addSessionModal").classList.add("hidden"));
+      /* ---------- 3-way linked pricing (Original / Discount % / Final) ---------- */
+      function round2n(n) { return Math.round(Number(n) * 100) / 100; }
+      function round1n(n) { return Math.round(Number(n) * 10) / 10; }
+      function cleanNum(n) { const v = round2n(n); return Number.isFinite(v) ? String(v) : ""; }
+      function scopeFields(scope) {
+        return {
+          original: scope.querySelector('[data-price-field="original"]'),
+          discount: scope.querySelector('[data-price-field="discount"]'),
+          final: scope.querySelector('[data-price-field="final"]')
+        };
+      }
+      function recalcPricing(scope, edited) {
+        const f = scopeFields(scope);
+        if (!f.original || !f.discount || !f.final) return;
+        const oRaw = f.original.value.trim();
+        const dRaw = f.discount.value.trim();
+        const pRaw = f.final.value.trim();
+        let o = Number(oRaw), d = Number(dRaw), p = Number(pRaw);
+        if (edited === "original" || edited === "discount") {
+          if (oRaw === "" || !Number.isFinite(o) || o <= 0) { updatePricingPreview(scope); return; }
+          if (dRaw === "" || !Number.isFinite(d)) d = 0;
+          d = Math.max(0, Math.min(99, d));
+          p = round2n(o * (1 - d / 100));
+          f.final.value = cleanNum(p);
+        } else if (edited === "final") {
+          if (pRaw === "" || !Number.isFinite(p) || p < 0) { updatePricingPreview(scope); return; }
+          if (oRaw !== "" && Number.isFinite(o) && o > p) {
+            d = round1n((1 - p / o) * 100);
+            f.discount.value = String(d);
+          } else {
+            f.discount.value = "0";
+            f.original.value = cleanNum(p);
+          }
+        }
+        updatePricingPreview(scope);
+      }
+      function updatePricingPreview(scope) {
+        const f = scopeFields(scope);
+        if (!f.final) return;
+        let finalAed = Number(f.final.value) || 0;
+        const currSel = scope.getAttribute("data-price-scope") === "new" ? $("newSessCurrency") : null;
+        const curr = currSel ? currSel.value : "AED";
+        if (curr === "SAR") {
+          const o = Number(f.original.value) || 0;
+          const sar = finalAed;
+          finalAed = round2n(sar / 1.021104);
+          $("newSessPricePreview").textContent = "Final ≈ " + cleanNum(finalAed) + " AED · $" + Math.round(finalAed / 3.6725) + " USD" + (o ? " · original " + cleanNum(o) + " SAR" : "");
+          return;
+        }
+        const id = scope.getAttribute("data-price-scope");
+        if (id === "new") {
+          $("newSessPricePreview").textContent = finalPreviewText(finalAed);
+        } else {
+          document.querySelectorAll('[data-final-preview="' + id + '"]').forEach((el) => { el.textContent = finalPreviewText(finalAed); });
+        }
+      }
+      document.addEventListener("input", (e) => {
+        const inp = e.target.closest && e.target.closest("[data-price-field]");
+        if (!inp) return;
+        const scope = inp.closest("[data-price-scope]");
+        if (scope) recalcPricing(scope, inp.dataset.priceField);
+      });
+      $("newSessCurrency").addEventListener("change", () => {
+        const scope = document.querySelector('[data-price-scope="new"]');
+        if (scope) updatePricingPreview(scope);
+      });
+
+      function readPricing(scope, currency) {
+        const f = scopeFields(scope);
+        let original = Number(f.original.value);
+        let discount = Number(f.discount.value);
+        let finalP = Number(f.final.value);
+        if (currency === "SAR") {
+          original = round2n(original / 1.021104);
+          finalP = round2n(finalP / 1.021104);
+        }
+        finalP = round2n(finalP);
+        if (!Number.isFinite(discount) || discount < 0) discount = 0;
+        discount = Math.min(99, round1n(discount));
+        if (!Number.isFinite(original) || original < finalP) original = finalP;
+        if (original <= finalP) discount = 0;
+        return {
+          priceAed: finalP,
+          priceFils: Math.round(finalP * 100),
+          originalPriceAed: round2n(original),
+          originalPriceFils: Math.round(original * 100),
+          discountPct: discount,
+          priceSar: Math.round(finalP * 1.021104),
+          priceUsd: Math.round(finalP / 3.6725)
+        };
+      }
+
+      function visibleEditorFor(id, btn) {
+        const card = btn ? btn.closest(".m-card, tr") : null;
+        if (card) return card;
+        const isMobile = window.matchMedia("(max-width: 640px)").matches;
+        return document.querySelector((isMobile ? "#sessionsMobile " : "#sessionsTbody ") + '[data-sess-editor="' + id + '"]')?.closest(".m-card, tr") || document;
+      }
+
+      async function saveSessionRow(id, btn) {
+        const root = visibleEditorFor(id, btn);
+        const priceScope = root.querySelector('[data-price-scope="' + id + '"]');
+        const seatsLeftInp = root.querySelector('[data-sess-seats-left="' + id + '"]');
+        const capInp = root.querySelector('[data-sess-capacity="' + id + '"]');
+        if (!priceScope) return;
+        const pricing = readPricing(priceScope, "AED");
+        if (!Number.isFinite(pricing.priceAed) || pricing.priceAed < 2) {
+          showToast("Enter a valid final AED price (min 2 AED)");
+          return;
+        }
+        const patch = { ...pricing };
+        if (capInp) {
+          const cap = Math.round(Number(capInp.value));
+          if (!Number.isFinite(cap) || cap < 1 || cap > 500) { showToast("Capacity must be between 1 and 500"); return; }
+          if (String(cap) !== String(capInp.dataset.initial)) patch.capacity = cap;
+        }
+        if (seatsLeftInp) {
+          const left = Math.round(Number(seatsLeftInp.value));
+          if (seatsLeftInp.value.trim() === "" || !Number.isFinite(left) || left < 0) { showToast("Seats left must be 0 or more"); return; }
+          const capNow = capInp ? Math.round(Number(capInp.value)) : 500;
+          if (left > capNow) { showToast("Seats left can't be more than capacity"); return; }
+          if (String(left) !== String(seatsLeftInp.dataset.initial)) patch.seatsLeft = left;
+        }
+        if (btn) btn.disabled = true;
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        document.querySelectorAll("[data-sess-edit]").forEach((inp) => { inp.dataset.rendered = inp.value; });
+        await patchSession(id, patch);
+        if (btn) btn.disabled = false;
+      }
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-sess-save]");
+        if (btn) { saveSessionRow(btn.dataset.sessSave, btn); return; }
+        const auto = e.target.closest("[data-sess-seats-auto]");
+        if (auto) {
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          document.querySelectorAll("[data-sess-edit]").forEach((inp) => { inp.dataset.rendered = inp.value; });
+          patchSession(auto.dataset.sessSeatsAuto, { seatsLeftOverride: null });
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const inp = e.target.closest && e.target.closest("[data-sess-edit]");
+        if (!inp) return;
+        e.preventDefault();
+        const root = inp.closest(".m-card, tr") || document;
+        const btn = root.querySelector('[data-sess-save="' + inp.dataset.sessEdit + '"]');
+        saveSessionRow(inp.dataset.sessEdit, btn);
+      });
+
+      $("addSessionForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = $("submitAddSessionBtn");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const scope = document.querySelector('[data-price-scope="new"]');
+          const pricing = readPricing(scope, $("newSessCurrency").value);
+          if (!Number.isFinite(pricing.priceAed) || pricing.priceAed < 2) throw new Error("Enter a valid final price (min 2 AED)");
+          const capacity = Math.round(Number($("newSessCap").value) || 20);
+          const seatsLeftRaw = $("newSessSeatsLeft").value.trim();
+          const session = {
+            id: $("newSessId").value.trim(),
+            courseId: "grok-executives",
+            courseName: $("newSessCourse").value.trim(),
+            title: $("newSessTitle").value.trim(),
+            dates: $("newSessDates").value.trim(),
+            ...pricing,
+            capacity,
+            visibleOnSite: $("newSessVisible").checked,
+            status: $("newSessVisible").checked ? "open" : "hidden",
+            checkoutMode: "ziina"
+          };
+          if (seatsLeftRaw !== "") {
+            const left = Math.round(Number(seatsLeftRaw));
+            if (!Number.isFinite(left) || left < 0 || left > capacity) throw new Error("Seats left must be between 0 and capacity");
+            session.seatsLeft = left;
+          }
+          const res = await fetch("/.netlify/functions/admin-ai4e-sessions", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ action: "create", session })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json?.error || "Create failed");
+          $("addSessionModal").classList.add("hidden");
+          $("addSessionForm").reset();
+          showToast("New session saved to sessions:config");
+          await fetchLive(true);
+        } catch (err) {
+          showToast("Could not create session: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save Session";
+        }
+      });
+
+      /* ---------- Per-card segment filters (computed from live segment facts) ---------- */
+      const segState = {
+        funnel: { range: "all", session: "", source: "", path: "" },
+        attr: { range: "all", session: "", source: "", path: "" },
+        ledger: { range: "all", session: "", source: "", path: "" }
+      };
+
+      function dubaiDayOf(iso) {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "";
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dubai", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+      }
+
+      function segCutoffMs(range) {
+        const now = Date.now();
+        if (range === "today") return new Date(dubaiDayOf(new Date(now).toISOString()) + "T00:00:00+04:00").getTime();
+        if (range === "7d") return now - 7 * 86400e3;
+        if (range === "14d") return now - 14 * 86400e3;
+        if (range === "30d") return now - 30 * 86400e3;
+        return 0;
+      }
+
+      function segActive(card) {
+        const f = segState[card];
+        return f.range !== "all" || !!f.session || !!f.source || !!f.path;
+      }
+
+      function segInWindow(iso, cutoff) {
+        if (!cutoff) return true;
+        const ms = Date.parse(iso || "");
+        return Number.isFinite(ms) && ms >= cutoff;
+      }
+
+      function pct1(a, b) {
+        return b > 0 ? Number(((a / b) * 100).toFixed(1)) : 0;
+      }
+
+      // Builds the ledger exactly like the server does (bookings -> pay clicks -> Ziina orders),
+      // restricted to this card's date window and session.
+      function segBuildLedger(seg, f) {
+        const cutoff = segCutoffMs(f.range);
+        const labels = new Map((seg.sessions || []).map((s) => [s.id, s.title]));
+        const inSess = (sid) => !f.session || sid === f.session;
+        const map = new Map();
+        (seg.bookings || []).forEach((b) => {
+          if (!segInWindow(b.at, cutoff) || !inSess(b.sessionId)) return;
+          map.set(b.email + "|" + b.sessionId, {
+            id: "bk_" + b.email + "|" + b.sessionId, name: "", email: b.email, phone: "", role: "", city: "", country: "",
+            sessionId: b.sessionId, sessionLabel: labels.get(b.sessionId) || b.sessionId, status: "signed_up",
+            paymentMethod: "—", cardCountry: "", cardBrand: "", amountAed: 0, feeAed: 0, netAed: 0,
+            source: "direct/original", fbclid: "", orderId: "", isTest: false, at: b.at
+          });
+        });
+        (seg.payClicks || []).forEach((p) => {
+          if (!segInWindow(p.at, cutoff) || !inSess(p.sessionId)) return;
+          const key = p.email + "|" + p.sessionId;
+          const ex = map.get(key);
+          if (ex) {
+            if (ex.status === "signed_up") ex.status = "checkout_started";
+          } else {
+            map.set(key, {
+              id: "pc_" + key, name: p.email.split("@")[0], email: p.email, phone: "", role: "", city: "", country: "",
+              sessionId: p.sessionId, sessionLabel: labels.get(p.sessionId) || p.sessionId, status: "checkout_started",
+              paymentMethod: "—", cardCountry: "", cardBrand: "", amountAed: 0, feeAed: 0, netAed: 0,
+              source: "direct/original", fbclid: "", orderId: "", isTest: false, at: p.at
+            });
+          }
+        });
+        const ordersByKey = new Map();
+        ((state.data && state.data.ledger) || []).forEach((r) => { if (r.orderId) ordersByKey.set(r.orderId, r); });
+        (seg.orders || []).forEach((o) => {
+          if (!segInWindow(o.at, cutoff) || !inSess(o.sessionId)) return;
+          const key = (o.email || o.id) + "|" + o.sessionId;
+          const ex = map.get(key) || {};
+          const full = ordersByKey.get(o.id) || {};
+          const status = o.status === "completed" ? "paid" : (o.status === "failed" || o.status === "cancelled") ? "failed" : "checkout_started";
+          map.set(key, {
+            ...full,
+            ...ex,
+            id: o.id || ex.id,
+            orderId: o.id,
+            name: full.name || ex.name || (o.email ? o.email.split("@")[0] : "Customer"),
+            email: o.email || ex.email || "",
+            phone: full.phone || ex.phone || "",
+            country: full.country || ex.country || "",
+            sessionId: o.sessionId,
+            sessionLabel: labels.get(o.sessionId) || o.sessionId,
+            status,
+            paymentMethod: full.paymentMethod || "Ziina",
+            cardCountry: full.cardCountry || "",
+            cardBrand: full.cardBrand || "",
+            amountAed: o.amountAed,
+            feeAed: o.feeAed,
+            netAed: o.netAed,
+            source: o.source || ex.source || "direct/original",
+            utmCampaign: o.campaign || "",
+            at: o.at || ex.at || ""
+          });
+        });
+        let rows = Array.from(map.values());
+        if (f.source) rows = rows.filter((r) => (r.source || "direct/original") === f.source);
+        return rows;
+      }
+
+      function segWorkshopEvents(seg, f) {
+        const cutoff = segCutoffMs(f.range);
+        return (seg.workshopEvents || []).filter((e) =>
+          segInWindow(e[0], cutoff) && (!f.source || (e[5] || "direct/original") === f.source) && (!f.path || e[4] === f.path)
+        );
+      }
+
+      function segFunnelView(seg, f) {
+        const evs = segWorkshopEvents(seg, f);
+        const visits = new Set(evs.filter((e) => e[3] === "p" && e[2]).map((e) => e[2])).size;
+        const ledger = segBuildLedger(seg, f);
+        const signed = ledger.length;
+        const checkouts = ledger.filter((r) => r.status === "checkout_started" || r.status === "paid").length;
+        const paid = ledger.filter((r) => r.status === "paid").length;
+        const funnel = [
+          { step: "Workshop Visits", count: visits, rateFromPrev: 100 },
+          { step: "Signed Up", count: signed, rateFromPrev: pct1(signed, visits) },
+          { step: "Checkout Starts", count: checkouts, rateFromPrev: pct1(checkouts, signed) },
+          { step: "Paid Orders", count: paid, rateFromPrev: pct1(paid, checkouts) }
+        ];
+        // Daily bars (Dubai days)
+        const days = new Map();
+        const ensure = (day) => {
+          if (!days.has(day)) days.set(day, { day, site: new Set(), ws: new Set(), siteN: 0 });
+          return days.get(day);
+        };
+        const cutoff = segCutoffMs(f.range);
+        const cutoffDay = cutoff ? dubaiDayOf(new Date(cutoff).toISOString()) : "";
+        (seg.siteDaily || []).forEach((d) => {
+          if (cutoffDay && d.day < cutoffDay) return;
+          ensure(d.day).siteN = d.siteVisitors;
+        });
+        evs.forEach((e) => {
+          if (e[3] === "p" && e[2]) ensure(e[1]).ws.add(e[2]);
+        });
+        const daily = Array.from(days.values()).sort((a, b) => a.day.localeCompare(b.day)).map((d) => ({
+          day: d.day,
+          siteVisitors: d.siteN,
+          workshopVisitors: d.ws.size
+        }));
+        return { funnel, daily };
+      }
+
+      function segAttrView(seg, f) {
+        const evs = segWorkshopEvents(seg, f);
+        const src = new Map();
+        const ensure = (k) => {
+          k = k || "direct/original";
+          if (!src.has(k)) src.set(k, { source: k, visitors: new Set(), pageviews: 0, clicks: 0, checkoutStarts: 0, paid: 0, revenueAed: 0 });
+          return src.get(k);
+        };
+        const wsClicks = new Map();
+        const countries = new Map();
+        evs.forEach((e) => {
+          const s = ensure(e[5]);
+          if (e[3] === "p") {
+            s.pageviews++;
+            if (e[2]) s.visitors.add(e[2]);
+          } else {
+            s.clicks++;
+            const lbl = e[6] || "(unlabeled)";
+            wsClicks.set(lbl, (wsClicks.get(lbl) || 0) + 1);
+          }
+          if (e[7]) countries.set(e[7], (countries.get(e[7]) || 0) + 1);
+        });
+        const ledger = segBuildLedger(seg, f);
+        ledger.forEach((r) => {
+          if (r.status === "checkout_started" || r.status === "paid" || r.status === "failed") {
+            const s = ensure(r.source);
+            s.checkoutStarts++;
+            if (r.status === "paid") {
+              s.paid++;
+              s.revenueAed += Number(r.amountAed || 0);
+            }
+          }
+        });
+        const pages = new Map();
+        evs.forEach((e) => { if (e[3] === "p") pages.set(e[4], (pages.get(e[4]) || 0) + 1); });
+        const top = (m) => Array.from(m.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        return {
+          attribution: Array.from(src.values()).map((s) => ({ ...s, visitors: s.visitors.size, revenueAed: Number(s.revenueAed.toFixed(2)) }))
+            .sort((a, b) => b.visitors - a.visitors || b.checkoutStarts - a.checkoutStarts),
+          topWorkshopClicks: top(wsClicks).map(([label, count]) => ({ label, count })),
+          topClicks: top(wsClicks).map(([label, count]) => ({ label, count })),
+          topPages: top(pages).map(([path, count]) => ({ path, count })),
+          topCountries: top(countries).slice(0, 8).map(([country, count]) => ({ country, count }))
+        };
+      }
+
+      function segLabel(card) {
+        const f = segState[card];
+        const parts = [];
+        const names = { all: "All time", today: "Today", "7d": "Last 7 days", "14d": "Last 14 days", "30d": "Last 30 days" };
+        if (f.range !== "all") parts.push(names[f.range]);
+        if (f.session) {
+          const s = ((state.data && state.data.segments && state.data.segments.sessions) || []).find((x) => x.id === f.session);
+          parts.push("Session: " + (s ? s.title : f.session));
+        }
+        if (f.source) parts.push("Source: " + f.source);
+        if (f.path) parts.push("Page: " + f.path);
+        return parts.length ? "Filtered · " + parts.join(" · ") : "";
+      }
+
+      function renderSegControls() {
+        const seg = state.data && state.data.segments;
+        ["funnel", "attr", "ledger"].forEach((card) => {
+          const f = segState[card];
+          document.querySelectorAll('[data-seg-card="' + card + '"] [data-seg-range]').forEach((b) => {
+            b.classList.toggle("active", b.dataset.segRange === f.range);
+          });
+          const n = (f.session ? 1 : 0) + (f.source ? 1 : 0) + (f.path ? 1 : 0);
+          const badge = document.querySelector('[data-seg-count="' + card + '"]');
+          if (badge) { badge.hidden = !n; badge.textContent = String(n); }
+          const sum = document.querySelector('[data-seg-summary="' + card + '"]');
+          if (sum) sum.textContent = segLabel(card);
+          if (!seg) return;
+          const fill = (field, values, allLabel) => {
+            const sel = document.querySelector('select[data-seg-field="' + field + '"][data-seg-for="' + card + '"]');
+            if (!sel) return;
+            const cur = f[field];
+            sel.innerHTML = '<option value="">' + allLabel + '</option>' + values.map((v) =>
+              '<option value="' + esc(v.value) + '"' + (v.value === cur ? " selected" : "") + '>' + esc(v.label) + '</option>').join("");
+          };
+          fill("session", (seg.sessions || []).map((s) => ({ value: s.id, label: s.title })), "All sessions");
+          const sources = new Set();
+          (seg.workshopEvents || []).forEach((e) => sources.add(e[5] || "direct/original"));
+          (seg.orders || []).forEach((o) => sources.add(o.source || "direct/original"));
+          ((state.data && state.data.ledger) || []).forEach((r) => r.source && sources.add(r.source));
+          fill("source", Array.from(sources).sort().map((s) => ({ value: s, label: s })), "All sources");
+          const paths = new Set((seg.workshopEvents || []).map((e) => e[4]).filter(Boolean));
+          fill("path", Array.from(paths).sort().map((s) => ({ value: s, label: s })), "All workshop pages");
+        });
+        const note = document.querySelector('[data-seg-note="funnel"]');
+        if (note) {
+          const f = segState.funnel;
+          note.textContent = f.session
+            ? "Workshop visits are not tagged by session, so Visits shows all workshop visits in this window; Signed Up, Checkout Starts and Paid Orders are for the selected session."
+            : "";
+        }
+      }
+
+      function renderSegments() {
+        const d = state.data;
+        if (!d) return;
+        const seg = d.segments;
+        renderSegControls();
+        if (seg && segActive("funnel")) {
+          const v = segFunnelView(seg, segState.funnel);
+          renderFunnel(v.funnel);
+          renderDailyChart(v.daily);
+        } else {
+          renderFunnel(d.funnel);
+          renderDailyChart(d.daily);
+        }
+        if (seg && segActive("attr")) {
+          renderAttributionPanel(segAttrView(seg, segState.attr));
+        } else {
+          renderAttributionPanel(d);
+        }
+        if (seg && segActive("ledger")) {
+          renderLedger(segBuildLedger(seg, segState.ledger));
+        } else {
+          renderLedger(d.ledger);
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-seg-range]");
+        if (chip) {
+          const card = chip.closest("[data-seg-card]").dataset.segCard;
+          segState[card].range = chip.dataset.segRange;
+          renderSegments();
+          return;
+        }
+        const toggle = e.target.closest("[data-seg-toggle]");
+        if (toggle) {
+          const pop = document.querySelector('[data-seg-pop="' + toggle.dataset.segToggle + '"]');
+          const open = pop.classList.toggle("hidden") === false;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          return;
+        }
+        const done = e.target.closest("[data-seg-done]");
+        if (done) {
+          document.querySelector('[data-seg-pop="' + done.dataset.segDone + '"]').classList.add("hidden");
+          return;
+        }
+        const reset = e.target.closest("[data-seg-reset]");
+        if (reset) {
+          const card = reset.dataset.segReset;
+          segState[card].session = "";
+          segState[card].source = "";
+          segState[card].path = "";
+          renderSegments();
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const sel = e.target.closest("select[data-seg-field]");
+        if (!sel) return;
+        segState[sel.dataset.segFor][sel.dataset.segField] = sel.value;
+        renderSegments();
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>

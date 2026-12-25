@@ -230,6 +230,54 @@
   force = true
 
 [[redirects]]
+  from = "/grok-workshop/complete-signup"
+  to = "/grok-workshop/complete-signup/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/grok-workshop/payment-confirmed"
+  to = "/grok-workshop/payment-confirmed/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin-ai4e"
+  to = "/admin-ai4e/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/ziina/checkout"
+  to = "/.netlify/functions/ziina-checkout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/ziina/webhook"
+  to = "/.netlify/functions/ziina-webhook"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/ziina/verify"
+  to = "/.netlify/functions/ziina-verify"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/ziina/intake"
+  to = "/.netlify/functions/ziina-intake"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/sessions"
+  to = "/.netlify/functions/public-sessions"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/freefall-install/windows"
   to = "/freefall-install/windows/index.html"
   status = 200
@@ -405,6 +453,51 @@
   for = "/grok-workshop/january/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/grok-workshop/complete-signup"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-workshop/complete-signup/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-workshop/complete-signup/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-workshop/payment-confirmed"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-workshop/payment-confirmed/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/grok-workshop/payment-confirmed/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin-ai4e"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin-ai4e/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/admin-ai4e/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
   for = "/freefall-install"
