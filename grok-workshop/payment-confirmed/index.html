@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payment Confirmed | AI4Executives</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--surface:#FFFFFF;--ink:#1A1A1A;--ink2:#3A3835;--muted:#5C5852;
+  --rule:#E0DCD4;--gold:#B8860B;--gold-ink:#7A5A08;--on-ink:#F5F3EE;
+  --ok-bg:#EFECE4;--ok-ink:#1A1A1A;
+  color-scheme:light;box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","DM Sans",sans-serif}
+.num{font-family:"Inter",sans-serif;font-weight:700;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+.num-strong{font-family:"Inter",sans-serif;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{text-decoration:none;font-weight:600;letter-spacing:-0.01em}
+.lang-toggle{background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang-toggle:hover{border-color:var(--ink)}
+main{padding:56px 0 72px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:32px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 12px}
+.test-pill{display:inline-block;margin-bottom:16px;padding:4px 10px;border:1px solid var(--gold);color:var(--gold-ink);border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(30px,5vw,42px);line-height:1.18;margin:0 0 12px}
+html[lang="ar"] h1{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.lead{margin:0 0 24px;color:var(--ink2);font-size:17px}
+.summary{list-style:none;margin:0 0 24px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:12px}
+.summary li{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.summary span{color:var(--muted);font-size:14px}
+.summary b{font-weight:600;text-align:end}
+.next-box{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin:0 0 24px}
+.next-box h2{margin:0 0 8px;font-size:15px;font-weight:600}
+.next-box p{margin:0;font-size:15px;color:var(--ink2)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--on-ink);text-decoration:none;font-weight:500;border-radius:999px;padding:12px 22px;min-height:46px}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.link-quiet{color:var(--muted);text-decoration:none;font-size:15px}
+.link-quiet:hover{color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+footer a{color:var(--muted);text-decoration:none}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  main{padding:36px 0 56px}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-en="Marwan Abu Sakha" data-ar="مروان أبو سخا">Marwan Abu Sakha</a>
+    <button type="button" class="lang-toggle" id="lang-toggle">العربية</button>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="card" aria-live="polite">
+      <div id="test-pill" class="test-pill" hidden data-en="Test Mode" data-ar="وضع الاختبار">Test Mode</div>
+      <p class="eyebrow" id="status-eyebrow" data-en="Verifying payment" data-ar="جاري التحقق من الدفع">Verifying payment</p>
+      <h1 id="status-title" data-en="Checking your payment..." data-ar="جاري التأكد من عملية الدفع...">Checking your payment...</h1>
+      <p class="lead" id="status-body" data-en="Please wait a moment while we confirm your payment with Ziina." data-ar="انتظر لحظة بينما نؤكد عملية الدفع مع Ziina.">Please wait a moment while we confirm your payment with Ziina.</p>
+
+      <ul class="summary" id="order-summary" hidden>
+        <li><span data-en="Product" data-ar="المنتج">Product</span><b id="sum-product"></b></li>
+        <li id="row-session" hidden><span data-en="Session" data-ar="الجلسة">Session</span><b id="sum-session" class="num" dir="ltr"></b></li>
+        <li><span data-en="Amount paid" data-ar="المبلغ المدفوع">Amount paid</span><b><span id="sum-amount" class="num-strong" dir="ltr"></span> <span id="sum-currency" data-en="USD" data-ar="دولار">USD</span></b></li>
+        <li><span data-en="Payment reference" data-ar="رقم المرجع">Payment reference</span><b id="sum-ref" class="num" dir="ltr"></b></li>
+      </ul>
+
+      <div class="next-box" id="next-steps" hidden>
+        <h2 data-en="What happens next" data-ar="الخطوة التالية">What happens next</h2>
+        <p data-en="Your seat is confirmed. You will receive your session confirmation and Zoom link by email before the workshop starts." data-ar="مقعدك مؤكد. ستصلك رسالة التأكيد ورابط Zoom عبر البريد الإلكتروني قبل موعد الورشة.">Your seat is confirmed. You will receive your session confirmation and Zoom link by email before the workshop starts.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="primary-cta" href="/grok-workshop/january" data-en="Back to workshop" data-ar="العودة إلى الورشة">Back to workshop</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/" data-en="marwandoesai.com" data-ar="marwandoesai.com">marwandoesai.com</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var currentLang = params.get("lang") === "ar" ? "ar" : "en";
+  var pixelFired = false;
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    var toggle = document.getElementById("lang-toggle");
+    if (toggle) toggle.textContent = lang === "ar" ? "English" : "العربية";
+    var nodes = document.querySelectorAll("[data-en][data-ar]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = nodes[i].getAttribute(lang === "ar" ? "data-ar" : "data-en");
+    }
+  }
+
+  document.getElementById("lang-toggle").addEventListener("click", function () {
+    applyLang(currentLang === "ar" ? "en" : "ar");
+  });
+  applyLang(currentLang);
+
+  function setState(eyebrowEn, eyebrowAr, titleEn, titleAr, bodyEn, bodyAr) {
+    var e = document.getElementById("status-eyebrow");
+    var t = document.getElementById("status-title");
+    var b = document.getElementById("status-body");
+    e.setAttribute("data-en", eyebrowEn);
+    e.setAttribute("data-ar", eyebrowAr);
+    t.setAttribute("data-en", titleEn);
+    t.setAttribute("data-ar", titleAr);
+    b.setAttribute("data-en", bodyEn);
+    b.setAttribute("data-ar", bodyAr);
+    applyLang(currentLang);
+  }
+
+  function fireMetaPixelPurchase(data) {
+    if (pixelFired || !data || !data.verified || !data.metaPixelId || !data.eventId) return;
+    pixelFired = true;
+    try {
+      if (typeof window.fbq !== "function") {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(
+          window, document, "script", "https://connect.facebook.net/en_US/fbevents.js"
+        );
+        window.fbq("init", data.metaPixelId);
+      }
+      window.fbq(
+        "track",
+        "Purchase",
+        {
+          value: Number(data.amountAed || 0),
+          currency: data.currency || "AED",
+          content_ids: [data.courseId || "grok-workshop"],
+          content_name: data.productName || "AI4Executives Course",
+          content_type: "product"
+        },
+        { eventID: data.eventId }
+      );
+    } catch (err) {
+      // Never block confirmation UI if ad blocker blocks Meta Pixel
+    }
+  }
+
+  var paymentId = params.get("payment_intent_id") || params.get("payment") || "";
+  if (!paymentId) {
+    setState(
+      "Missing reference",
+      "المرجع غير موجود",
+      "No payment reference found",
+      "لم يتم العثور على مرجع دفع",
+      "Open this page from the Ziina payment confirmation redirect to verify your order.",
+      "يرجى فتح هذه الصفحة من رابط التأكيد بعد الدفع عبر Ziina للتحقق من طلبك."
+    );
+    return;
+  }
+
+  fetch("/api/ziina/verify?payment_intent_id=" + encodeURIComponent(paymentId), {
+    headers: { accept: "application/json" }
+  })
+    .then(function (res) {
+      return res.json().then(function (json) {
+        return { ok: res.ok, json: json };
+      });
+    })
+    .then(function (result) {
+      var data = result.json || {};
+      if (data.test) {
+        document.getElementById("test-pill").hidden = false;
+      }
+      if (result.ok && data.verified) {
+        if (!data.intakeSubmitted) {
+          var next = new URLSearchParams();
+          next.set("payment_intent_id", data.paymentIntentId || paymentId);
+          next.set("lang", currentLang === "ar" ? "ar" : "en");
+          window.location.replace("/grok-workshop/complete-signup?" + next.toString());
+          return;
+        }
+        setState(
+          "Payment confirmed",
+          "تم تأكيد الدفع",
+          "You are confirmed",
+          "تم تأكيد حجزك بنجاح",
+          "Your payment has been verified with Ziina.",
+          "تم التحقق من عملية الدفع بنجاح عبر Ziina."
+        );
+        document.getElementById("sum-product").textContent = data.productName || "AI4Executives";
+        if (data.sessionId) {
+          document.getElementById("sum-session").textContent = data.sessionId;
+          document.getElementById("row-session").hidden = false;
+        }
+        document.getElementById("sum-amount").textContent = Number(data.amountAed || 0).toFixed(2);
+        document.getElementById("sum-ref").textContent = data.paymentIntentId || paymentId;
+        document.getElementById("order-summary").hidden = false;
+        document.getElementById("next-steps").hidden = false;
+        fireMetaPixelPurchase(data);
+        return;
+      }
+
+      setState(
+        "Payment not completed",
+        "لم يكتمل الدفع",
+        "Payment could not be confirmed",
+        "تعذر تأكيد عملية الدفع",
+        "Current status: " + (data.status || "unverified") + ". If you just paid, refresh this page in a few seconds.",
+        "الحالة الحالية: " + (data.status || "غير مؤكد") + ". إذا أتممت الدفع للتو، حدّث الصفحة بعد بضع ثوانٍ."
+      );
+    })
+    .catch(function () {
+      setState(
+        "Verification error",
+        "خطأ في التحقق",
+        "Could not reach verification server",
+        "تعذر الاتصال بخادم التحقق",
+        "Please refresh the page in a moment to verify your payment.",
+        "يرجى تحديث الصفحة بعد لحظة للتحقق من حالة الدفع."
+      );
+    });
+})();
+</script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
