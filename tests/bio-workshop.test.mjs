@@ -13,7 +13,7 @@ const start = html.indexOf("function safeHttp");
 const end = html.indexOf("function formatDate");
 assert.ok(start > 0 && end > start, "workshop helpers are in the page script");
 
-const WORKSHOP = "https://workshop.marwandoesai.com/grok-workshop";
+const WORKSHOP = "https://marwandoesai.com/grok-workshop";
 function domNode() {
   return {
     className: "",
@@ -72,7 +72,7 @@ assert.equal(context.workshopHref(taggedOnly), WORKSHOP + "?src=bio");
 assert.equal(context.workshopHref(botTagged), WORKSHOP + "?src=bio");
 assert.equal(context.workshopHref(slugOnly), WORKSHOP + "?src=bio");
 assert.equal(context.workshopHref(untouched), "");
-assert.equal(context.workshopHref({ slug: "custom", workshopUrl: "/grok-workshop/register" }), "https://workshop.marwandoesai.com/grok-workshop/register?src=bio");
+assert.equal(context.workshopHref({ slug: "custom", workshopUrl: "/grok-workshop/register" }), "https://marwandoesai.com/grok-workshop/register?src=bio");
 assert.equal(context.workshopHref({ slug: "bad", tags: ["Grok"], workshopUrl: "javascript:alert(1)" }), WORKSHOP + "?src=bio");
 assert.equal(
   context.workshopHref({ slug: "kept", workshopUrl: "/grok-workshop?src=tiktok&utm_source=tiktok&utm_medium=bio" }),
@@ -83,7 +83,7 @@ assert.equal(
   WORKSHOP + "?utm_medium=bio&src=bio#seats"
 );
 assert.equal(
-  context.workshopHref({ slug: "host", workshopUrl: "https://workshop.marwandoesai.com/grok-workshop" }),
+  context.workshopHref({ slug: "host", workshopUrl: "https://marwandoesai.com/grok-workshop" }),
   WORKSHOP + "?src=bio"
 );
 assert.equal(
@@ -110,7 +110,8 @@ assert.match(html, /btn workshop/);
 assert.match(html, /\.grid\{[^}]*direction:ltr/);
 assert.match(html, /وفر ساعتين من يومك/);
 assert.match(html, /سجّل بالورشة/);
-assert.match(html, /href="https:\/\/workshop\.marwandoesai\.com\/grok-workshop\?src=bio"/);
+assert.match(html, /href="https:\/\/marwandoesai\.com\/grok-workshop\?src=bio"/);
+assert.equal(html.includes("workshop.marwandoesai.com"), false);
 assert.equal(/href="\/grok-workshop/.test(html), false);
 assert.equal(/href='\/grok-workshop/.test(html), false);
 assert.match(html, /grok-bot-mark\.svg/);

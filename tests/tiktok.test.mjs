@@ -44,7 +44,10 @@ assert.match(html, /src="\/links\/grok-bot-mark\.svg"/);
 assert.match(html, /وفر ساعتين من يومك/);
 assert.match(html, /Save 2 hours a day/);
 assert.match(html, /سجّل بالورشة/);
-assert.match(html, /<a class="btn" href="https:\/\/workshop\.marwandoesai\.com\/grok-workshop\?src=tiktok&amp;utm_source=tiktok&amp;utm_medium=bio">/);
+assert.match(html, /<a class="btn" href="https:\/\/marwandoesai\.com\/grok-workshop\?src=tiktok&amp;utm_source=tiktok&amp;utm_medium=bio">/);
+assert.equal(html.includes("workshop.marwandoesai.com"), false);
+assert.match(html, /<bdi class="wordmark" dir="ltr">Pitch على الماشي<\/bdi>/);
+assert.equal(html.includes("Pitch على الماشي 🚗"), false);
 assert.equal(/href="\/grok-workshop/.test(html), false);
 assert.equal(html.includes("/grok-workshop/register"), false);
 
